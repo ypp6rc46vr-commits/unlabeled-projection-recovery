@@ -1,0 +1,16 @@
+import Check119.Three52
+import Check119.Seven53Main
+import Check119.Q122Threshold
+import Check119.Tri51Main
+import Check119.F51Plane
+import Check119.Hex52Main
+import Check119.Hept52Limit
+import Check119.Lower53Main
+import Check119.Split50Sharp
+import Check119.Slope50
+import Check119.M122Pre
+import Check119.Direct52Main
+import Check119.Cyclic122Main
+import Check119.Cyclic122Sharp
+import Check119.Cyclic122Dimension
+import Check119.Cyclic122Critical

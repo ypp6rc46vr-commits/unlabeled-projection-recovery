@@ -1,0 +1,45 @@
+# Unlabeled projection recovery
+
+A sensor reports a list of scalar projections, but not which point produced each reading. How many directions must be chosen **before** seeing the points to determine every input, including repeated points? A different matching is allowed on each row; the recovered point multiset must agree up to one global permutation.
+
+## Verified thresholds
+
+The bounds below apply both to the minimum for which some real table works and to the minimum for which almost every real table works (Lebesgue measure). The same table must work for all inputs.
+
+| Points | Ambient dimension | Directions | Lean entry |
+| --- | --- | --- | --- |
+| 3 | d ≥ 2 | 2d | `Three52.exact_three` |
+| 4 | d ≥ 2 | 3d − 2 | `Q122.threshold` |
+| 5 | d = 2 | 5 | `F51Plane.threshold` |
+| 5 | d ≥ 3 | 3d − 2 | `Tri51.threshold` |
+| 6 | d ≥ 10 | 3d − 1 | `Hex52.threshold` |
+| 7 | 17 ≤ d ≤ 31 | [3d, 3d + 3] | `Rainbow53.interval` |
+| 7 | d ≥ 32 | 3d | `Seven53.exact_rows` |
+
+For instance, in dimension 10, going from four points to five costs no extra directions (28), whereas six points require 29. This is an identifiability result, not an efficient decoder or a noise guarantee.
+
+- `Flag50.sharp` treats powers of two in sufficiently high dimension. `Slope50.slope` gives a rational leading coefficient for the **typical** threshold at fixed cardinality.
+- `M122Pre.four_multiset` treats moment-curve directions. `Cyclic122.almost_all` and `Cyclic122.sharp` address completion after some nodes are fixed.
+- `Direct52.maximum` concerns only the specified direct-sum class. A bound for that class is not a threshold for general point sets.
+
+The archive includes proofs of supporting and previously known results as well as the main claims. It is not a claim of priority for every entry.
+
+## Formal proof archive
+
+Jiming Zhang · Lean 4.24.0 · [Source archive](lean-source.zip) · [Checked theorem signatures](audit.log)
+
+The [browsable source tree](lean/) and the ZIP contain a pinned mathlib revision, the local source modules and their checksums. With Lean installed via elan, run from a clean checkout:
+
+```sh
+cd lean
+shasum -a 256 -c SHA256SUMS
+lake exe cache get
+lake build Check119
+lake env lean Audit.lean
+```
+
+The audit lists the exact hypotheses and axiom dependencies of 24 selected declarations. This does not certify additional claims outside those statements.
+
+Archive SHA-256: `390713563dee9027961665863a3cc55f67d2da2947032ca42c6f24d0786d4267`
+
+The original Lean code is MIT-licensed (see `lean/LICENSE`). This does not license papers or third-party dependencies. AI tools assisted with proofs, Lean code and writing.
