@@ -4,10 +4,10 @@ A sensor reports a list of scalar projections, but not which point produced each
 
 ## Manuscripts
 
-- **Sharp uniform projection thresholds for triples and quadruples** · [English PDF](papers/small/en/main.pdf) · [LaTeX](papers/small/en/main.tex)
-- **How many unlabeled projections suffice in high dimension?** · [English PDF](papers/recovery/en/main.pdf) · [LaTeX](papers/recovery/en/main.tex)
+- **Sharp uniform projection thresholds for triples and quadruples** · [English PDF](papers/small/en/main.pdf) · [LaTeX](papers/small/en/main.tex) · [中文译稿](papers/small/zh/main.pdf) · [中文源码](papers/small/zh/main.tex)
+- **How many unlabeled projections suffice in high dimension?** · [English PDF](papers/recovery/en/main.pdf) · [LaTeX](papers/recovery/en/main.tex) · [中文译稿](papers/recovery/zh/main.pdf) · [中文源码](papers/recovery/zh/main.tex)
 
-These are research preprints, not peer-reviewed publications. See the [proof index and limitations](LEAN.md). Compile each standalone source three times in its own directory with pdfLaTeX (English).
+These are research preprints, not peer-reviewed publications. See the [proof index and limitations](LEAN.md). Compile each standalone source three times in its own directory with pdfLaTeX (English) or XeLaTeX (Chinese).
 
 ## Verified thresholds
 

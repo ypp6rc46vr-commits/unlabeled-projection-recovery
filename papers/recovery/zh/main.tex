@@ -1,0 +1,513 @@
+% !TeX program = xelatex
+% 中文单栏审阅稿，使用 XeLaTeX 编译三次。
+\documentclass[UTF8,scheme=plain,zihao=5,fontset=none,a4paper,twoside]{ctexart}
+\usepackage[textwidth=160mm,top=27mm,bottom=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{needspace,booktabs,array,enumitem,fancyhdr}
+\usepackage{unicode-math}
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setmathfont{STIXTwoMath-Regular.otf}
+\providecommand{\square}{\mdlgwhtsquare}
+\defaultCJKfontfeatures{}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\setCJKfamilyfont{cnfang}{FandolFang-Regular.otf}
+\newcommand{\hei}{\sffamily\bfseries}
+\newcommand{\papertitle}{高维空间中需要多少个无标号投影才能恢复点集？}
+\newcommand{\byline}{Jiming Zhang}
+\newcommand{\keyterms}{无标号投影，多重集，熵，线性规划，恢复门槛}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\byline},pdfkeywords={\keyterms}}
+\renewcommand{\refname}{参考文献}\renewcommand{\tablename}{表}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[CE]{\small\byline}
+\fancyhead[CO]{\small\papertitle}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{1.7pt plus .4pt}
+\setlist{leftmargin=2em,topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.31}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\paperfront}{%
+  \thispagestyle{opening}
+  \begingroup\centering
+  {\hei\fontsize{18bp}{29bp}\selectfont\papertitle\par}
+  \vskip 9pt{\fontsize{14bp}{17bp}\selectfont\byline\par}
+  \endgroup\vskip 14pt
+  \hrule height .55pt\vskip 7pt
+  \begingroup\CJKfamily{cnfang}\linespread{1.0}\fontsize{10bp}{15.8bp}\selectfont
+  \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+  \noindent{\hei 摘\quad 要}\quad\ignorespaces}
+\newcommand{\closefront}{\par\vskip 4pt\noindent{\hei 关键词}\quad\keyterms\par
+  \endgroup\vskip 8pt\hrule height .55pt\relax}
+\newtheoremstyle{printthm}{6pt}{5pt}{\normalfont}{}{\hei}{}{1em}{}
+\theoremstyle{printthm}
+\renewcommand{\proofname}{证明}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\typ}{\widetilde m}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathcal F}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ol}[1]{\overline{#1}}
+\allowdisplaybreaks
+\raggedbottom
+\ctexset{section={format=\hei\fontsize{14bp}{18bp}\selectfont,beforeskip=14pt,afterskip=6pt},subsection={format=\hei\fontsize{12bp}{16bp}\selectfont,beforeskip=9pt,afterskip=5pt}}
+\renewcommand{\paragraph}[1]{\par\Needspace{3.2\baselineskip}\addvspace{5pt}\noindent{\hei #1}\quad\ignorespaces}
+\begin{document}
+\paperfront
+对点云做一次测量，得到沿某个已知方向的标量投影多重集。
+要确定 $n$ 个点在 $\R^d$ 中形成的任意多重集，包括在知道方向后才选定的多重集，需要多少个方向？
+固定 $n$ 时，使几乎每组方向都能完成恢复的最小方向数为
+$\alpha_n d+O_n(1)$。我们用有限个有理线性规划刻画 $\alpha_n$，并证明它介于 $\lfloor\log_2(2n)\rfloor$ 与 $\log_2(2n)$ 之间。
+当 $n$ 是二的幂且 $d$ 充分大时，存在门槛和几乎处处门槛都等于 $(d-1)\log_2(2n)+1$。
+证明的关键在于控制各匹配差空间与同一子空间的交维数之和。由此得到的熵界接近取等时，产生歧义的配置必能分拆为同一个二点集的若干平移。
+利用两个顶点交替和的构造，我们还证明对每个 $d\ge2$，任意 $3d-1$ 个方向都不足以恢复所有七点多重集。
+\closefront
+
+\section{测量模型与恢复门槛}
+
+设一个传感器记录多个物体各自的一个坐标，却无法识别每个读数来自哪个物体。另一个传感器记录另一个坐标，读数同样没有标号。例如，单位正方形的两条对角线各给出一对端点。在两条坐标轴上，这两对端点给出的读数完全相同。沿 $(1,1)$ 方向测量则能区分它们，所得读数分别为 $\{0,2\}$ 和 $\{1,1\}$。由于产生歧义的点对可能依赖于传感器的方向，选取方向以排除所有歧义需要统一的论证。
+
+设 $V=(v_1,\ldots,v_m)$ 是由 $\R^d$ 上的线性泛函组成的有序方向表。对于多重集 $X$，取表示 $(x_1,\ldots,x_n)$，记
+\[
+ \mathcal P_V(X)=\big(\{\!\{v_i(x_1),\ldots,v_i(x_n)\}\!\}\big)_{i=1}^m .
+\]
+双花括号表示保留重数。将每组读数排序即可得到等价的数据。
+若方向表 $V$ 满足由 $\mathcal P_V(X)=\mathcal P_V(Y)$ 必能推出 $X=Y$ 作为多重集相等，就称它具有分离性。具体而言，前提允许各行分别选用不同的置换，结论则要求存在一个统一的点置换。记
+\begin{align*}
+ m_d(n)&=\min\{m:\text{存在具有分离性的 $m$ 行方向表}\},\\
+ \typ_d(n)&=\min\{m:\text{按 Lebesgue 测度几乎每张 $m$ 行方向表均具有分离性}\}.
+\end{align*}
+这里使用 $\R^{m d}$ 上的测度。未知点允许重合。在两侧添加相同的点即可看出，具有分离性的表也能分离规模更小的多重集。增添方向行保持分离性。除非另有说明，均设 $n,d\ge2$。全文对数以二为底。
+
+\subsection{主要结果}
+记
+\[
+ N=2n,\qquad L=\log N,\qquad b=2n-2,\qquad
+ C=(n-1)^2,\qquad B=N(N-2).
+\]
+下列定理分别讨论 $d$ 的系数与加性项。
+
+\begin{theorem}[固定点数]\label{th:slope}
+第~\ref{sec:packing}~节的优化问题给出一个可计算的有理数 $\alpha_n$，满足
+\begin{align}
+ \lfloor L\rfloor &\le \alpha_n\le L, \label{eq:slope}\\
+ (d-2b)\alpha_n-n! &<\typ_d(n)\le\lfloor(d+C)\alpha_n\rfloor+1. \label{eq:window}
+\end{align}
+因此 $\typ_d(n)=\alpha_n d+O_n(1)$，且 $\alpha_n=L$ 当且仅当点数是二的幂。
+\end{theorem}
+
+\begin{theorem}[加性项与显式间隙]\label{th:power}
+对任意 $n$，有
+\[
+ (d-1)\lfloor L\rfloor+1\le m_d(n)\le\typ_d(n)
+ \le\lfloor(d+C)L\rfloor+1 .
+\]
+若 $n$ 不是二的幂，则
+\[
+ \typ_d(n)\le \left\lfloor(d+C)\left(L-\frac{1}{B+1}\right)\right\rfloor+1 .
+\]
+特别地，此时 $\alpha_n\le L-1/(B+1)$。
+若 $d\ge (B+1)(C+1)L$，则
+$\typ_d(n)\le\lfloor(d-1)L\rfloor+1$ 对任意 $n$ 都成立。
+在此范围内，当 $n=2^k$ 时，
+\[
+ m_d(n)=\typ_d(n)=(k+1)(d-1)+1 .
+\]
+\end{theorem}
+
+例如，按此判据，八点问题恰需 $4d-3$ 行，条件是 $d\ge45000$。这里给出的维数条件只是充分条件。对于四点，另一个证明完全取消了这项限制\cite{small}。
+
+\begin{theorem}[七点与倍增]\label{th:small}
+对每个 $d\ge2$，任意 $3d-1$ 行方向表都不能分离所有七点多重集。更一般地，对满足 $q\ge3$ 和 $n\ge 7\cdot2^{q-3}$ 的整数，有
+\[
+                         m_d(n)\ge q(d-1)+3 .
+\]
+\end{theorem}
+
+上界对每一张全部元素在 $\Q$ 上共同代数独立的方向表都成立。这个条件具有满测度，因为有理系数多项式只有可数多个，而由归纳法和 Fubini 定理，每个非零多项式的零点集都是零测集。此条件对子表仍成立，并且蕴含任意 $d$ 行都线性无关，即满火花性。式~\eqref{eq:window} 的下界针对几乎处处门槛。对 $m_d(n)$ 的下界也覆盖含有零行或重复行的表。
+
+\subsection{与已有工作的关系}
+Holler、Schl\"uter 和 Wirth\cite[命题 48 和推论 49]{hsw} 证明，满足满火花性的 $n(d-1)+1$ 个方向就足以实现分离，甚至可以在全体非负测度中唯一确定支撑点至多为 $n$ 个的测度。对等大的多重集，可直接得到同一上界。先消去公共点。剩余的每个左侧点在每行都必须与一个右侧点匹配，于是必有某个右侧点与它匹配至少 $d$ 次，迫使两点相等。Dym 等\cite[定理 4 和 5]{dym} 在排序模型中给出了满火花上界和乘积构造的障碍。对固定的 $n\ge4$，定理~\ref{th:power} 中的系数 $L$ 小于 $n$。我们的上界使用更强的一般位置条件，研究对象为等大的多重集。
+
+Lester 和 S{\o}rensen 的预印本\cite[定理 1.1--1.4]{ls} 给出了对各维数统一的 $O(d\log n\log\log n)$ 上界和关于一般方向表的零一律。当 $n$ 相对 $d$ 增长很快时，该结果尤其有用，此时我们的加性项可能很大。该文定理 1.2 已证明 $2d-1$ 行对三点必然失败，并给出了下界 $q(d-1)+2$，适用范围为 $3\cdot 2^{q-2}\le n<2^q$。本文的七点构造在区间 $[0,2^q)$ 最右侧的八分之一内将该下界提高一行，其中 $q\ge3$。在平面上，该文引理 3.3 已蕴含五个方向在六点上失败。该文注 3.1 给出了三维和四维三点问题的证书，并在未决问题中\cite[第 21 页]{ls} 询问 $2d$ 行是否在所有维数下都足够。
+
+本文有两处方法与编码理论中的已有工作密切相关。Levi、Mosheiff 和 Shagrithaya\cite[命题 4.3 和式 (11)]{lms} 的门槛公式使用有限域上的局部子空间。在环境空间的对偶空间中取局部空间 $U_i^\perp$ 和比较空间 $H^\perp$，就有
+\[
+ \dim U_i^\perp-\dim(U_i^\perp\cap H^\perp)
+       =\dim H-\dim(U_i\cap H).
+\]
+右端的交维数也出现在下文。Brakensiek、Chen、Dhar 和 Zhang\cite[命题 2.9]{bcdz} 将子空间设计中的交维数不等式转化为有限域上的熵不等式。我们直接在实配置的有限支撑上论证。总熵不等式接近取等时，还需分别控制每个匹配差空间。
+
+\subsection{证明思路}
+当某行无法区分两个多重集时，该行会消去某一匹配的所有差向量。我们先将环境坐标从点的描述中分离出来。对给定的歧义配置，通过计算参数个数，就能同时控制所有匹配差空间与任一指定子空间的交维数。反过来，若对匹配赋予满足这些不等式的非负实权重，则在充分高的维数中，几乎每张相应大小的表上都能构造出歧义。这给出了斜率。借助子空间旗，可将这些不等式转化为商映射下熵损失的上界。接近取等时，除了少量匹配外，每个匹配要么在二点块内配对，要么平移整个块。随后用消去恒等式处理原表的所有行，包括此前舍去的行。这一步给出精确的加性项。
+
+\section{匹配差空间与斜率}\label{sec:packing}
+
+取读数相同的两个不同多重集，逐个消去两侧的公共点。记每侧剩余点数为 $s$。若方向表张成对偶空间，逐行对读数求和可得
+$\sum_j x_j=\sum_j y_j$。特别地，$s\ne1$。将 $x_1$ 平移至零，并把所有剩余点张成的空间与 $E=\R^r$ 等同。由向量和的关系可知 $1\le r\le2s-2$。
+
+优化时，独立于方向表考虑所有这样的配置。即 $2\le s\le n$，两列带标号的点共同张成 $E$，$x_1=0$，两侧向量和相等，且 $x_j\ne y_k$ 对所有 $j,k$ 均成立。同一侧的点可以重复。每个置换 $g\in S_s$ 对应一个非零的匹配差空间
+\[
+                       U_g=\spn\{x_j-y_{g(j)}:1\le j\le s\}.
+\]
+对该配置考虑如下线性规划
+\begin{equation}\label{eq:lp}
+ \max \sum_{g\in S_s}w_g,\quad
+ w_g\ge0,\qquad
+ \sum_{g\in S_s}w_g\dim(H\cap U_g)\le\dim H
+                       \quad\text{对每个子空间 }H\le E .
+\end{equation}
+将所有配置上的最大值定义为 $\alpha_n$。权重表示每种匹配类型的行数与环境维数之比。
+
+\begin{lemma}\label{le:finite}
+最大值存在且为有理数，并可通过有限步骤计算。
+\end{lemma}
+\begin{proof}
+每条约束可用长度为 $s!+1$、分量在 $0$ 到 $r$ 之间的整数向量表示。可能的约束集只有有限多个。对每个可实现的约束集，可行域含零向量，并且取 $H=U_g$ 得到 $w_g\le1$，故可行域紧。最大值在某个有理顶点达到。符合条件的配置确实存在，例如取正方形两条对角线的端点，再将第一个点平移至零。
+
+为判定可实现性，用一个允许零列的 $r$ 行 $r$ 列的矩阵的列向量描述子空间。两个生成矩阵的秩之和减去其拼接矩阵的秩，就得到交空间的维数。秩可用子式刻画。要求清单中的每个向量都能由某个矩阵实现，且清单之外的向量一概不出现。再对满足配置条件的点坐标作存在量化，得到实数域上带整数系数的一阶语句。利用有效量词消去\cite[定理 2.1 和第 2.1.1 节]{basu} 即可判定每个语句。于是枚举所得有限个有理线性规划即可。这里不估计实际运行时间。
+\end{proof}
+
+\begin{lemma}[同时成立的维数界]\label{le:upper}
+设 $V$ 的元素在 $\Q$ 上共同代数独立。将消去公共点后的一对歧义多重集用其张成空间中的坐标写成上述配置。记 $U_i$ 为第 $i$ 行所选匹配的差空间。对任意子空间 $H\le E$，若其维数为 $h>0$，则
+\begin{equation}\label{eq:charge}
+ \sum_i\dim(H\cap U_i)\le dh+r(2s-2-r)-1\le(d+C)h .
+\end{equation}
+\end{lemma}
+\begin{proof}
+选取 $r$ 个线性无关的点为基。具体地，考虑剩余 $2s-1$ 个点（不含 $x_1$），利用向量和关系删去 $y_s$，再从其余点中选基。设 $K$ 是所有点在该基下的坐标在 $\Q$ 上生成的域，其超越次数至多为 $r(2s-2-r)$。此时尚未计入基向量在 $\R^d$ 中的位置参数。
+
+可以将 $H$ 换成一个定义在 $K$ 于 $\R$ 中的实闭包上、交维数保持不变的子空间。事实上，可用引理~\ref{le:finite} 中定义在 $K$ 上的秩条件表述它的存在性。由于所有在 $K$ 上代数的实数组成实闭域，量词消去可将这一存在语句转移到该子域。替换后式~\eqref{eq:charge} 中的各个数值都不变。若 $H$ 由点差张成，则可直接取定义在 $K$ 上的基。
+
+用一个 $d$ 行 $h$ 列的矩阵写出替换后子空间的一组基在环境空间中的坐标。将整个矩阵除以其中一个非零元素。添加所得各元素至多使超越次数增加 $dh-1$。在扩大的域中，取基列的线性组合，即可确定环境空间中每个交空间 $H\cap U_i$ 的基，至多相差同一个无关紧要的比例。方向行 $v_i$ 消去该交空间。因此经消元，至多再用 $d-\dim(H\cap U_i)$ 个坐标便能确定此行。全表元素的超越次数为 $md$，故
+\[
+ md\le r(2s-2-r)+dh-1+\sum_i(d-\dim(H\cap U_i)).
+\]
+这就证明了第一个界。第二个界利用 $r(2s-2-r)\le(s-1)^2\le C$。由于所有参数均一并计数，配置可以在知道方向表之后才选定。
+\end{proof}
+
+因此，将每个匹配的出现次数除以 $d+C$ 就得到式~\eqref{eq:lp} 的可行向量。这证明了 $m\le(d+C)\alpha_n$ 对所有行数满足 $m\ge d$ 且不能分离的代数独立表成立。若 $m<d$，只需给一个匹配赋予权重一，其余权重取零，即得同一不等式。
+
+\begin{lemma}[实现匹配约束]\label{le:real}
+固定一个配置及式~\eqref{eq:lp} 中的可行权重。若 $d>2b$，则几乎每张行数为
+\[
+                   M=\sum_g\floor{(d-2b)w_g}
+\]
+的方向表上都存在两个不同的 $n$ 点多重集，所有读数相同。
+\end{lemma}
+\begin{proof}
+将每个 $U_g$ 重复 $\floor{(d-2b)w_g}$ 次，列成 $U_1,\ldots,U_M$。令 $a=d-r$，写 $v_i=(\ell_i,t_i)$，其中 $t_i$ 是长度为 $a$ 的行向量。取嵌入 $x\mapsto(x,Tx)$，其中 $T$ 为 $a$ 行 $r$ 列的矩阵。需要同时求解
+\[
+                      t_i T u=-\ell_i u \qquad(u\in U_i)
+\]
+由于此固定配置生成的域可数，几乎每张方向表的所有 $t_i$ 的分量在该域上共同代数独立。
+
+对每个 $U_i$ 选取一组基来列出方程。若关于 $T$ 的方程之间存在非平凡的线性依赖，就有不全为零的向量 $u_i\in U_i$，满足
+$\sum_i u_i t_i=0$，右端是 $r$ 行 $a$ 列的零矩阵。
+设 $H=\spn\{u_i\}$ 的维数为 $h>0$。选取坐标图，使得 $H$ 的基矩阵有一个单位子矩阵，故至多需要 $h(r-h)$ 个参数。确定基矩阵以后，所有 $u_i$ 至多需要 $\sum_i\dim(H\cap U_i)\le(d-2b)h$ 个参数。考虑有 $a$ 列、以 $t_i$ 为行的表，每列均满足 $h$ 条独立方程。因此全部表项在配置域上的超越次数至多为
+\[
+ h(r-h)+(d-2b)h+a(M-h)=aM-h(2b-2r+h)<aM .
+\]
+这与代数独立性矛盾，故方程组有满行秩，对任意右端均可解。嵌入是单射，且实现了所需的匹配。在两侧补充相同的点使点数达到 $n$ 即可。
+\end{proof}
+
+对一个最优解应用此引理，得到 $\typ_d(n)>M\ge(d-2b)\alpha_n-n!$。当 $d\le2b$ 时下界显然成立。由此得到式~\eqref{eq:window}。
+
+\section{从交维数到熵}\label{sec:entropy}
+在配置的 $2s$ 个标号中均匀随机选取一个，以 $X$ 表示对应的位置。对 $W\le E$，令 $X_W$ 表示它模 $W$ 的陪集，并记
+\[
+             f(W)=\Ent(X)-\Ent(X_W)=\Ent(X\mid X_W),
+\]
+其中 $\Ent$ 是以比特计的 Shannon 熵。此函数单调不减，且 $f(0)=0$、$f(E)=\Ent(X)$。对任一匹配 $g$，有
+\begin{equation}\label{eq:one}
+                            f(U_g)\ge 1 .
+\end{equation}
+事实上，每个陪集中左右两侧的标号数相等，消去公共点后位置决定侧别。给定任何含有点的陪集，仅侧别就已提供一比特的信息。
+
+函数 $f$ 具有超模性，即
+\begin{equation}\label{eq:super}
+                      f(A)+f(B)\le f(A\cap B)+f(A+B).
+\end{equation}
+这是因为 $(X_A,X_B)$ 决定 $X_{A\cap B}$，反之亦然。此外，$X_{A+B}$ 可分别由 $X_A,X_B$ 中的任一个确定。给定 $X_{A+B}$ 后，利用条件熵的次可加性即得式~\eqref{eq:super}。
+
+\begin{lemma}[刻画熵损失的子空间旗]\label{le:flag}
+存在子空间旗 $0=H_0<H_1<\cdots<H_k=E$ 和一列数
+$\rho_1\ge\cdots\ge\rho_k>\rho_{k+1}=0$，使得函数
+\[
+       \phi(W)=\sum_{j=1}^k(\rho_j-\rho_{j+1})\dim(W\cap H_j)
+\]
+满足 $\phi(W)\ge f(W)$，并在旗上取等号。又有
+$\rho_1=\max_{W\ne0} f(W)/\dim W$，且对 $U\le V$ 有
+\begin{equation}\label{eq:lips}
+             \phi(V)-\phi(U)\le \rho_1(\dim V-\dim U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+从 $H_0$ 出发，每一步选取子空间 $H_j$，使其严格包含 $H_{j-1}$ 并使下式达到最大值
+\[
+                   \rho_j=\frac{f(H_j)-f(H_{j-1})}
+                                     {\dim H_j-\dim H_{j-1}} .
+\]
+支撑集的划分和维数的可能取值均只有有限多个。达到 $E$ 之前最大值恒正，因为支撑点之差张成 $E$，所以 $X_{H_{j-1}}$ 还不是常量。连续两步的合并斜率是两段斜率的加权平均值，且不能超过第一段的斜率，故斜率序列单调不增。
+
+写 $W_j=W\cap H_j$。由式~\eqref{eq:super} 及斜率最大性的定义，
+\begin{align*}
+ f(W_j)-f(W_{j-1})
+ &\le f(W_j+H_{j-1})-f(H_{j-1})\\
+ &\le \rho_j(\dim W_j-\dim W_{j-1}).
+\end{align*}
+增量为零时第二个不等式也成立。求和整理得 $\phi(W)\ge f(W)$。当 $W=H_\ell$ 时，前 $\ell$ 个增量相消求和得到 $f(H_\ell)$，其余均为零。最后，$(V\cap H_j)/(U\cap H_j)$ 可单射到 $V/U$ 中，从而得到式~\eqref{eq:lips}。
+\end{proof}
+
+现在，对式~\eqref{eq:lp} 的任一可行向量都有
+\begin{equation}\label{eq:entropy}
+ \sum_g w_g\le \sum_g w_g\phi(U_g)\le\phi(E)=\Ent(X)\le \log(2s).
+\end{equation}
+特别地，$\alpha_n\le L$。对行数满足 $m\ge d$ 的代数独立表上的歧义，结合引理~\ref{le:upper}，同理论证得到
+\begin{equation}\label{eq:slack}
+                   m\le\sum_{i=1}^m\phi(U_i)\le(d+C)\Ent(X).
+\end{equation}
+取任意至少有 $d$ 行的子表，再取该子表无法区分的任意一对规模较小、彼此不交的多重集，重新选取坐标和子空间旗后，仍有同样的估计。其中可沿用原来较大的常数 $C$。
+
+\subsection{对任意方向表的障碍}
+我们用两个多重集的计数测度之差这一带符号原子测度表示它们。以 $\tau_u$ 表示平移 $u$，$v_*$ 表示由 $v$ 诱导的投影，$*$ 表示卷积，满足 $\delta_x*\delta_y=\delta_{x+y}$。由于 $v$ 线性，投影与卷积可交换。对非零向量 $u_j$，定义
+\[
+                 P(u_1,\ldots,u_q)=
+                 \mathop{*}_{j=1}^q(\delta_0-\delta_{u_j}).
+\]
+该测度非零。选取一个在所有 $u_j$ 上均非零的线性泛函，考察它在所有子集和上的最大值。唯一使其取到最大值的子集由所有取值为正的向量组成，因此对应的原子不会抵消。抵消之前，正负两列各有 $2^{q-1}$ 项。
+
+沿用文献\cite[定理 5]{dym} 和\cite[引理 2.4]{ls} 的乘积构造，将任意 $q(d-1)$ 行分为 $q$ 组，每组 $d-1$ 行。取非零向量 $u_j$ 属于第 $j$ 组的公共核。每行投影后都至少有一个因子为零。令 $q=\floor{L}$，将两列补至大小 $n$，得到
+\begin{equation}\label{eq:product}
+                     m_d(n)\ge(d-1)\floor{L}+1.
+\end{equation}
+结合式~\eqref{eq:window} 令 $d\to\infty$，即得尚需证明的斜率下界。由唯一分解定理，$\log(2n)$ 为有理数只可能发生在 $2n$ 为二的幂时，故定理~\ref{th:slope} 得证。至此也得到了定理~\ref{th:power} 的第一组界。为确定加性项，还需研究使式~\eqref{eq:slack} 接近取等的歧义配置的结构。
+
+\section{接近取等时的歧义分拆}
+固定 $d$，记
+\[
+                   A=d+C,\qquad T_n=A\left(L-\frac1{B+1}\right),
+                   \qquad \eps=\frac1B .
+\]
+这些量均依赖于 $n$。下述引理允许 $n$ 为奇数。
+
+\begin{lemma}[分拆]\label{le:split}
+设一张行数满足 $m>T_n$ 的代数独立表不能分离大小为 $n$ 的多重集。则 $n$ 为偶数，且存在至少有 $m-(d-1)$ 行的子表不能分离大小为 $n/2$ 的多重集。
+\end{lemma}
+\begin{proof}
+此时 $m\ge d$。若消去公共点后只剩 $2s<N$ 个标号，则式~\eqref{eq:slack} 中的熵至多为
+$\log(N-2)\le L-2/N$。此处不等式利用了 $-\log(1-t)\ge t$ 对 $0\le t<1$ 成立。若 $2s=N$ 但两个标号所在的位置重合，则由标号到位置至少损失 $2/N$ 比特的熵，因为 $a\ge2$ 个标号重合会损失 $(a/N)\log a$ 比特。两种情形均与 $m>T_n$ 矛盾。因此可将标号等同于 $N$ 个互异的点，并在其上取均匀分布。
+
+\smallskip\noindent\textbf{保留一族并图连通的匹配。}
+记 $\delta_i=\phi(U_i)-1\ge0$ 为第 $i$ 行的超额。则
+\[
+           \sum_i\delta_i\le AL-m<\frac A{B+1}.
+\]
+保留满足 $\delta_i<\eps$ 的行。其行数 $g$ 满足
+\[
+                         g> T_n-\frac{BA}{B+1}=A(L-1).
+\]
+特别地，$g\ge d$。所有保留匹配的边在 $N$ 个顶点上形成连通图。否则，最小的连通分支至多含 $N/2$ 个顶点，而每个保留匹配在该分支上仍是完美匹配。这在该分支上给出歧义。分支若只有两点，则与满火花性矛盾。若有更多点，式~\eqref{eq:slack} 将推出 $g\le A(L-1)$。
+
+对每个保留的 $U=U_i$，模 $U$ 的每个非空块恰好是一对匹配点。事实上，每个块由若干匹配对组成。若有一个块至少含四个点，就每个点所在块大小的对数取平均得 $f(U)\ge1+4/N$，与 $f(U)\le1+\delta_i$ 矛盾。
+
+\smallskip\noindent\textbf{选取公共子空间。}
+令 $\rho=\rho_1$、$D(W)=\rho\dim W-f(W)\ge0$。在非零子空间中选取 $H$ 使 $D(H)+\eps\dim H$ 达到最小值，该量同样只有有限种取值。记 $h=\dim H$。与 $H_1$ 比较可得
+\[
+                D(H)\le\eps(r-h),\qquad f(H)>0 ,
+\]
+其中第二式利用了 $\rho\ge L/r$ 及 $r\le N-2$。每个非零真子空间 $J<H$ 满足 $D(J)\ge D(H)+\eps$。
+
+对保留的 $U_i=U$，令 $J=U\cap H$。由超模性和式~\eqref{eq:lips} 得
+\begin{align*}
+  1+f(H)&\le f(J)+f(U+H)\\
+         &\le \rho\dim J-D(J)+1+\delta_i+\rho(h-\dim J).
+\end{align*}
+因此 $D(J)\le D(H)+\delta_i$。只剩两种可能，
+\[
+                          H\subseteq U \quad\text{或}\quad H\cap U=0.
+\]
+
+\smallskip\noindent\textbf{横向匹配的作用。}
+将模 $H$ 的各陪集中所含的非空点集称为块。若 $H\cap U=0$，匹配在每个 $H+U$ 的陪集内部连接不同的块。因此任何一个块都至多占该陪集中点数的一半。另一方面，有
+\[
+ f(H+U)-f(H)\le1+\delta_i+D(H)<1+1/N
+\]
+这里利用了式~\eqref{eq:lips} 和 $\eps(r-h+1)\le1/N$。左端是给定较大陪集后，块的条件熵。在含 $a$ 个点的陪集中，大小为 $b'$ 的块对该熵的贡献是 $(b'/N)\log(a/b')$，至少为 $b'/N$。若有三个或更多块，则某个块满足 $b'\le a/3$。它的贡献超出 $b'/N$ 的部分乘以 $N$ 为
+\[
+                    b'\log\big(a/(2b')\big)\ge1 .
+\]
+事实上，$b'\ge2$ 时，此量至少为 $2\log(3/2)>1$，而 $b'=1$ 时，偶数 $a$ 至少为四。这与熵的严格上界矛盾。因此每个含点的较大陪集恰有两个等大的块。两块间的匹配是一个平移，因为从一块指向另一块的所有匹配位移都属于 $U$，而任意两个位移之差又属于 $H$。
+
+如果保留的行全是横向的，那么沿每条边，从所在块的重心指向该点的向量都保持不变。由连通性，此向量处处相同。它在每个块上的和为零，因此所有块只能是单点块，与 $f(H)>0$ 矛盾。
+
+\smallskip\noindent\textbf{回到原表的所有行。}
+存在保留的 $U$ 包含 $H$，故每个块至多有两点，所有这类行都在每个二点块内部配对。由 $f(H)>0$ 可知存在一个二点块。横向匹配将其映到它的平移。于是连通性迫使所有块都是同一个点对的平移，且每个块在左右两侧各有一点。
+
+将各块写成 $\{a,a+u\}$，其中 $u\ne0$ 固定，令 $\eta_a$ 取值 $+1$ 或 $-1$，取决于 $a$ 所在的侧别。原多重集的带符号差为 $\nu-\tau_u\nu$，其中 $\nu=\sum_a\eta_a\delta_a$。由此对原表的每一行 $v$，包括被舍去的行，都有
+\[
+                           v_*\nu=\tau_{v(u)}v_*\nu .
+\]
+至多有 $d-1$ 行在 $u$ 上取值为零。对其余每行，上述恒等式推出 $v_*\nu=0$，因为非空有限支撑不可能在非零平移下保持不变。这样的行至少有一条，故 $\sum_a\eta_a=0$。于是这 $n$ 个不同代表元分成两个互不相交的集合，各含 $n/2$ 个点，在所有这些行上均无法区分。
+\end{proof}
+
+\begin{proof}[定理~\ref{th:power} 的证明续]
+若行数超过 $T_n$ 时仍有歧义，则由引理~\ref{le:split}，在 $m'\ge m-(d-1)$ 行上仍有规模减半的歧义。当 $n/2\ge2$ 时，
+\[
+          m'> (d+C)\left(L-1-\frac1{B+1}\right)\ge T_{n/2},
+\]
+因为减半后 $C$ 和 $B$ 均减小。如果原点数不是二的幂，最终会遇到不小于三的奇数，这不可能。因此得到了所述间隙，结合式~\eqref{eq:window} 也得到了对 $\alpha_n$ 的估计。
+
+若点数是二的幂，则经过 $\log n$ 步后剩下单点歧义，这至多能发生在 $d-1$ 个代数独立的行上。因此，只要有歧义且行数超过 $T_n$，就有 $m\le(d-1)L$。维数条件给出 $(d+C)/(B+1)\ge(C+1)L$，即 $T_n\le(d-1)L$。由此对任何 $n$，上述一般位置的方向表只要行数超过 $(d-1)L$ 就不会产生歧义。结合式~\eqref{eq:product} 即得点数为二的幂时两个门槛的精确值。
+\end{proof}
+
+\section{用两个交替和构造七点歧义}\label{sec:seven}
+对七点问题，乘积下界~\eqref{eq:product} 给出 $3(d-1)+1$。我们将说明，如何在 $3(d-1)$ 行的歧义基础上再容纳两行。办法是将两个乘积相减，两个乘积在前三组方向上的投影均为零。在每个额外方向上，只要求两个乘积投影后相同。两个空集项抵消，点数由八降为七。
+
+\subsection{相关行与倍增}
+为清楚起见，先回顾文献\cite[定理 1.2(a)]{ls} 中三点障碍的一个证明。给定 $2d-1$ 行，留出一行 $v$，取非零向量 $u,w$ 分别属于其余两组各 $d-1$ 行的公共核。若 $v$ 消去其中任一向量，则取 $P(u,w)$ 即可。若两向量平行，则两组均消去 $u$，于是可取 $P(u,z)$，其中 $0\ne z\in\ker v$。在其余情形下，缩放使 $v(u)=v(w)=1$。此时 $P(u,w,u-w)$ 在所有行上的投影均为零。单点项 $u$ 和二元子集 $w,u-w$ 对应的项在 $u$ 处抵消，两侧各剩至多三个点。
+
+对任意表示歧义的非零带符号测度 $\mu$ 和 $u\ne0$，由支撑有限，差 $\mu-\tau_u\mu$ 仍非零。它在原有各行上的投影仍为零，在每个消去 $u$ 的行上的投影也为零。此操作至多使列表大小翻倍。特别地，若一张 $3d-1$ 行的表中有 $d$ 行线性相关，则对其余 $2d-1$ 行应用三点障碍，再沿这组相关行的一个非零公共核向量倍增。两侧各用六点便足够，再补至七点即可。
+
+\subsection{选取三个组}
+假设方向表具有满火花性。令 $D=d-1$，留出两行 $v,w$，其余有 $3D$ 个行标号。对每个 $D$ 元子集 $S$，记 $u_S$ 为被这些行消去且满足 $v(u_S)=1$ 的唯一向量，令 $h_S=w(u_S)$。满火花性保证了存在性、唯一性和 $h_S\ne0$。
+
+\begin{lemma}\label{le:groups}
+存在一个划分，将剩余标号分为三个 $D$ 元子集，使相应的 $h_S$ 两两不同。
+\end{lemma}
+\begin{proof}
+只差一个元素的两个子集取值不同。否则 $u_S-u_{S'}$ 将被公共的 $D-1$ 行和 $v,w$ 同时消去，从而 $u_S=u_{S'}$。于是并集的 $d$ 行消去同一个非零向量，矛盾。这也解决了 $D=1$ 的情形。
+
+均匀随机选一个有序等分。给定第一组，第二组是从其余 $2D$ 个标号中均匀选取的 $D$ 元子集。在这些子集中，具有指定取值的子集两两不共享任何 $(D-1)$ 元子集。对 $(D-1)$ 元子集计数可知其比例至多为
+\[
+                  \frac{\binom{2D}{D-1}}{D\binom{2D}D}
+                    =\frac1{D+1}.
+\]
+存在两组取值相等的概率至多为 $3/(D+1)$，这在 $D\ge3$ 时已经足够。
+
+对 $D=2$，将六个标号上的完全图的边按其取值着色。同色边不相交，所以每个颜色类的大小为 $s_c\le3$。同色边对总数满足
+$\sum_c\binom{s_c}2\le\sum_c s_c=15$。每个这样的边对唯一地延拓为一个完美匹配，完美匹配共有 $5\cdot3=15$ 个。若不等式严格成立，就留下一个三色互异的匹配。若取等号，每个非空颜色类有三条边，其自身构成的完美匹配被计数三次，仍有某个匹配未被计入。
+\end{proof}
+
+\subsection{使最后两行的投影相同}
+对选出的三组按模三编号，相应的向量和取值简记为 $u_i,h_i$。取
+\[
+          a_i=h_{i+1}u_i,\qquad b_i=h_{i+2}u_i,\qquad
+          \mu=P(a_0,a_1,a_2)-P(b_0,b_1,b_2).
+\]
+第 $i$ 组中的每一行同时消去 $a_i$ 和 $b_i$。两列边向量在 $v$ 上的读数分别是各 $h_i$ 的一个排列。在 $w$ 上的读数分别是三个两两乘积 $h_0h_1,h_1h_2,h_2h_0$ 的一个排列。因此也有 $v_*\mu=w_*\mu=0$。消去两个空集项后，每侧剩下七个标号。以平面为例，令 $v,w$ 为两个坐标泛函，取其余各行为 $(-h_i,1)$，其中 $(h_0,h_1,h_2)=(1,2,3)$。此时 $u_i=(1,h_i)$，两列边向量在两个预留方向上的读数分别为 $\{1,2,3\}$ 和 $\{2,3,6\}$。
+
+尚需排除完全抵消。三个向量 $u_i$ 两两不平行，因为任意两组合起来至少含 $d$ 行。三向量不一定线性无关。
+
+\begin{lemma}\label{le:boxes}
+设 $a_0,a_1,a_2$ 非零且两两不平行。若 $b_i=t_i a_i$，其中每个 $t_i\notin\{0,1\}$，则 $P(a_0,a_1,a_2)\ne P(b_0,b_1,b_2)$。
+\end{lemma}
+\begin{proof}
+沿在三条边上都非零的泛函 $x$ 投影。投影后最大的子集和的系数为 $(-1)^p$，其中 $p$ 是取值为正的边数。若某一条边的取值绝对值严格最小，则将这一条边的取舍翻转是得到次大和的唯一方式。此项不会抵消，支撑中最大值和次大值的差恰为该绝对值。
+
+固定 $i$，由不平行性，可选取 $x_0$ 消去 $a_i$ 而不消去另外两条边。施加适当的充分小扰动，使两列中第 $i$ 条边取值的绝对值均严格最小且非零。若测度相同，则两间距必相等，故 $|t_i|=1$。对每个 $i$ 重复这一论证，三个比值都只能取 $t_i=-1$。于是两列中取值为正的边数互补，总和为三。两列的首项系数符号相反，矛盾。
+\end{proof}
+
+\begin{proof}[定理~\ref{th:small} 的证明续]
+此处由引理~\ref{le:groups} 可知 $t_i=h_{i+2}/h_{i+1}\notin\{0,1\}$，故引理~\ref{le:boxes} 证明了 $\mu$ 非零。结合存在线性相关行的情形，这就处理了 $3d-1$ 行的情况。对 $q(d-1)+2$ 行，先对其中 $3d-1$ 行应用上述构造，再把其余行分为 $q-3$ 组，每组 $d-1$ 行，逐组沿一个非零公共核向量倍增一次。补点即可在每个指定点数 $n$ 上得到分离失败的例子。删行仍保留歧义，故门槛下界得证。
+\end{proof}
+
+\section{小点数与未决问题}
+固定 $n$ 时，定理~\ref{th:slope} 中的系数无法区分只相差常数的相邻点数的门槛。例如，虽然六点与七点的典型斜率同为三，但在 $d\ge10$ 时，点数从六增至七，必要行数至少增加一。表~\ref{tab:small} 汇集了这一比较所用的结果。表中其他上界来自独立证明，定理~\ref{th:slope} 至~\ref{th:small} 均不依赖这些上界。
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$n$ & 维数 & 两个门槛 & 结论来源\\
+\midrule
+3 & $d\ge2$ & $2d$ & 伴稿\cite{small}\\
+4 & $d\ge2$ & $3d-2$ & 伴稿\cite{small}\\
+5 & $d=2$ & $5$ & \texttt{F51Plane} \cite{formal}\\
+5 & $d\ge3$ & $3d-2$ & \texttt{Tri51} \cite{formal}\\
+6 & $d\ge10$ & $3d-1$ & \texttt{Hex52} \cite{formal}\\
+7 & $17\le d\le31$ & $[3d,3d+3]$ & 定理~\ref{th:small} 与 \texttt{Hept52}\cite{formal}\\
+7 & $d\ge32$ & $3d$ & 定理~\ref{th:small} 与 \texttt{Seven53}\cite{formal}\\
+\bottomrule
+\end{tabular}
+\caption{本文及独立工作的结果。单个数值表示两个门槛均等于此值，区间表示两个门槛分别落在该区间内。定理~\ref{th:small} 中的七点下界在 $d\ge2$ 时就已成立。}
+\label{tab:small}
+\end{table}
+
+来自独立形式化工作的表项\cite{formal} 均已有完整的 Lean 证明。对七点，高维的精确值结合了本文证明的下界和一项独立证明。后者在 $3d$ 行时对代数独立表排除了全部歧义。目前仍需确定这一结论的维数起点能降到多低。即使环境维数很高，第~\ref{sec:seven}~节所用的三个向量也只张成至多三维的空间。因此，若论证只考虑含许多线性无关差向量的配置，便可能漏掉这个下界例子。
+
+对更大的 $n$，是否 $\alpha_n$ 总等于 $\floor{\log(2n)}$？只要在式~\eqref{eq:lp} 中找到一个目标值更大的可行配置即可否定这一猜想。反过来，若想证明它成立，就需对可实现的交维数施加比单独的熵界更强的限制。另一个自然的问题是，特殊方向表能否比一般方向表取得更小的首项系数。引理~\ref{le:real} 在几乎每张表上实现固定配置，因此仍留下了这一可能性。
+
+\paragraph{证明核验}
+形式化命题及其假设可查阅 Lean 源码\cite{formal}。特别地，引理~\ref{le:finite} 中实代数判定的有效性依赖文献\cite{basu}，属于纸面论证。内核对形式化定理的检查并不保证正文表述、文献比较或从原问题到形式定义的转写正确。
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{basu}
+S. Basu.
+Algorithms in real algebraic geometry: a survey.
+\href{https://arxiv.org/abs/1409.1534v1}{arXiv:1409.1534v1} (2014).
+
+\bibitem{bcdz}
+J. Brakensiek, Y. Chen, M. Dhar and Z. Zhang.
+Combinatorial bounds for list recovery via discrete Brascamp--Lieb inequalities.
+\emph{Proc. STOC} (2026), 365--376.
+\href{https://doi.org/10.1145/3798129.3800756}{DOI 10.1145/3798129.3800756}.
+文中编号依据 \href{https://arxiv.org/abs/2510.13775v2}{arXiv:2510.13775v2}.
+
+\bibitem{dym}
+N. Dym, M. Wellershoff, E. Tsoukanis, D. Levy and R. Balan.
+Quantitative bounds for sorting-based permutation-invariant embeddings.
+\emph{IEEE Trans. Inform. Theory} \textbf{72} (2026), 4297--4311.
+\href{https://doi.org/10.1109/TIT.2026.3679460}{DOI 10.1109/TIT.2026.3679460}.
+文中编号依据 \href{https://arxiv.org/abs/2510.22186v3}{arXiv:2510.22186v3}.
+
+\bibitem{hsw}
+M. Holler, A. Schl\"uter and B. Wirth.
+Dimension reduction, exact recovery, and error estimates for sparse reconstruction in phase space.
+\emph{Appl. Comput. Harmon. Anal.} \textbf{70} (2024), 101631.
+\href{https://doi.org/10.1016/j.acha.2024.101631}{DOI 10.1016/j.acha.2024.101631}.
+文中编号依据 \href{https://arxiv.org/abs/2112.09743v2}{arXiv:2112.09743v2}.
+
+\bibitem{ls}
+C. G. Lester and R. H. S{\o}rensen.
+How many sorted projections determine any $n$ points in $\mathbb R^k$?
+\href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4} (2026).
+
+\bibitem{lms}
+M. Levi, J. Mosheiff and N. Shagrithaya.
+Random Reed--Solomon codes and random linear codes are locally equivalent.
+\emph{Proc. FOCS} (2025), 2097--2131.
+\href{https://doi.org/10.1109/FOCS63196.2025.00112}{DOI 10.1109/FOCS63196.2025.00112}.
+文中编号依据 \href{https://arxiv.org/abs/2406.02238v7}{arXiv:2406.02238v7}.
+
+\bibitem{small}
+J. Zhang.
+Sharp uniform projection thresholds for triples and quadruples.
+配套论文，2026 年。
+
+\bibitem{formal}
+J. Zhang.
+Lean proofs for unlabeled projection recovery.
+\href{https://github.com/ypp6rc46vr-commits/unlabeled-projection-recovery/tree/main/lean}{无标号投影恢复项目的 Lean 源码库}，2026 年。
+
+\end{thebibliography}
+\end{document}

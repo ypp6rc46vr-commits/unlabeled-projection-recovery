@@ -1,0 +1,273 @@
+% !TeX program = xelatex
+% 中文单栏审阅稿，使用 XeLaTeX 编译三次。
+\documentclass[UTF8,scheme=plain,zihao=5,fontset=none,a4paper,twoside]{ctexart}
+\usepackage[textwidth=160mm,top=27mm,bottom=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{needspace,booktabs,array,enumitem,fancyhdr}
+\usepackage{unicode-math}
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setmathfont{STIXTwoMath-Regular.otf}
+\providecommand{\square}{\mdlgwhtsquare}
+\defaultCJKfontfeatures{}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\setCJKfamilyfont{cnfang}{FandolFang-Regular.otf}
+\newcommand{\hei}{\sffamily\bfseries}
+\newcommand{\papertitle}{三点与四点多重集的一致投影恢复精确阈值}
+\newcommand{\byline}{Jiming Zhang}
+\newcommand{\keyterms}{无标号投影，多重集，分离性，置换，代数独立}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\byline},pdfkeywords={\keyterms}}
+\renewcommand{\refname}{参考文献}\renewcommand{\tablename}{表}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[CE]{\small\byline}
+\fancyhead[CO]{\small\papertitle}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{1.7pt plus .4pt}
+\setlist{leftmargin=2em,topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.31}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\paperfront}{%
+  \thispagestyle{opening}
+  \begingroup\centering
+  {\hei\fontsize{21bp}{29bp}\selectfont\papertitle\par}
+  \vskip 9pt{\fontsize{14bp}{17bp}\selectfont\byline\par}
+  \endgroup\vskip 14pt
+  \hrule height .55pt\vskip 7pt
+  \begingroup\CJKfamily{cnfang}\linespread{1.0}\fontsize{10bp}{15.8bp}\selectfont
+  \setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+  \noindent{\hei 摘\quad 要}\quad\ignorespaces}
+\newcommand{\closefront}{\par\vskip 4pt\noindent{\hei 关键词}\quad\keyterms\par
+  \endgroup\vskip 8pt\hrule height .55pt\relax}
+\newtheoremstyle{printthm}{6pt}{5pt}{\normalfont}{}{\hei}{}{1em}{}
+\theoremstyle{printthm}
+\renewcommand{\proofname}{证明}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\ctexset{section={format=\hei\fontsize{14bp}{18bp}\selectfont,beforeskip=14pt,afterskip=6pt},subsection={format=\hei\fontsize{12bp}{16bp}\selectfont,beforeskip=9pt,afterskip=5pt}}
+\renewcommand{\paragraph}[1]{\par\Needspace{3.2\baselineskip}\addvspace{5pt}\noindent{\hei #1}\quad\ignorespaces}
+\begin{document}
+\paperfront
+每个方向给出点云在该方向上标量投影的多重集，不同方向的观测之间没有对应关系。若须在选取点云之前固定方向，要区分给定大小的所有点云，至少需要多少个方向？在维数 $d\ge2$ 时，三点和四点的精确答案分别为 $2d$ 和 $3d-2$。无论要求存在一组可用方向，还是要求几乎每组方向都可用，答案都相同。点可以重复。对三点情形，我们按匹配置换的奇偶性将观测行配对。对四点情形，我们计算描述投影对所成空间所需的参数个数。低秩的例外情形迫使两组点形成一个平行六面体的八个顶点，而两组顶点不可能在所有给定方向上都有相同的投影。
+\closefront
+
+\section{失去对应关系的代价}\label{sec:problem}
+仅看两个坐标轴上的投影，无法区分以下两组三点。
+\[
+ \{(0,0),(1,1),(2,2)\}\quad\text{与}\quad
+ \{(0,1),(1,2),(2,0)\}
+\]
+两组点在每个坐标轴上的读数都是 $0,1,2$。方向 $(1,1)$ 能区分这两组点。然而，在平面上无论怎样选取三个方向，总会有某两组三点无法区分。在点的位置未知时就要确定的观测方案，须对所有点组同时有效。
+
+记 $V=(v_1,\ldots,v_m)$ 为 $\R^d$ 中的方向表。对于点组 $X=(x_1,\ldots,x_n)$，记 $P_V(X)$ 为如下 $m$ 个列表。将内积 $\inner{v_i}{x_a}$ 按行分别排序，每一行 $i$ 得到一个列表。称方向表 $V$ 具有分离性，如果 $P_V(X)=P_V(Y)$ 蕴含存在同一个置换将 $X$ 变为 $Y$。用 $M_n(d)$ 表示存在分离表所需的最少行数 $m$，用 $G_n(d)$ 表示按勒贝格测度几乎每张表都具有分离性所需的最少行数 $m$。
+
+\begin{theorem}\label{th:main}
+对任意 $d\ge2$，有
+\[
+ M_3(d)=G_3(d)=2d,\qquad M_4(d)=G_4(d)=3d-2.
+\]
+在这两种情形下，若具有相应行数的表的全部坐标在 $\Q$ 上代数独立，则该表必有分离性。
+\end{theorem}
+
+对于 $m\ge d$ 的方向表，若任意 $d$ 行均线性无关，则称其为满火花表。对这类表，一般充分界为 $n(d-1)+1$ \cite[Theorem 4]{dym}。事实上，固定左侧一点，它与右侧同一点至少有 $d$ 次匹配。消去这个公共点并重复上述步骤即可。Holler、Schlüter 和 Wirth \cite[Corollary 49]{hsw} 还证明，即使允许任意非负测度作为竞争对象，也有相应的保证。在五维空间中，一般界对三点要求十三行，对四点要求十七行。定理~\ref{th:main} 分别将行数减至十行和十三行。减少行数的关键是利用不同点对之间共有的约束。
+
+Lester 和 Sørensen \cite[Theorem 1.2, Remark 3.1 and Section 7]{ls} 已证明三点情形下 $2d-1$ 行不足，给出了低维例子，并提出 $2d$ 行是否总是足够的问题。对于四点，Dym 等人 \cite[Theorem 5]{dym} 的下界排除了 $3(d-1)$ 行。为明确重数所起的作用，下文一并给出两个下界的证明。本文的主要结果是与这些下界吻合的两个上界。结论针对精确数据，未给出快速重建算法或噪声容限。
+
+\section{逐行匹配与下界}\label{sec:lower}
+若方向表的各行张成全空间，则各行投影之和相等给出 $\sum_a x_a=\sum_a y_a$。减去两组点的公共质心，记
+\[
+ E_n=\{z\in\R^n:\textstyle\sum_a z_a=0\},\quad H_n=E_n\oplus E_n,\quad
+ F(v)=\big((\inner{v}{x_a})_a,(\inner{v}{y_a})_a\big).
+\]
+对每行均存在置换矩阵 $g$，使 $F(v_i)$ 落在以下图子空间内
+\[
+ L_g=\{(gz,z):z\in E_n\}.
+\]
+这里用 $g(a)$ 表示与左侧标号 $a$ 匹配的右侧标号，因而 $(gz)_a=z_{g(a)}$。存在全局匹配等价于 $\im F\subseteq L_g$ 对某个 $g$ 成立。反过来，借助欧氏内积，任何取值于 $H_n$ 的线性映射的各坐标都给出两组已中心化的点。
+
+\begin{lemma}\label{le:lower}
+任意 $2d-1$ 行的方向表都无法分离全部三点多重集，任意 $3(d-1)$ 行的方向表都无法分离全部四点多重集。
+\end{lemma}
+\begin{proof}
+对于三点，若某 $d$ 行线性相关，分别取非零向量 $u,v$ 垂直于这些行和其余各行。则 $\{0,\pm(u+v)\}$ 与 $\{0,\pm(u-v)\}$ 不同，但在每一行上的投影相同。
+
+否则，在 $E_3$ 上选取一个不由置换诱导的旋转。它的图子空间 $W$ 与三个反射的图子空间各交于一条直线，因为相对正交变换是反射。这三条直线互异，因为不同的反射仅在零向量处取值相同。将各行分为大小分别为 $d-1,d-1,1$ 的三组，要求线性映射 $\R^d\to W$ 将每组映入相应直线。由此得到 $2d-1$ 个标量齐次条件，而未知量有 $2d$ 个。非零解的秩不可能是一，否则至少 $d$ 行映为零。因此像空间为 $W$，从而得到所需的歧义。
+
+对于四点，将各行分成三组，每组 $d-1$ 行。对每组取非零向量 $u_j$ 垂直于该组各行。将 $u_1,u_2,u_3$ 的八个子集和按子集大小的奇偶性分组。翻转第 $j$ 位即可在相应一组的每一行上匹配这两个四点多重集。另取一个与三个向量均不垂直的辅助方向。选出在该方向上投影为正的所有向量，便得到唯一使投影和最大的子集。因此，即使部分子集和重合，两个多重集依然不同。两种情形下，较短的方向表都可先补足行数。
+\end{proof}
+
+\section{三点情形的奇偶分类与配对}\label{sec:three}
+取坐标共同代数独立的 $2d$ 行。此表必为满火花表。更一般地，要证明一个有理系数的多项式子式在此表上非零，只需举出使它非零的一次赋值。该赋值允许行重复，并可依赖逐行匹配的选择。
+
+为每行选定一个匹配，称为该行的颜色。在 $H_3$ 中，六个平面 $L_g$ 按奇偶性分成两类。同类的不同平面互补，因为非恒等的三轮换在 $E_3$ 中没有非零不动向量。异类平面交于一条直线。
+
+\paragraph{一对奇偶性相反的颜色频繁出现}
+若这样的两色合计至少出现 $d$ 行，则它们对应的平面张成一个包含 $\im F$ 的三维空间。其余每个平面与该三维空间恰交于一条直线，因为它与原来的一个平面互补，与另一个平面交于一条直线。于是所有行的像均在原来两个平面的并内。至少有一个平面包含 $d$ 行的像，因而包含整个像空间。以下假设每一对异类颜色合计出现次数均少于 $d$。
+
+\paragraph{某色至少占所在类的一半}
+设颜色 $g$ 出现 $a$ 次，所在类共有 $e$ 行，且 $2a\ge e$。这里允许空类。将 $F$ 投影到商空间，得到 $D:\R^d\to H_3/L_g$。其中 $a$ 个颜色为 $g$ 的行映为零。另一类的每种颜色要求行像落在二维商空间的一条指定直线上。这三条直线互异，因为任意两个对应平面都张成 $H_3$。
+
+令 $b=d-a$。另一类至少有 $2b$ 行，其中每种颜色均少于 $b$ 行。任选其中 $2b$ 行，依颜色连续排列，将位置 $j$ 和 $j+b$ 配对，其中 $1\le j\le b$。每对中两行的颜色不同。零像条件和直线条件一共给出 $2d$ 个关于 $D$ 的标量方程。把前 $a$ 个坐标向量赋给必须映为零的行，将其余坐标向量逐个赋给各对行，每对共用一个向量。这迫使 $D=0$，故行列式非零。原表因而也满足 $\im F\subseteq L_g$。
+
+\paragraph{两类均严格平衡}
+现设每种颜色的出现次数均严格小于所在类行数的一半。若两类的行数均为偶数，按前述方法在类内配对，每对取一个不同的基向量。由互补性，在这组基上有 $F=0$，从而 $4d$ 个标量方程满秩。
+
+若两类的行数均为奇数，则在每类的三种颜色中各留一行。对大小为 $2q+1$ 的类，余下每种颜色至多出现 $q-1$ 次，故配对可消去 $d-3$ 个坐标。以 $E_3$ 的前两个分量为坐标，记
+\[
+ R=\begin{pmatrix}0&1\\-1&-1\end{pmatrix},\qquad
+ J=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}.
+\]
+在余下的三维空间中，给颜色 $I,R,R^2,J,JR,JR^2$ 依次赋予以下各行。
+\[
+ e_1,\ e_2,\ e_3,\ e_1+e_2,\ e_1+e_3,\ e_2+e_3
+\]
+将六个分块 $(I,-g_i)\otimes v_i^{\mathsf T}$ 逐个叠放，得到一个 $12\times12$ 矩阵，直接展开可得其行列式为 $-27$。最后一个秩检验由此完成，三点情形的上界得证。
+
+\section{四点情形与匹配施加的约束数}\label{sec:count}
+固定坐标共同代数独立的 $m=3d-2$ 行，假定存在两个不同的四点多重集，它们在每一行上的投影相同。若两组点有公共点，则可消去该点。由于 $m>3(d-1)$，第~\ref{sec:problem} 节的满火花论证即可给出矛盾。因此每一对左右点的差都非零，且在选定的逐行匹配中每对至多出现 $d-1$ 次。事实上每一对都出现，因为另三种选择总共至多覆盖 $3(d-1)$ 行。若一侧有重合点，同一点就有 $2m$ 次匹配，分给四个可能的搭档，而每个搭档至多参与 $d-1$ 行，矛盾。故八个点两两不同。
+
+将两组点中心化，记 $H=H_4$、$E=E_4$、$U=\im F$、$r=\dim U$。每个 $L_g$ 都是 $H$ 中的有理三维子空间。令
+\[
+ k_g=r-\dim(U\cap L_g)
+     =\dim\spn\{x_a-y_{g(a)}:1\le a\le4\},\qquad k_i=k_{g_i}.
+\]
+将映射 $(s,t)\mapsto s-gt$ 作用于 $F$ 即得上式中的等号。因此 $1\le k_i\le3$。对于秩一匹配，四个差向量均落在同一条过原点的直线上，称为差方向。采用这一差方向的每一行都与之垂直，即使对应的置换不同，总共也至多有 $d-1$ 行。
+
+\begin{lemma}\label{le:count}
+若 $U$ 有一组基，其各坐标所属的实子域的超越次数至多为 $t$（以 $\Q$ 为基域），则
+\begin{equation}\label{eq:budget}
+ \sum_{i=1}^m k_i < rd+t.
+\end{equation}
+\end{lemma}
+\begin{proof}
+在上述基下将 $F$ 写为 $r\times d$ 矩阵，并用一个非零元素除整个矩阵。各匹配空间的原像不变。将归一化后的矩阵元素加入该域，至多再需 $rd-1$ 个参数。在扩大的域上，行 $v_i$ 满足秩为 $k_i$ 的线性方程组，故至多再添 $d-k_i$ 个分量即可得到该行的全部坐标。由共同代数独立性可得
+\[
+ md\le t+rd-1+\sum_{i=1}^m(d-k_i).
+\]
+描述 $U$ 的域可以依赖整张表。
+\end{proof}
+
+以下用到两条初等规则。指定一个 $a$ 维子空间时，若所在空间为已知的 $b$ 维空间，只需将一个可逆子式化为单位阵，至多用 $a(b-a)$ 个参数。若还要求包含某个已知子空间，可先取商。求和、交及零化子均只需在现有系数域上做线性运算。
+
+\subsection{秩为一或二}
+秩不可能为一，否则所有行都在 $\ker F$ 中。当 $r=2$ 时，每个方程 $s_1=t_b$ 在 $U$ 中确定一条直线，因为 $x_1\ne y_b$。所有行的像落在至多四条直线上。在 $U$ 中选取坐标，将其中三条互异直线化为两条坐标轴和对角线。若不足三条，则先补入辅助直线。将前两条直线上的基向量分别作伸缩即可实现这个变换。第四条直线至多需要一个斜率参数。将换基直接并入 $F$ 的秩二矩阵，再把一个非零元素归一化。此时所有直线和矩阵合计至多用 $2d$ 个参数，无须恢复 $U$。每一行满足一个非零线性方程，得到 $md\le 2d+m(d-1)$，与 $d\ge3$ 矛盾。
+
+\subsection{平面上的四行}
+当 $d=2$ 时，四个匹配将左右两组点之间完全二部图的边分成四份。若其中两个匹配的并连通，则它们形成一个八环。按模四重新编号，可使它们成为 $j\mapsto j$ 和 $j\mapsto j+1$。剩下的边对应偏移量二和三，也构成一个八环。令前两个匹配的方向都为 $e_1$，另两个都为 $e_2$。这迫使所有第一坐标相等，所有第二坐标也相等。此赋值说明，关于十六个标量的方程组有一个十四阶子式非零。由代数独立性，该子式在原表上仍非零。核已经包含平移子空间，故只能有八点全部重合这一种情形。
+
+若没有两个匹配的并连通，则重新编号，使其中一个匹配为恒等置换。其余置换都没有不动点，又不能是四轮换，因而恰为三个双换位。考虑下列任一向量。
+\[
+ c\in\{(1,1,-1,-1),(1,-1,1,-1),(1,-1,-1,1)\}
+\]
+四个匹配中有两个保持该向量不变，另两个使它反号。令 $X_c=\sum_a c_a x_a$、$Y_c=\sum_b c_b y_b$。用 $c$ 对各行匹配方程加权求和，可知有两条线性无关的行零化 $X_c-Y_c$，另两条线性无关的行零化 $X_c+Y_c$。故这两个加权向量都为零。上述三个向量与常向量构成一组基，再由中心化可知八个点全为零。
+
+\section{多个匹配空间的交}\label{sec:rank}
+以下可设 $r\ge3$。在少数情形中，若按任意 $r$ 维子空间计算，参数个数就会过多。下列两个观察可解决这一问题。
+
+\paragraph{二次插值}
+当 $d=3,4$ 时，有 $m\ge d(d+1)/2$。一个齐次二次式由它在各行上的值确定，取坐标向量和两两之和即可给出非零行列式的见证。令 $Q(s,t)=\|s\|^2-\|t\|^2$，则二次式 $Q\circ F$ 在每一行上为零，故恒为零。于是 $U$ 是极化双线性型 $B$ 的全迷向子空间，该型由 $Q$ 得到。第一投影为单射，故 $r\le3$。取等时，像空间是 $E$ 上某个正交变换的图子空间。描述它至多需要三个参数。在代数正交归一基下，第一个单位列向量用两个参数，第二列在其正交补内用一个参数，第三列只有两种选择。每个 $L_g$ 关于 $B$ 的正交补均为自身。
+
+\paragraph{不同的差方向}
+差方向不同的两个秩一匹配不能共边，因为每条边的差向量均非零。其相对置换只能是四轮换或双换位。由各循环内坐标相同及坐标和为零，$L_g\cap L_h$ 的维数为相对置换的循环数减一，因而至多为一。两个超平面 $K_g=U\cap L_g$ 和 $K_h=U\cap L_h$ 的交维数至少为 $r-2$。因此 $r\ge4$ 时不可能有两个不同的差方向。当 $r=3$ 时，两个超平面的原像具有不同的法向，故两超平面不同。于是
+\[
+ C=K_g\cap K_h=L_g\cap L_h,\qquad U=K_g+K_h,
+\]
+其中 $C$ 为有理直线，且相对置换为双换位。
+
+\subsection{秩为三}
+按各行实际采用的秩一匹配的不同差方向数分类。其余每行对式~\eqref{eq:budget} 左端的贡献至少为二。
+
+\paragraph{至多一个方向}
+此时 $\sum_i k_i\ge 2m-(d-1)=5d-3$。当 $d=3,4$ 时，式~\eqref{eq:budget} 中取 $t=3$ 即得矛盾。若 $d\ge5$ 且无此类方向，则使用 $2m=6d-4\ge3d+9$，因为任意三维子空间只需九个参数。若恰有一个方向，先指定平面 $K_g$ 在 $L_g$ 中的位置，再指定直线 $U/K_g$ 在 $H/K_g$ 中的位置。这只需 $2+3=5$ 个参数，而 $5d-3\ge3d+5$。
+
+\paragraph{恰有两个方向}
+此时 $\sum_i k_i\ge 2m-2(d-1)=4d-2$。两个平面 $K_g,K_h$ 都包含已知直线 $C$，故各需一个参数。当 $d\ge4$ 时，由 $4d-2\ge3d+2$ 即可得出矛盾。若 $d=3$，则由全迷向性有
+\[
+ K_h=L_h\cap K_g^{\perp_B}.
+\]
+事实上，$C$ 与 $L_h$ 正交，而 $K_g$ 中任何不在 $C$ 上的向量都不属于 $L_h=L_h^{\perp_B}$，故恰好增加一个非零条件。因此只需指定 $K_g$，且 $4d-2=3d+1$。
+
+\paragraph{至少三个方向}
+任选三个方向。重新编号，使前两个匹配为恒等置换和 $(12)(34)$。第三个匹配避开它们的所有边，故必须互换这两个块。在 $C$ 上，两侧坐标列表相等，且形如 $(a,a,-a,-a)$。第三个图子空间与 $C$ 仅交于零。因此三个原像超平面交于 $\ker F$，余维为三。它们的法向量，即三个差方向，线性无关。
+
+中心化后的点张成的空间维数为 $r=3$，即 $F$ 的行秩。以三个差方向作为这个空间的坐标轴。对每一点和任一坐标，都有一个搭档与该点只在这个坐标上不同。固定一个坐标，每个非空切片至少含四点。因为另两个坐标中，一个至少取两个值，在每个值下另一个又至少取两个值。总共只有八点，而每个坐标轴至少有两个切片，故每个坐标恰取两个值。八个点遍历这三个二元集的笛卡儿积。
+
+若一行与三条轴均不垂直，则它在这八个顶点上有唯一的最大值，与两组点的投影列表相同矛盾。因此三个超平面覆盖所有行，但它们至多覆盖 $3(d-1)<m$ 行。
+
+\subsection{秩为四至六}
+此时 $d\ge5$。记 $W=U^\circ$ 与 $D_g=L_g^\circ$ 为对偶空间 $H^*$ 中的零化子，则
+\[
+ \dim(W\cap D_g)=6-\dim(U+L_g)=3-k_g.
+\]
+每个秩二匹配都给出 $W$ 中的一条直线，且该直线包含在已知三维空间 $D_g$ 中。
+
+\begin{lemma}\label{le:line}
+对一个固定的非零余向量，使其属于 $D_{g_i}$ 的行至多有 $2(d-1)$ 行。
+\end{lemma}
+\begin{proof}
+由通常的内积将对偶空间与 $H$ 等同。余向量 $(a,b)$ 零化 $L_g$ 当且仅当 $a_j=-b_{g(j)}$ 对所有 $j$ 成立。若存在这样的匹配，则 $a$ 非零，且因坐标和为零而非常向量。选取标号 $j$，使该处的坐标值至多出现两次。这样能与 $j$ 匹配的标号至多有两个，而每条边至多用 $d-1$ 次。
+\end{proof}
+
+当 $r=4$ 时，一个秩一匹配即迫使 $L_g\subset U$，故只需两个参数指定 $H/L_g$ 中的一条直线。差方向只能有一个，于是 $\sum_i k_i\ge5d-3\ge4d+2$。若没有秩一匹配，则 $W$ 是平面。秩二匹配给出的两条不同直线可以确定该平面，每条直线用两个参数。若仅有一条这样的直线，指定它需两个参数，将其扩张为平面再需四个。后一情形可用引理~\ref{le:line} 限制秩二行的数量。
+
+当 $r=5$ 时，秩一不可能出现，而 $W$ 本身就是一条直线。若存在秩二行，则在相应的 $D_g$ 内指定这条直线只需两个参数，并可再次使用引理~\ref{le:line}。若无秩二行，则所有行的秩均为三。当 $r=6$ 时，$U=H$。其余各项比较汇总如下。中列给出下界，表中每一行都与式~\eqref{eq:budget} 矛盾，这里用到 $d\ge5$。
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+情形 & $\sum_i k_i$ & $rd+t$\\
+\midrule
+$r=4$，$W$ 中有两条不同的直线 & $6d-4$ & $4d+4$\\
+$r=4$，$W$ 中只有一条这样的直线 & $7d-4$ & $4d+6$\\
+$r=4$，所有行均为秩三 & $9d-6$ & $4d+8$\\
+$r=5$，存在秩二行 & $7d-4$ & $5d+2$\\
+$r=5$，所有行均为秩三 & $9d-6$ & $5d+5$\\
+$r=6$ & $9d-6$ & $6d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+至此已穷尽所有可能的秩。坐标不满足共同代数独立条件的表落在可数个非零有理系数多项式零集的并中，因而组成零测集。结合引理~\ref{le:lower} 即证定理~\ref{th:main}。在一维空间中，两种点数都只需要一个非零方向。
+
+\section*{形式化验证进展}
+截至 2026 年 12 月 18 日，Lean~4 已验证两个精确阈值，包括任意表下界以及代数独立表对所有点组的一致恢复。形式化论证在部分情形下采用了不同的坐标计算。三点证明中所列行列式只需验证其非零性。
+
+
+
+
+\begin{thebibliography}{9}
+\bibitem{dym}
+N.~Dym, M.~Wellershoff, E.~Tsoukanis, D.~Levy and R.~Balan.
+Quantitative bounds for sorting-based permutation-invariant embeddings.
+\emph{IEEE Transactions on Information Theory} \textbf{72} (2026), 4297--4311.
+\href{https://doi.org/10.1109/TIT.2026.3679460}{doi:10.1109/TIT.2026.3679460}.
+\href{https://arxiv.org/pdf/2510.22186v3}{arXiv:2510.22186v3}.
+\bibitem{hsw}
+M.~Holler, A.~Schl\"uter and B.~Wirth.
+Dimension reduction, exact recovery, and error estimates for sparse reconstruction in phase space.
+\emph{Applied and Computational Harmonic Analysis} \textbf{70} (2024), 101631.
+\href{https://doi.org/10.1016/j.acha.2024.101631}{doi:10.1016/j.acha.2024.101631}.
+\href{https://arxiv.org/pdf/2112.09743v2}{arXiv:2112.09743v2}.
+\bibitem{ls}
+C.~G.~Lester and R.~H.~S{\o}rensen.
+How many sorted projections determine any $n$ points in $k$ dimensions?
+Preprint (2026). \href{https://arxiv.org/pdf/2611.06470v4}{arXiv:2611.06470v4}.
+\end{thebibliography}
+\end{document}
