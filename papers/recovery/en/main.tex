@@ -1,0 +1,470 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor}
+\definecolor{deep}{HTML}{14545C}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={How many unlabeled projections suffice in high dimension?},pdfauthor={Jiming Zhang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\typ}{\widetilde m}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathcal F}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ol}[1]{\overline{#1}}
+\allowdisplaybreaks
+\raggedbottom
+\title{How many unlabeled projections suffice\\in high dimension?}
+\author{Jiming Zhang}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A measurement of a point cloud returns the multiset of scalar projections along one known direction.
+How many directions suffice to determine every multiset of $n$ points in $\R^d$, including those chosen after the directions are known?
+For fixed $n$, the minimum number for almost every choice of directions is
+$\alpha_n d+O_n(1)$. We characterize $\alpha_n$ by finitely many rational linear programs and show that it lies between $\lfloor\log_2(2n)\rfloor$ and $\log_2(2n)$.
+When $n$ is a power of two and $d$ is sufficiently large, both the best and the almost-everywhere thresholds equal $(d-1)\log_2(2n)+1$.
+The proof bounds how often the spans of matching differences can meet a common subspace. Near equality in the resulting entropy bound forces an ambiguity to split into translates of two-point sets.
+A construction with two alternating sums of vertices shows that every table of $3d-1$ directions fails for seven points in every dimension $d\ge2$.
+\end{abstract}
+
+\section{The measurements and the thresholds}
+
+Suppose a sensor records one coordinate of each of several objects but cannot identify which object produced which reading. A second sensor records another coordinate, again without labels. For instance, the two diagonal pairs of a unit square give identical readings on both coordinate axes. The direction $(1,1)$ distinguishes them, with readings $\{0,2\}$ and $\{1,1\}$. Choosing directions to rule out \emph{all} ambiguities requires a uniform argument, since the ambiguous pairs may depend on the sensors.
+
+Let $V=(v_1,\ldots,v_m)$ be an ordered table of linear functionals on $\R^d$. For a multiset $X$ represented by $(x_1,\ldots,x_n)$ write
+\[
+ \mathcal P_V(X)=\big(\{\!\{v_i(x_1),\ldots,v_i(x_n)\}\!\}\big)_{i=1}^m .
+\]
+The braces keep multiplicities. Sorting each list gives equivalent data.
+We say $V$ \emph{separates} if $\mathcal P_V(X)=\mathcal P_V(Y)$ implies $X=Y$ as multisets. More explicitly, the premise allows a different permutation in each row, whereas the conclusion requires one permutation of the points. Write
+\begin{align*}
+ m_d(n)&=\min\{m:\text{some table with $m$ rows separates}\},\\
+ \typ_d(n)&=\min\{m:\text{Lebesgue-almost every table with $m$ rows separates}\}.
+\end{align*}
+The measure is on $\R^{m d}$. The unknown points can coincide. A table that separates also separates smaller multisets by adding common points. Appending rows preserves separation. We assume $n,d\ge2$ unless specified otherwise. All logarithms are binary.
+
+\subsection{Results}
+Use the abbreviations
+\[
+ N=2n,\qquad L=\log N,\qquad b=2n-2,\qquad
+ C=(n-1)^2,\qquad B=N(N-2).
+\]
+The following theorems distinguish the coefficient of $d$ from the additive term.
+
+\begin{theorem}[Fixed number of points]\label{th:slope}
+There is a computable rational number $\alpha_n$ given by the optimization in Section~\ref{sec:packing} such that
+\begin{align}
+ \lfloor L\rfloor &\le \alpha_n\le L, \label{eq:slope}\\
+ (d-2b)\alpha_n-n! &<\typ_d(n)\le\lfloor(d+C)\alpha_n\rfloor+1. \label{eq:window}
+\end{align}
+Thus $\typ_d(n)=\alpha_n d+O_n(1)$, and $\alpha_n=L$ holds exactly for powers of two.
+\end{theorem}
+
+\begin{theorem}[The additive term and a gap]\label{th:power}
+For every $n$,
+\[
+ (d-1)\lfloor L\rfloor+1\le m_d(n)\le\typ_d(n)
+ \le\lfloor(d+C)L\rfloor+1 .
+\]
+If $n$ is not a power of two, then
+\[
+ \typ_d(n)\le \left\lfloor(d+C)\left(L-\frac{1}{B+1}\right)\right\rfloor+1 .
+\]
+In particular $\alpha_n\le L-1/(B+1)$ in that case.
+Whenever $d\ge (B+1)(C+1)L$ we have
+$\typ_d(n)\le\lfloor(d-1)L\rfloor+1$ for every $n$.
+For $n=2^k$ in this range,
+\[
+ m_d(n)=\typ_d(n)=(k+1)(d-1)+1 .
+\]
+\end{theorem}
+
+For instance, eight points require exactly $4d-3$ rows for $d\ge45000$ by this criterion. The dimension cutoff is only sufficient. For four points a separate argument removes it altogether \cite{small}.
+
+\begin{theorem}[Seven points and doubling]\label{th:small}
+For all $d\ge2$, every table of $3d-1$ rows fails to separate seven-point multisets. More generally, for integers $q\ge3$ and $n\ge 7\cdot2^{q-3}$,
+\[
+                         m_d(n)\ge q(d-1)+3 .
+\]
+\end{theorem}
+
+The upper bounds hold for every table whose entries are jointly algebraically independent over $\Q$. This condition has full measure, since there are only countably many rational polynomials and the zero set of each nonzero polynomial is null by induction and Fubini's theorem. It passes to every subtable and implies that any $d$ rows are independent, the \emph{full spark} property. The lower bound in \eqref{eq:window} concerns typical tables. The lower bounds on $m_d(n)$ include tables with zero or repeated rows.
+
+\subsection{Relation to earlier work}
+Holler, Schl\"uter and Wirth \cite[Proposition 48 and Corollary 49]{hsw} obtain separation with $n(d-1)+1$ full spark directions, even for identifying a measure supported on at most $n$ points among all nonnegative measures. For equal-size multisets the same bound follows directly. Cancel common points. Each remaining left point must match a right point on every row, so some right point matches it at least $d$ times, forcing equality. Dym et al.\ \cite[Theorems 4 and 5]{dym} give the full spark bound and a product obstruction in the sorting model. For fixed $n\ge4$, the coefficient $L$ in Theorem~\ref{th:power} is smaller than $n$. Our upper bounds use a stronger genericity assumption and concern equal-size multisets.
+
+The preprint by Lester and S{\o}rensen \cite[Theorems 1.1--1.4]{ls} gives an $O(d\log n\log\log n)$ bound across dimensions and a zero-one law for generic behavior. This is useful when $n$ grows rapidly relative to $d$. Our additive term can be large in that range. Their Theorem~1.2 shows that $2d-1$ rows fail for three points, and gives the lower bound $q(d-1)+2$ for $3\cdot 2^{q-2}\le n<2^q$. Our seven-point construction adds one row to this lower bound in the top eighth of the range $[0,2^q)$ for $q\ge3$. In the plane their Lemma~3.3 already implies failure of five directions on six points. Their Remark~3.1 gives certificates for triples in dimensions three and four, and their open questions \cite[p.~21]{ls} ask about $2d$ in all dimensions.
+
+Two ingredients have close precedents in coding theory. The threshold formula of Levi, Mosheiff and Shagrithaya \cite[Proposition 4.3 and (11)]{lms} uses local subspaces over finite fields. Taking local spaces $U_i^\perp$ and a competing space $H^\perp$ in the dual of an ambient space gives
+\[
+ \dim U_i^\perp-\dim(U_i^\perp\cap H^\perp)
+       =\dim H-\dim(U_i\cap H).
+\]
+The resulting intersection terms also appear below. Brakensiek, Chen, Dhar and Zhang \cite[Proposition 2.9]{bcdz} pass from intersection inequalities for subspace designs to entropy inequalities over finite fields. We give a direct argument on the finite support of a real configuration. We need control of individual matching spaces when the aggregate entropy inequality is nearly sharp.
+
+\subsection{Proof strategy}
+A row that fails to distinguish two multisets annihilates every difference in a matching. We first remove the ambient coordinates from the description of the points. Counting parameters then bounds the intersections of all matching spans with any one subspace, simultaneously for the given ambiguity. Conversely a fractional assignment to matchings subject to these inequalities produces an ambiguity in almost every sufficiently large ambient space. This yields the slope. A flag of subspaces converts the inequalities to a bound on the entropy lost under quotient maps. Near equality, almost every matching either pairs points within two-point blocks or translates entire blocks. A cancellation identity then applies to the original table, including the rows that were discarded. This last step recovers the exact additive term.
+
+\section{Matching spans and the slope}\label{sec:packing}
+
+Cancel all common occurrences from a pair of distinct multisets with the same readings. Let $s$ be the remaining size on each side. If the table spans the dual, summing the readings in each row gives
+$\sum_j x_j=\sum_j y_j$. In particular $s\ne1$. Translate $x_1$ to zero and identify the span of all the remaining points with $E=\R^r$. The sum relation gives $1\le r\le2s-2$.
+
+For the optimization, allow \emph{every} such configuration, independently of the table. Thus $2\le s\le n$, the two labeled lists span $E$ together, $x_1=0$, their sums agree, and $x_j\ne y_k$ for all $j,k$. Points within either list may repeat. Each permutation $g\in S_s$ has a nonzero matching span
+\[
+                       U_g=\spn\{x_j-y_{g(j)}:1\le j\le s\}.
+\]
+For this configuration take the linear program
+\begin{equation}\label{eq:lp}
+ \max \sum_{g\in S_s}w_g,\quad
+ w_g\ge0,\qquad
+ \sum_{g\in S_s}w_g\dim(H\cap U_g)\le\dim H
+                       \quad\text{for every subspace }H\le E .
+\end{equation}
+Define $\alpha_n$ as the maximum over the configurations. The weights represent the number of rows of each matching type per ambient dimension.
+
+\begin{lemma}\label{le:finite}
+The maximum exists and is rational. A finite procedure computes it.
+\end{lemma}
+\begin{proof}
+Each constraint has an integer vector of length $s!+1$ with entries from $0$ to $r$. Only finitely many sets of constraints can occur. For each realizable set the feasible region contains zero and is compact, since $H=U_g$ gives $w_g\le1$. Its maximum is attained at a rational vertex. Configurations exist, for example the two diagonals of a square translated to make the first point zero.
+
+To test realizability, describe a subspace by the columns of a square $r$-by-$r$ matrix, allowing zero columns. The dimension of each intersection follows by subtracting the rank of the concatenated generating matrices from the sum of the two ranks. Ranks can be specified by minors. Require that each listed vector occur for some matrix and that no unlisted vector occur. Quantify the point coordinates subject to the configuration conditions. This yields a first-order sentence over the reals with integer coefficients. Effective quantifier elimination \cite[Theorem 2.1 and Section 2.1.1]{basu} decides each sentence. Enumerating the resulting finite collection of rational programs suffices. We give no practical running-time estimate.
+\end{proof}
+
+\begin{lemma}[Simultaneous dimension bound]\label{le:upper}
+Let the entries of $V$ be algebraically independent over $\Q$, and let an ambiguity after cancellation have the above configuration in coordinates on its span. Write $U_i$ for the span of the matching chosen in row $i$. For any $H\le E$ of dimension $h>0$,
+\begin{equation}\label{eq:charge}
+ \sum_i\dim(H\cap U_i)\le dh+r(2s-2-r)-1\le(d+C)h .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $r$ independent points as a basis. Of the $2s-1$ points other than $x_1$, one can first delete $y_s$ by the sum relation and choose the basis among the rest. The field $K$ generated over $\Q$ by the coordinates \emph{in this basis} has transcendence degree at most $r(2s-2-r)$. The positions of the basis vectors in $\R^d$ have yet to be counted.
+
+We may replace $H$ by a subspace with the same intersection dimensions defined over the real algebraic closure of $K$ inside $\R$. Indeed, its existence is expressed by the rank conditions of Lemma~\ref{le:finite}, now over $K$. The subfield of elements algebraic over $K$ is real closed, so quantifier elimination transfers this existential statement to that subfield. The replacement preserves all numbers in \eqref{eq:charge}. When $H$ is spanned by point differences, its basis can be taken over $K$ directly.
+
+Write a basis of the replacement space in ambient coordinates as a $d$-by-$h$ matrix. Divide the matrix by one nonzero entry. Adjoining the resulting entries costs at most $dh-1$ more transcendence degrees. In this enlarged field we know each ambient intersection $H\cap U_i$ up to the same harmless scaling, by taking combinations of the basis columns. The row $v_i$ annihilates it. Hence at most $d-\dim(H\cap U_i)$ further coordinates suffice to specify that row by elimination. The table entries have transcendence degree $md$, giving
+\[
+ md\le r(2s-2-r)+dh-1+\sum_i(d-\dim(H\cap U_i)).
+\]
+This proves the first bound. The second uses $r(2s-2-r)\le(s-1)^2\le C$. All parameters were counted jointly, so the configuration could be chosen after seeing the table.
+\end{proof}
+
+Consequently, dividing the number of occurrences of each matching by $d+C$ gives a feasible vector in \eqref{eq:lp}. This proves $m\le(d+C)\alpha_n$ for any failing algebraically independent table with $m\ge d$. The same inequality for $m<d$ follows by giving a single matching weight one.
+
+\begin{lemma}[Realizing matching constraints]\label{le:real}
+Fix a configuration and feasible weights in \eqref{eq:lp}. If $d>2b$, almost every table with
+\[
+                   M=\sum_g\floor{(d-2b)w_g}
+\]
+rows admits two distinct multisets of size $n$ with identical readings.
+\end{lemma}
+\begin{proof}
+List each $U_g$ with multiplicity $\floor{(d-2b)w_g}$ as $U_1,\ldots,U_M$. Set $a=d-r$ and write $v_i=(\ell_i,t_i)$ with $t_i$ a row of length $a$. Embed the configuration by $x\mapsto(x,Tx)$, where $T$ is an $a$-by-$r$ matrix. We must solve
+\[
+                      t_i T u=-\ell_i u \qquad(u\in U_i)
+\]
+simultaneously. The entries of all $t_i$ are algebraically independent over the field generated by this fixed configuration for almost every table, since that field is countable.
+
+Choose a basis of each $U_i$ for these equations. A nontrivial dependence among the equations on $T$ would give vectors $u_i\in U_i$, some nonzero, with
+$\sum_i u_i t_i=0$ as an $r$-by-$a$ matrix.
+Let $H=\spn\{u_i\}$ have dimension $h>0$. In a coordinate chart, a basis matrix for $H$ has an identity minor, so it costs at most $h(r-h)$ parameters. Once it is known, the $u_i$ cost at most $\sum_i\dim(H\cap U_i)\le(d-2b)h$ parameters. Each of the $a$ columns of the table of $t_i$ satisfies $h$ independent equations. Hence its full set of entries has transcendence degree over the configuration field at most
+\[
+ h(r-h)+(d-2b)h+a(M-h)=aM-h(2b-2r+h)<aM .
+\]
+This contradicts independence. The equations therefore have full row rank and are solvable for any right-hand side. The embedding is injective and gives the required matchings. Add the same points on both sides to reach size $n$.
+\end{proof}
+
+Applying the lemma to an optimizer yields $\typ_d(n)>M\ge(d-2b)\alpha_n-n!$. When $d\le2b$ the lower bound is immediate. This gives \eqref{eq:window}.
+
+\section{From intersection dimensions to entropy}\label{sec:entropy}
+Pick a label uniformly among the $2s$ labels of a configuration and let $X$ be its position. For $W\le E$ let $X_W$ be its coset modulo $W$ and put
+\[
+             f(W)=\Ent(X)-\Ent(X_W)=\Ent(X\mid X_W),
+\]
+where $\Ent$ is Shannon entropy in bits. This function is increasing with $f(0)=0$ and $f(E)=\Ent(X)$. For any matching $g$,
+\begin{equation}\label{eq:one}
+                            f(U_g)\ge 1 .
+\end{equation}
+Indeed, every coset contains as many left as right labels, and the position determines the side after cancellation. Conditional on any occupied coset, just knowing the side already gives one bit.
+
+The function $f$ is supermodular,
+\begin{equation}\label{eq:super}
+                      f(A)+f(B)\le f(A\cap B)+f(A+B).
+\end{equation}
+To see this, $(X_A,X_B)$ determines $X_{A\cap B}$ and conversely. Also $X_{A+B}$ is a function of each of $X_A,X_B$. Subadditivity of conditional entropy given $X_{A+B}$ now gives \eqref{eq:super}.
+
+\begin{lemma}[A flag for the entropy loss]\label{le:flag}
+There exist a flag $0=H_0<H_1<\cdots<H_k=E$ and numbers
+$\rho_1\ge\cdots\ge\rho_k>\rho_{k+1}=0$ such that
+\[
+       \phi(W)=\sum_{j=1}^k(\rho_j-\rho_{j+1})\dim(W\cap H_j)
+\]
+satisfies $\phi(W)\ge f(W)$, with equality on the flag. Moreover
+$\rho_1=\max_{W\ne0} f(W)/\dim W$ and for $U\le V$,
+\begin{equation}\label{eq:lips}
+             \phi(V)-\phi(U)\le \rho_1(\dim V-\dim U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Starting with $H_0$, choose a strict extension $H_j$ of $H_{j-1}$ maximizing
+\[
+                   \rho_j=\frac{f(H_j)-f(H_{j-1})}
+                                     {\dim H_j-\dim H_{j-1}} .
+\]
+There are finitely many partitions of the support and finitely many dimensions. The maximum is positive until we reach $E$, since the support differences span $E$ and hence $X_{H_{j-1}}$ is still nonconstant. The slope over two successive steps is a weighted average of their slopes and cannot exceed the first, so these numbers decrease weakly.
+
+Write $W_j=W\cap H_j$. By \eqref{eq:super} and the defining maximum,
+\begin{align*}
+ f(W_j)-f(W_{j-1})
+ &\le f(W_j+H_{j-1})-f(H_{j-1})\\
+ &\le \rho_j(\dim W_j-\dim W_{j-1}).
+\end{align*}
+The second inequality also holds for zero increments. Summing gives $\phi(W)\ge f(W)$ by rearrangement. When $W=H_\ell$, the first $\ell$ increments telescope to $f(H_\ell)$ and the rest vanish. Finally $(V\cap H_j)/(U\cap H_j)$ injects into $V/U$, giving \eqref{eq:lips}.
+\end{proof}
+
+For any feasible vector in \eqref{eq:lp}, we now have
+\begin{equation}\label{eq:entropy}
+ \sum_g w_g\le \sum_g w_g\phi(U_g)\le\phi(E)=\Ent(X)\le \log(2s).
+\end{equation}
+In particular $\alpha_n\le L$. For an ambiguity on an algebraically independent table with $m\ge d$, the same argument with Lemma~\ref{le:upper} gives
+\begin{equation}\label{eq:slack}
+                   m\le\sum_{i=1}^m\phi(U_i)\le(d+C)\Ent(X).
+\end{equation}
+Any subtable with at least $d$ rows and any smaller disjoint pair that it fails to distinguish satisfy the same estimate after choosing their own coordinates and flag. We can always retain the larger constant $C$.
+
+\subsection{An obstruction for arbitrary tables}
+We use signed atomic measures to record two multisets by the difference of their counting measures. Write $\tau_u$ for translation by $u$, $v_*$ for projection by $v$, and $*$ for convolution, with $\delta_x*\delta_y=\delta_{x+y}$. Projection commutes with convolution by linearity of $v$. For nonzero vectors $u_j$ define
+\[
+                 P(u_1,\ldots,u_q)=
+                 \mathop{*}_{j=1}^q(\delta_0-\delta_{u_j}).
+\]
+This measure is nonzero. Choose a functional nonzero on all the $u_j$ and maximize it over subset sums. The unique maximizing subset consists of the vectors with positive evaluation, so the corresponding atom survives. The positive and negative lists have $2^{q-1}$ entries each before cancellation.
+
+As in the product construction of \cite[Theorem 5]{dym} and \cite[Lemma 2.4]{ls}, partition any $q(d-1)$ rows into $q$ groups of size $d-1$. Take $u_j$ nonzero in the common kernel of group $j$. Every row kills at least one factor under projection. With $q=\floor{L}$, padding the two lists to size $n$ gives
+\begin{equation}\label{eq:product}
+                     m_d(n)\ge(d-1)\floor{L}+1.
+\end{equation}
+This proves the remaining slope bound by \eqref{eq:window} as $d\to\infty$. Since $\log(2n)$ is rational only when $2n$ is a power of two, by unique factorization, Theorem~\ref{th:slope} follows. The proof so far gives the first line of Theorem~\ref{th:power}. For the additive term we need the structure of an ambiguity nearly attaining \eqref{eq:slack}.
+
+\section{Splitting an ambiguity near equality}
+For fixed $d$ put
+\[
+                   A=d+C,\qquad T_n=A\left(L-\frac1{B+1}\right),
+                   \qquad \eps=\frac1B .
+\]
+All of these quantities depend on $n$. In the next lemma $n$ may be odd.
+
+\begin{lemma}[Splitting]\label{le:split}
+Suppose an algebraically independent table with $m>T_n$ rows fails to separate multisets of size $n$. Then $n$ is even and a subtable of at least $m-(d-1)$ rows fails to separate multisets of size $n/2$.
+\end{lemma}
+\begin{proof}
+Here $m\ge d$. If cancellation leaves $2s<N$ labels, then the entropy in \eqref{eq:slack} is at most
+$\log(N-2)\le L-2/N$. The inequality follows from $-\log(1-t)\ge t$ for $0\le t<1$. If $2s=N$ but two labels coincide, the position loses at least $2/N$ bits of the label entropy, since a group of $a\ge2$ coincident labels costs $(a/N)\log a$. Both cases contradict $m>T_n$. We can therefore identify the labels with $N$ distinct points, uniformly distributed.
+
+\smallskip\noindent\textbf{Keeping a connected family of matchings.}
+Write $\delta_i=\phi(U_i)-1\ge0$ for the excess of row $i$. Then
+\[
+           \sum_i\delta_i\le AL-m<\frac A{B+1}.
+\]
+Keep the rows with $\delta_i<\eps$. Their number $g$ satisfies
+\[
+                         g> T_n-\frac{BA}{B+1}=A(L-1).
+\]
+In particular $g\ge d$. The union of the retained matching edges on the $N$ vertices is connected. Otherwise a smallest component contains at most $N/2$ vertices and each retained matching restricts to a perfect matching there. This gives an ambiguity on that component. A component of size two contradicts full spark. On a larger one \eqref{eq:slack} would imply $g\le A(L-1)$.
+
+For each retained $U=U_i$, the occupied cosets modulo $U$ are exactly the matched pairs. They are unions of pairs, and any coset with at least four points would give $f(U)\ge1+4/N$ by averaging the logarithms of the coset sizes. This contradicts $f(U)\le1+\delta_i$.
+
+\smallskip\noindent\textbf{Finding a common subspace.}
+Let $\rho=\rho_1$ and $D(W)=\rho\dim W-f(W)\ge0$. Among nonzero subspaces choose $H$ minimizing $D(H)+\eps\dim H$, which again takes finitely many values. Put $h=\dim H$. Comparison with $H_1$ gives
+\[
+                D(H)\le\eps(r-h),\qquad f(H)>0 ,
+\]
+where the second assertion uses $\rho\ge L/r$ and $r\le N-2$. Every nonzero proper subspace $J<H$ satisfies $D(J)\ge D(H)+\eps$.
+
+For retained $U_i=U$ put $J=U\cap H$. Supermodularity and \eqref{eq:lips} give
+\begin{align*}
+  1+f(H)&\le f(J)+f(U+H)\\
+         &\le \rho\dim J-D(J)+1+\delta_i+\rho(h-\dim J).
+\end{align*}
+Thus $D(J)\le D(H)+\delta_i$. There are only two possibilities,
+\[
+                          H\subseteq U \quad\text{or}\quad H\cap U=0.
+\]
+
+\smallskip\noindent\textbf{What a transverse matching does.}
+Call the occupied cosets of $H$ blocks. If $H\cap U=0$, the matching goes between distinct blocks, inside each coset of $H+U$. Thus no block occupies more than half of such a coset. On the other hand,
+\[
+ f(H+U)-f(H)\le1+\delta_i+D(H)<1+1/N
+\]
+by \eqref{eq:lips} and $\eps(r-h+1)\le1/N$. The left side is the entropy of the block given the larger coset. In a coset of size $a$, a block of size $b'$ contributes $(b'/N)\log(a/b')$ to this entropy, at least $b'/N$. If there are three or more blocks, one has $b'\le a/3$. Its contribution above $b'/N$, multiplied by $N$, is
+\[
+                    b'\log\big(a/(2b')\big)\ge1 .
+\]
+Indeed for $b'\ge2$ this is at least $2\log(3/2)>1$, while $b'=1$ forces the even integer $a$ to be at least four. This contradicts the strict entropy bound. There are therefore exactly two equally sized blocks per occupied coset. The matching between them is a translation, since the displacements oriented from one block to the other lie in $U$ and their differences lie in $H$.
+
+If all retained rows were transverse, every edge would preserve the vector from the centroid of a point's block to the point. By connectivity that vector would be constant. Its sum in each block is zero, forcing all blocks to be singletons, contrary to $f(H)>0$.
+
+\smallskip\noindent\textbf{Returning to all the rows.}
+Some retained $U$ contains $H$, so every block has at most two points and any two-point block is matched internally by every such row. There is a two-point block because $f(H)>0$. Transverse matchings map it to translates of itself. Connectivity now forces all blocks to be translates of one pair. Each contains one point of each side.
+
+Write the blocks as $\{a,a+u\}$ with fixed $u\ne0$ and let $\eta_a$ be $+1$ or $-1$ according to the side of $a$. The signed difference of the original multisets is $\nu-\tau_u\nu$, where $\nu=\sum_a\eta_a\delta_a$. Hence on \emph{every} original row $v$, including the discarded ones,
+\[
+                           v_*\nu=\tau_{v(u)}v_*\nu .
+\]
+At most $d-1$ rows vanish on $u$. For each other row this identity implies $v_*\nu=0$, since a nonempty finite support cannot be invariant under a nonzero translation. At least one such row exists, so $\sum_a\eta_a=0$. The $n$ distinct representatives consequently split into two disjoint sets of size $n/2$, indistinguishable on all these rows.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:power}]
+If failure occurs above $T_n$, Lemma~\ref{le:split} gives an ambiguity on $m'\ge m-(d-1)$ rows. For $n/2\ge2$,
+\[
+          m'> (d+C)\left(L-1-\frac1{B+1}\right)\ge T_{n/2},
+\]
+since both $C$ and $B$ decrease upon halving. A nonpower of two would eventually give an odd size at least three, which is impossible. This proves the asserted gap, including the estimate for $\alpha_n$ by \eqref{eq:window}.
+
+For a power of two, after $\log n$ steps there remains a one-point ambiguity, possible on at most $d-1$ algebraically independent rows. Consequently $m\le(d-1)L$ whenever failure occurs above $T_n$. The dimension hypothesis gives $(d+C)/(B+1)\ge(C+1)L$, or $T_n\le(d-1)L$. Thus no table of the indicated generic kind can fail above $(d-1)L$, for any $n$. Equation~\eqref{eq:product} gives equality of the thresholds at powers of two.
+\end{proof}
+
+\section{Seven points from two alternating sums}\label{sec:seven}
+For seven points the product bound \eqref{eq:product} gives $3(d-1)+1$. We show how to accommodate \emph{two additional rows} in an ambiguity on $3(d-1)$ rows. The idea is to subtract two products, each of which vanishes on the first three groups. On each extra row we only require the two projected products to agree. The empty subsets cancel, bringing the size down from eight to seven.
+
+\subsection{Dependent rows and doubling}
+For clarity we recall a proof of the three-point obstruction of \cite[Theorem 1.2(a)]{ls}. Given $2d-1$ rows, set aside a row $v$ and take nonzero $u,w$ in the respective common kernels of two groups of $d-1$ rows. If $v$ kills either vector, $P(u,w)$ suffices. If they are parallel, both groups kill $u$, so take $P(u,z)$ with $0\ne z\in\ker v$. Otherwise rescale so $v(u)=v(w)=1$. Then $P(u,w,u-w)$ projects to zero on all rows. The singleton $u$ and the pair $w,u-w$ cancel at $u$, leaving at most three points on each side.
+
+For any nonzero signed ambiguity $\mu$ and $u\ne0$, the difference $\mu-\tau_u\mu$ remains nonzero by finiteness of support. It remains invisible on the old rows and becomes invisible on every row killing $u$. This doubles the list size at most. In particular, if a table with $3d-1$ rows has $d$ dependent rows, apply the three-point obstruction to the remaining $2d-1$ rows and double along a common kernel vector of the dependent rows. Six points on each side suffice, and we may pad to seven.
+
+\subsection{Choosing three groups}
+Suppose the table has full spark. Set $D=d-1$ and reserve two rows $v,w$. There are $3D$ other row labels. For every $D$-subset $S$ let $u_S$ be the unique vector killed by those rows with $v(u_S)=1$, and put $h_S=w(u_S)$. Full spark gives existence, uniqueness and $h_S\ne0$.
+
+\begin{lemma}\label{le:groups}
+There is a partition into three $D$-subsets with pairwise distinct $h_S$.
+\end{lemma}
+\begin{proof}
+Subsets differing by one exchange have different values. Otherwise $u_S-u_{S'}$ would be killed by the $D-1$ common rows and $v,w$, so $u_S=u_{S'}$. This vector would be killed by the $d$ rows in the union, a contradiction. This also settles $D=1$.
+
+Choose a uniformly random ordered partition. Given the first group, the second is a uniform $D$-subset of the remaining $2D$ labels. Among these subsets those with a prescribed value have no common $(D-1)$-subset in pairs. Counting $(D-1)$-subsets shows that their proportion is at most
+\[
+                  \frac{\binom{2D}{D-1}}{D\binom{2D}D}
+                    =\frac1{D+1}.
+\]
+The probability that some two groups have equal values is at most $3/(D+1)$, enough for $D\ge3$.
+
+For $D=2$, color the edges of the complete graph on six labels by their values. Edges of a given color are disjoint, so each color class has size $s_c\le3$. There are
+$\sum_c\binom{s_c}2\le\sum_c s_c=15$ pairs of equally colored edges. Each extends uniquely to a perfect matching, and there are $5\cdot3=15$ perfect matchings. A strict inequality leaves a matching with three different colors. In case of equality every nonempty color class has size three, and its own perfect matching is counted three times. Again some matching is missed.
+\end{proof}
+
+\subsection{Agreement on the last two rows}
+Number the selected groups modulo three and abbreviate their vectors and values by $u_i,h_i$. Take
+\[
+          a_i=h_{i+1}u_i,\qquad b_i=h_{i+2}u_i,\qquad
+          \mu=P(a_0,a_1,a_2)-P(b_0,b_1,b_2).
+\]
+A row in group $i$ kills both $a_i$ and $b_i$. The $v$-readings of the two edge lists are permutations of the $h_i$. The $w$-readings are permutations of the three pairwise products $h_0h_1,h_1h_2,h_2h_0$. Hence $v_*\mu=w_*\mu=0$ as well. Canceling the two empty subsets leaves seven labels on each side. For a planar example let $v,w$ be the coordinate functionals and take the other rows $(-h_i,1)$ with $(h_0,h_1,h_2)=(1,2,3)$. Then $u_i=(1,h_i)$, and the two reserved readings of the edge lists are $\{1,2,3\}$ and $\{2,3,6\}$.
+
+It remains to rule out complete cancellation. The three vectors $u_i$ are pairwise nonparallel, since any two groups together contain at least $d$ rows. They need not be linearly independent.
+
+\begin{lemma}\label{le:boxes}
+Suppose $a_0,a_1,a_2$ are nonzero and pairwise nonparallel. If $b_i=t_i a_i$ with each $t_i\notin\{0,1\}$, then $P(a_0,a_1,a_2)\ne P(b_0,b_1,b_2)$.
+\end{lemma}
+\begin{proof}
+Project along a functional $x$ nonzero on all three edges. The largest projected subset sum has coefficient $(-1)^p$, where $p$ is the number of positive evaluations. If one absolute evaluation is strictly smallest, the next largest sum is obtained uniquely by toggling that edge. It survives cancellation and the gap between the top two support values is exactly that absolute evaluation.
+
+Fix $i$ and choose $x_0$ killing $a_i$ but neither of the other edges, possible by nonparallelism. A sufficiently small perturbation makes the $i$th absolute evaluation strictly smallest and nonzero for both lists. Equal measures would force equal gaps, hence $|t_i|=1$. Applying this argument to each $i$ leaves only $t_i=-1$ for all three. Then the numbers of positive evaluations are complementary and sum to three. The two leading coefficients have opposite signs, a contradiction.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:small}]
+Here $t_i=h_{i+2}/h_{i+1}\notin\{0,1\}$ by Lemma~\ref{le:groups}, so Lemma~\ref{le:boxes} proves that $\mu$ is nonzero. Together with the dependent case this settles $3d-1$ rows. To treat $q(d-1)+2$ rows, apply the construction on $3d-1$ rows, then double once for each of the $q-3$ remaining groups of $d-1$ rows using a nonzero common kernel vector. Padding gives failure at every specified size $n$. Deleting rows preserves an ambiguity, proving the threshold bound.
+\end{proof}
+
+\section{Small sizes and open questions}
+For fixed $n$, the coefficient in Theorem~\ref{th:slope} does not distinguish successive thresholds that differ by a constant. For example, going from six to seven points increases the necessary number of rows by at least one for $d\ge10$, although both typical slopes are three. Table~\ref{tab:small} collects the evidence for this comparison. Its other upper bounds come from separate proofs. None is needed for Theorems~\ref{th:slope}--\ref{th:small}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$n$ & Dimension & Both thresholds & Source of the bound\\
+\midrule
+3 & $d\ge2$ & $2d$ & Companion paper \cite{small}\\
+4 & $d\ge2$ & $3d-2$ & Companion paper \cite{small}\\
+5 & $d=2$ & $5$ & \texttt{F51Plane} \cite{formal}\\
+5 & $d\ge3$ & $3d-2$ & \texttt{Tri51} \cite{formal}\\
+6 & $d\ge10$ & $3d-1$ & \texttt{Hex52} \cite{formal}\\
+7 & $17\le d\le31$ & $[3d,3d+3]$ & Theorem~\ref{th:small} and \texttt{Hept52} \cite{formal}\\
+7 & $d\ge32$ & $3d$ & Theorem~\ref{th:small} and \texttt{Seven53} \cite{formal}\\
+\bottomrule
+\end{tabular}
+\caption{Results from this paper and separate work. A single value means equality for both thresholds. The interval bounds each threshold separately. Theorem~\ref{th:small} gives the seven-point lower bound already for $d\ge2$.}
+\label{tab:small}
+\end{table}
+
+The entries from the separate formal development \cite{formal} record statements with completed Lean proofs. For seven points the exact value in high dimension combines the lower bound proved here with a separate proof excluding all ambiguities at $3d$ rows for algebraically independent tables. It remains to determine how far the dimension cutoff can be lowered. The three vectors used in Section~\ref{sec:seven} span at most three dimensions, even in large ambient dimension. Arguments restricted to configurations with many independent differences can therefore miss the lower-bound example.
+
+For larger $n$, is $\alpha_n$ always $\floor{\log(2n)}$? A single feasible configuration in \eqref{eq:lp} with larger objective would disprove this. Conversely, a proof needs a stronger restriction on realizable intersection dimensions than the entropy bound alone. It is also natural to ask whether exceptional tables can improve the leading coefficient over typical ones. Lemma~\ref{le:real} realizes a fixed configuration on almost every table, so it leaves precisely this possibility open.
+
+\paragraph{Proof verification and use of AI.}
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript. The formal statements and their hypotheses can be inspected in the Lean sources \cite{formal}. In particular the effective real-algebraic decision step in Lemma~\ref{le:finite} is a paper argument using \cite{basu}. A kernel check of a formal theorem does not certify the prose, the literature comparisons, or the translation of the problem into formal definitions.
+
+\begin{thebibliography}{99}
+\bibitem{basu}
+S. Basu.
+Algorithms in real algebraic geometry: a survey.
+\href{https://arxiv.org/abs/1409.1534v1}{arXiv:1409.1534v1} (2014).
+
+\bibitem{bcdz}
+J. Brakensiek, Y. Chen, M. Dhar and Z. Zhang.
+Combinatorial bounds for list recovery via discrete Brascamp--Lieb inequalities.
+\emph{Proc. STOC} (2026), 365--376.
+\href{https://doi.org/10.1145/3798129.3800756}{DOI 10.1145/3798129.3800756}.
+Numbering from \href{https://arxiv.org/abs/2510.13775v2}{arXiv:2510.13775v2}.
+
+\bibitem{dym}
+N. Dym, M. Wellershoff, E. Tsoukanis, D. Levy and R. Balan.
+Quantitative bounds for sorting-based permutation-invariant embeddings.
+\emph{IEEE Trans. Inform. Theory} \textbf{72} (2026), 4297--4311.
+\href{https://doi.org/10.1109/TIT.2026.3679460}{DOI 10.1109/TIT.2026.3679460}.
+Numbering from \href{https://arxiv.org/abs/2510.22186v3}{arXiv:2510.22186v3}.
+
+\bibitem{hsw}
+M. Holler, A. Schl\"uter and B. Wirth.
+Dimension reduction, exact recovery, and error estimates for sparse reconstruction in phase space.
+\emph{Appl. Comput. Harmon. Anal.} \textbf{70} (2024), 101631.
+\href{https://doi.org/10.1016/j.acha.2024.101631}{DOI 10.1016/j.acha.2024.101631}.
+Numbering from \href{https://arxiv.org/abs/2112.09743v2}{arXiv:2112.09743v2}.
+
+\bibitem{ls}
+C. G. Lester and R. H. S{\o}rensen.
+How many sorted projections determine any $n$ points in $\mathbb R^k$?
+\href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4} (2026).
+
+\bibitem{lms}
+M. Levi, J. Mosheiff and N. Shagrithaya.
+Random Reed--Solomon codes and random linear codes are locally equivalent.
+\emph{Proc. FOCS} (2025), 2097--2131.
+\href{https://doi.org/10.1109/FOCS63196.2025.00112}{DOI 10.1109/FOCS63196.2025.00112}.
+Numbering from \href{https://arxiv.org/abs/2406.02238v7}{arXiv:2406.02238v7}.
+
+\bibitem{small}
+J. Zhang.
+Sharp uniform projection thresholds for triples and quadruples.
+Companion manuscript (2026).
+
+\bibitem{formal}
+J. Zhang.
+Lean proofs for unlabeled projection recovery.
+\href{https://github.com/ypp6rc46vr-commits/unlabeled-projection-recovery/tree/main/lean}{Unlabeled projection recovery, Lean source repository} (2026).
+
+\end{thebibliography}
+\end{document}

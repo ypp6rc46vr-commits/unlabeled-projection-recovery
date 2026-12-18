@@ -2,6 +2,13 @@
 
 A sensor reports a list of scalar projections, but not which point produced each reading. How many directions must be chosen **before** seeing the points to determine every input, including repeated points? A different matching is allowed on each row; the recovered point multiset must agree up to one global permutation.
 
+## Manuscripts
+
+- **Sharp uniform projection thresholds for triples and quadruples** · [English PDF](papers/small/en/main.pdf) · [LaTeX](papers/small/en/main.tex)
+- **How many unlabeled projections suffice in high dimension?** · [English PDF](papers/recovery/en/main.pdf) · [LaTeX](papers/recovery/en/main.tex)
+
+These are research preprints, not peer-reviewed publications. See the [proof index and limitations](LEAN.md). Compile each standalone source three times in its own directory with pdfLaTeX (English).
+
 ## Verified thresholds
 
 The bounds below apply both to the minimum for which some real table works and to the minimum for which almost every real table works (Lebesgue measure). The same table must work for all inputs.

@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Jiming Zhang},pdftitle={Sharp uniform projection thresholds for triples and quadruples}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Sharp uniform projection thresholds\\for triples and quadruples}
+\author{Jiming Zhang}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A direction gives the multiset of scalar projections of a point cloud, with no correspondence between directions. How many directions, fixed before the points are chosen, distinguish every cloud of a given size? In dimension $d\ge2$ the exact answers are $2d$ for triples and $3d-2$ for quadruples, both for existence and for almost every choice of directions. Repeated points are allowed. For triples we pair rows according to the parity of their matching permutations. For quadruples we count the parameters of a space of projected pairs. The exceptional low-rank case forces the eight points of a putative ambiguity to form a box, whose two halves cannot agree on all the prescribed rows.
+\end{abstract}
+
+\section{The cost of losing correspondences}\label{sec:problem}
+Two coordinate projections cannot tell the triples
+\[
+ \{(0,0),(1,1),(2,2)\}\quad\text{and}\quad
+ \{(0,1),(1,2),(2,0)\}
+\]
+apart. Both lists read $0,1,2$ on both axes. The direction $(1,1)$ separates this pair, but even three directions in the plane always leave some pair of triples indistinguishable. A measurement plan chosen before the points are known must work for every pair at once.
+
+Write $V=(v_1,\ldots,v_m)$ for a table of vectors in $\R^d$. For a tuple $X=(x_1,\ldots,x_n)$, write $P_V(X)$ for the $m$ lists obtained by sorting the numbers $\inner{v_i}{x_a}$ separately in each row $i$. We call $V$ separating if $P_V(X)=P_V(Y)$ implies that a single permutation carries $X$ to $Y$. Define $M_n(d)$ as the least $m$ admitting a separating table and $G_n(d)$ as the least $m$ for which Lebesgue almost every table separates.
+
+\begin{theorem}\label{th:main}
+For every $d\ge2$,
+\[
+ M_3(d)=G_3(d)=2d,\qquad M_4(d)=G_4(d)=3d-2.
+\]
+In both cases every table of the indicated size whose entries are jointly algebraically independent over $\Q$ separates.
+\end{theorem}
+
+A table with $m\ge d$ is full spark if every $d$ rows are independent. The general bound $n(d-1)+1$ suffices under this hypothesis \cite[Theorem 4]{dym}. Indeed, one left point must match the same right point in at least $d$ rows. Cancel this common point and repeat. Holler, Schl\"uter and Wirth \cite[Corollary 49]{hsw} obtain a corresponding guarantee even against competing nonnegative measures. With five coordinates the general bound calls for thirteen rows on triples and seventeen on quadruples. Theorem~\ref{th:main} reduces these counts to ten and thirteen. The reduction uses constraints shared by different pairs of points.
+
+Lester and S{\o}rensen \cite[Theorem 1.2, Remark 3.1 and Section 7]{ls} rule out $2d-1$ rows for triples, give small-dimensional examples and ask whether $2d$ always suffice. For quadruples the lower bound of Dym et al.\ \cite[Theorem 5]{dym} rules out $3(d-1)$ rows. We include arguments for both lower bounds to specify the role of multiplicities. Our contribution is the pair of matching upper bounds. They concern exact data and do not specify a fast reconstruction algorithm or a noise tolerance.
+
+\section{Row matchings and the lower bounds}\label{sec:lower}
+For a spanning table, equality of the row sums gives $\sum_a x_a=\sum_a y_a$. Subtract the common centroid. Put
+\[
+ E_n=\{z\in\R^n:\textstyle\sum_a z_a=0\},\quad H_n=E_n\oplus E_n,\quad
+ F(v)=\big((\inner{v}{x_a})_a,(\inner{v}{y_a})_a\big).
+\]
+Each row admits a permutation matrix $g$ with $F(v_i)$ in the graph
+\[
+ L_g=\{(gz,z):z\in E_n\}.
+\]
+We use $g(a)$ for the right index selected at left index $a$, so $(gz)_a=z_{g(a)}$. A global match is precisely $\im F\subseteq L_g$ for some $g$. Conversely, the coordinates of any linear map into $H_n$ give two centered tuples by the Euclidean inner product.
+
+\begin{lemma}\label{le:lower}
+No table of $2d-1$ rows separates triples, and no table of $3(d-1)$ rows separates quadruples.
+\end{lemma}
+\begin{proof}
+For triples, if some $d$ rows are dependent, choose nonzero vectors $u,v$ perpendicular respectively to those rows and to the remaining rows. Then $\{0,\pm(u+v)\}$ and $\{0,\pm(u-v)\}$ are distinct and agree on every row.
+
+Otherwise choose a rotation of $E_3$ that is not a permutation. Its graph $W$ intersects each of the three reflection graphs in a line, since the relative orthogonal map is a reflection. These lines are distinct because two different reflections agree only at zero. Divide the rows into groups of sizes $d-1,d-1,1$. Require a linear map $\R^d\to W$ to send each group to its own line. These are $2d-1$ scalar homogeneous conditions on $2d$ unknowns. A nonzero solution cannot have rank one, since at least $d$ rows would then map to zero. Hence its image is $W$, giving the required ambiguity.
+
+For quadruples split the rows into three groups of size $d-1$. For each group choose a nonzero perpendicular vector $u_j$. Split the eight subset sums of $u_1,u_2,u_3$ by parity of subset size. Toggling bit $j$ matches the two quadruples on the corresponding group. An auxiliary direction perpendicular to none of the three vectors has a unique maximizing subset, obtained by taking the positive contributions. Thus the two multisets differ even if some sums coincide. Shorter tables can be padded in either argument.
+\end{proof}
+
+\section{Triples by parity and pairing}\label{sec:three}
+Take $2d$ rows with jointly algebraically independent entries. Such a table is full spark. More generally, to establish that a rational polynomial minor is nonzero on this table it suffices to exhibit one substitution where it is nonzero. The substitution can repeat rows and can depend on the row matchings.
+
+Choose a matching for each row and call it the color of that row. In $H_3$ the six planes $L_g$ split into two parity classes. Distinct planes in the same class are complementary because a nonidentity three-cycle fixes no nonzero vector in $E_3$. Planes of opposite parity intersect in a line.
+
+\paragraph{A frequent pair of opposite parity.}
+If two such colors account for at least $d$ rows, their planes span a three-space containing $\im F$. Every other plane meets this three-space in a line. Indeed it is complementary to one of the two planes and meets the other in a line. Thus every row image lies in the union of the original two planes. One contains at least $d$ row images and hence the entire image. In what follows every opposite pair occurs fewer than $d$ times.
+
+\paragraph{One color takes at least half its class.}
+Suppose color $g$ occurs $a$ times in a class of size $e$, with $2a\ge e$. An empty class is allowed. Project $F$ to $D:\R^d\to H_3/L_g$. The $a$ rows of color $g$ are killed. Each opposite color requires the image to lie in a specified line of the two-dimensional quotient. The three lines are distinct since any two of the corresponding planes span $H_3$.
+
+Put $b=d-a$. There are at least $2b$ opposite rows and each color occurs fewer than $b$ times. Take any $2b$ of them, group by color, and pair positions $j$ and $j+b$ for $1\le j\le b$. Members of a pair have different colors. The vanishing and line constraints give $2d$ scalar equations on $D$. Assign the first $a$ coordinate vectors to the killed rows and one remaining coordinate vector to both rows of each pair. This forces $D=0$, so the determinant is nonzero. The original table therefore gives $\im F\subseteq L_g$.
+
+\paragraph{Both classes strictly balanced.}
+Now every color occurs fewer than half as often as its class size. If both sizes are even, pair within each class as above. Assign one basis vector per pair. Complementarity forces $F=0$ on this basis, proving that the $4d$ scalar equations have full rank.
+
+If both sizes are odd, reserve one row of each of the three colors in each class. For size $2q+1$ the remaining multiplicities are at most $q-1$, so pairing eliminates $d-3$ coordinates. In the first two coordinates of $E_3$ use
+\[
+ R=\begin{pmatrix}0&1\\-1&-1\end{pmatrix},\qquad
+ J=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}.
+\]
+On the remaining three coordinates assign to the colors $I,R,R^2,J,JR,JR^2$ the rows
+\[
+ e_1,\ e_2,\ e_3,\ e_1+e_2,\ e_1+e_3,\ e_2+e_3
+\]
+in this order. Stacking the six blocks $(I,-g_i)\otimes v_i^{\mathsf T}$ gives a $12\times12$ matrix of determinant $-27$ by direct expansion. This finishes the last rank test and proves the triple upper bound.
+
+\section{Quadruples and the cost of a matching}\label{sec:count}
+Fix $m=3d-2$ rows with jointly algebraically independent entries and suppose that distinct quadruples agree on all of them. A common point could be canceled, after which $m>3(d-1)$ and the elementary full spark argument of Section~\ref{sec:problem} would suffice. Thus every left-right pair has nonzero difference and occurs in the chosen row matchings at most $d-1$ times. In fact every pair occurs, since three alternatives account for at most $3(d-1)$ rows. Repeated points on one side would give $2m$ matches of the same point to four possible partners, each used on at most $d-1$ rows. This is impossible, so all eight points are distinct.
+
+Center the tuples and write $H=H_4$, $E=E_4$, $U=\im F$, $r=\dim U$. Each $L_g$ is a rational three-space in $H$. Put
+\[
+ k_g=r-\dim(U\cap L_g)
+     =\dim\spn\{x_a-y_{g(a)}:1\le a\le4\},\qquad k_i=k_{g_i}.
+\]
+The equality follows by applying the map $(s,t)\mapsto s-gt$ to $F$. Thus $1\le k_i\le3$. A matching of rank one has a difference line containing all four differences. All rows using that line are perpendicular to it, so there are at most $d-1$ of them, even across different matchings.
+
+\begin{lemma}\label{le:count}
+If $U$ has a basis with coordinates in a real subfield of transcendence degree at most $t$ over $\Q$, then
+\begin{equation}\label{eq:budget}
+ \sum_{i=1}^m k_i < rd+t.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In that basis write $F$ as an $r\times d$ matrix and divide by a nonzero entry. The inverse images of the matching spaces are unchanged. Adjoining the normalized entries costs at most $rd-1$ further parameters. Over the resulting field the row $v_i$ satisfies a linear system of rank $k_i$, so all its coordinates can be obtained by adjoining at most $d-k_i$ entries. Joint algebraic independence gives
+\[
+ md\le t+rd-1+\sum_{i=1}^m(d-k_i).
+\]
+The field describing $U$ may depend on the entire table.
+\end{proof}
+
+We use two elementary rules. An $a$-plane in a known $b$-space takes at most $a(b-a)$ parameters, by reducing an invertible minor to the identity. To prescribe containment of a known subspace we first take the quotient. Taking sums, intersections or annihilators requires only linear algebra over the field at hand.
+
+\subsection{Ranks one and two}
+Rank one is impossible because every row would lie in $\ker F$. For $r=2$ each equation $s_1=t_b$ cuts out a line in $U$ since $x_1\ne y_b$. The row images lie on at most four lines. In coordinates on $U$ send three distinct lines to the axes and diagonal, adding auxiliary lines if necessary. This is possible by rescaling a basis on the first two lines. A fourth line costs at most one slope. Absorb the change of basis into the rank-two matrix of $F$ and normalize one entry. The lines and the matrix now cost at most $2d$ parameters together, with no need to recover $U$. Each row satisfies one nonzero linear equation, giving $md\le 2d+m(d-1)$, impossible when $d\ge3$.
+
+\subsection{Four rows in the plane}
+For $d=2$ the four matchings partition the edges of the complete bipartite graph on the two quadruples. If two form a connected union, they make an eight-cycle. Relabeling modulo four makes them the maps $j\mapsto j$ and $j\mapsto j+1$. The remaining edges, of offsets two and three, also form an eight-cycle. Assign $e_1$ to both rows of the first pair and $e_2$ to both remaining rows. All first coordinates must coincide and so must all second coordinates. This specialization witnesses a minor of order fourteen in the system on sixteen scalars. By algebraic independence it remains nonzero for the original table. Its kernel already contains translations, so only coincidences are possible.
+
+Otherwise relabel one matching to the identity. The others are derangements but cannot be four-cycles. They must be the three double transpositions. Each vector
+\[
+ c\in\{(1,1,-1,-1),(1,-1,1,-1),(1,-1,-1,1)\}
+\]
+is fixed by two matchings and negated by two. Put $X_c=\sum_a c_a x_a$ and $Y_c=\sum_b c_b y_b$. Weighting the row equations by $c$ shows that two independent rows annihilate $X_c-Y_c$ and two annihilate $X_c+Y_c$. Thus both vectors vanish. The three contrasts and the constant vector form a basis, so centering makes all eight points zero.
+
+\section{How several matching spaces can intersect}\label{sec:rank}
+We may now assume $r\ge3$. Two observations account for the few cases where counting an arbitrary $r$-plane would lose too many parameters.
+
+\paragraph{Quadratic interpolation.}
+When $d=3,4$ we have $m\ge d(d+1)/2$. Values at the rows determine a homogeneous quadratic, as witnessed by the coordinate vectors and their pairwise sums. For $Q(s,t)=\|s\|^2-\|t\|^2$ the quadratic $Q\circ F$ vanishes at every row and hence identically. Thus $U$ is totally isotropic for the polar form $B$ of $Q$. Its first projection is injective, so $r\le3$. At equality it is the graph of an orthogonal transformation of $E$. Such a graph takes at most three parameters. In algebraic orthonormal coordinates its first unit column takes two, its second takes one in the orthogonal complement and the third has two choices. Each $L_g$ is its own orthogonal complement under $B$.
+
+\paragraph{Distinct difference lines.}
+Two rank-one matchings with different lines share no edge, since every edge difference is nonzero. Their relative permutation is a four-cycle or a double transposition. The dimension of $L_g\cap L_h$ is the number of cycles of the relative permutation minus one, by constancy on cycles and the zero sum. It is therefore at most one. The two hyperplanes $K_g=U\cap L_g$ and $K_h=U\cap L_h$ meet in dimension at least $r-2$. Hence different lines are impossible for $r\ge4$. For $r=3$ the hyperplanes are distinct, since their inverse images have different normals. Consequently
+\[
+ C=K_g\cap K_h=L_g\cap L_h,\qquad U=K_g+K_h,
+\]
+where $C$ is a rational line and the relative permutation is a double transposition.
+
+\subsection{Rank three}
+Count the distinct difference lines of the rank-one matchings actually used by the rows. All remaining rows contribute at least two each to the left side of \eqref{eq:budget}.
+
+\paragraph{At most one line.}
+We have $\sum_i k_i\ge 2m-(d-1)=5d-3$. For $d=3,4$ this contradicts \eqref{eq:budget} with $t=3$. For $d\ge5$ and no line use $2m=6d-4\ge3d+9$, since an arbitrary three-space costs nine parameters. If one line occurs, first specify the plane $K_g$ inside $L_g$, then the line $U/K_g$ inside $H/K_g$. This costs $2+3=5$ parameters and $5d-3\ge3d+5$.
+
+\paragraph{Exactly two lines.}
+Now $\sum_i k_i\ge 2m-2(d-1)=4d-2$. Each of $K_g,K_h$ contains the known line $C$ and takes one parameter. For $d\ge4$ this suffices since $4d-2\ge3d+2$. For $d=3$ total isotropy gives
+\[
+ K_h=L_h\cap K_g^{\perp_B}.
+\]
+Indeed $C$ is orthogonal to $L_h$, whereas a vector in $K_g$ outside $C$ is outside $L_h=L_h^{\perp_B}$ and imposes one nonzero condition. Thus $K_g$ alone suffices, and $4d-2=3d+1$.
+
+\paragraph{At least three lines.}
+Choose three. Relabel the first two matchings as the identity and $(12)(34)$. The third avoids their edges and must exchange the two blocks. On $C$ the two coordinate lists coincide and are of the form $(a,a,-a,-a)$. The third graph intersects $C$ trivially. The three inverse hyperplanes therefore meet in $\ker F$, of codimension three. Their normals, the three difference directions, are independent.
+
+The centered points span a space of dimension $r=3$, the row rank of $F$. Use the three directions as coordinate axes there. Every point has a partner differing only in the chosen coordinate, for each of the three choices. Each nonempty slice of a fixed coordinate contains at least four points. One of the other coordinates takes at least two values, and at each value the last coordinate takes at least two. Since there are eight points and at least two slices per axis, each coordinate takes exactly two values. The eight points exhaust their Cartesian product.
+
+Any row nonorthogonal to all three axes would have a unique maximum on this box, contradicting equal projection lists. Three hyperplanes thus cover the rows, but they contain at most $3(d-1)<m$ rows in total.
+
+\subsection{Ranks four to six}
+Here $d\ge5$. Let $W=U^\circ$ and $D_g=L_g^\circ$ be annihilators in $H^*$. Then
+\[
+ \dim(W\cap D_g)=6-\dim(U+L_g)=3-k_g.
+\]
+Each rank-two matching gives a line in $W$ lying in a known three-space $D_g$.
+
+\begin{lemma}\label{le:line}
+A fixed nonzero covector lies in $D_{g_i}$ for at most $2(d-1)$ rows.
+\end{lemma}
+\begin{proof}
+Identify the dual with $H$ by the ordinary inner product. A covector $(a,b)$ annihilates $L_g$ precisely when $a_j=-b_{g(j)}$ for every $j$. If such a matching exists then $a$ is nonzero and nonconstant because it has zero sum. Choose an index $j$ whose value occurs at most twice. At most two partners can then match $j$, and each edge is used at most $d-1$ times.
+\end{proof}
+
+For $r=4$ a rank-one matching forces $L_g\subset U$, leaving two parameters for a line in $H/L_g$. Only one difference line can occur. Thus $\sum_i k_i\ge5d-3\ge4d+2$. Otherwise $W$ is a plane. Two distinct lines from rank-two matchings determine it at a cost of two parameters each. A unique such line costs two and extending it to a plane costs four more. In the latter case Lemma~\ref{le:line} bounds the number of rank-two rows.
+
+For $r=5$ rank one is impossible and $W$ is itself a line. If there is a rank-two row, it takes two parameters to specify this line inside the corresponding $D_g$ and Lemma~\ref{le:line} applies again. With no rank-two row all ranks are three. For $r=6$ we have $U=H$. The remaining comparisons are collected below. The middle column is a lower bound, and every row contradicts \eqref{eq:budget} for $d\ge5$.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Case & $\sum_i k_i$ & $rd+t$\\
+\midrule
+$r=4$, two distinct lines in $W$ & $6d-4$ & $4d+4$\\
+$r=4$, one line in $W$ & $7d-4$ & $4d+6$\\
+$r=4$, all ranks three & $9d-6$ & $4d+8$\\
+$r=5$, a rank-two row & $7d-4$ & $5d+2$\\
+$r=5$, all ranks three & $9d-6$ & $5d+5$\\
+$r=6$ & $9d-6$ & $6d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This exhausts the possible ranks. Tables lacking joint algebraic independence lie in a countable union of zero sets of nonzero rational polynomials and have measure zero. Together with Lemma~\ref{le:lower} this proves Theorem~\ref{th:main}. In dimension one a single nonzero row suffices for either size.
+
+\section*{Formal verification}
+As of 18 December 2026, Lean~4 has checked the two exact thresholds, including the lower bounds for arbitrary tables and simultaneous recovery for algebraically independent tables. The formal arguments use alternative coordinate calculations in some cases. The numerical determinant in the triple argument is needed only through its nonvanishing.
+
+\section*{Use of AI}
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{dym}
+N.~Dym, M.~Wellershoff, E.~Tsoukanis, D.~Levy and R.~Balan.
+Quantitative bounds for sorting-based permutation-invariant embeddings.
+\emph{IEEE Transactions on Information Theory} \textbf{72} (2026), 4297--4311.
+\href{https://doi.org/10.1109/TIT.2026.3679460}{doi:10.1109/TIT.2026.3679460}.
+\href{https://arxiv.org/pdf/2510.22186v3}{arXiv:2510.22186v3}.
+\bibitem{hsw}
+M.~Holler, A.~Schl\"uter and B.~Wirth.
+Dimension reduction, exact recovery, and error estimates for sparse reconstruction in phase space.
+\emph{Applied and Computational Harmonic Analysis} \textbf{70} (2024), 101631.
+\href{https://doi.org/10.1016/j.acha.2024.101631}{doi:10.1016/j.acha.2024.101631}.
+\href{https://arxiv.org/pdf/2112.09743v2}{arXiv:2112.09743v2}.
+\bibitem{ls}
+C.~G.~Lester and R.~H.~S{\o}rensen.
+How many sorted projections determine any $n$ points in $k$ dimensions?
+Preprint (2026). \href{https://arxiv.org/pdf/2611.06470v4}{arXiv:2611.06470v4}.
+\end{thebibliography}
+\end{document}
