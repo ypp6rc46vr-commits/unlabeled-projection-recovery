@@ -6,6 +6,7 @@ A sensor reports a list of scalar projections, but not which point produced each
 
 - **Sharp uniform projection thresholds for triples and quadruples** · [English PDF](papers/small/en/main.pdf) · [LaTeX](papers/small/en/main.tex) · [中文译稿](papers/small/zh/main.pdf) · [中文源码](papers/small/zh/main.tex)
 - **How many unlabeled projections suffice in high dimension?** · [English PDF](papers/recovery/en/main.pdf) · [LaTeX](papers/recovery/en/main.tex) · [中文译稿](papers/recovery/zh/main.pdf) · [中文源码](papers/recovery/zh/main.tex)
+- **Unlabeled projections of five, six and seven points** · [English PDF](papers/five-to-seven/en/main.pdf) · [LaTeX](papers/five-to-seven/en/main.tex) · [Reading note](papers/five-to-seven/READING_NOTE_v03.md) · [Proof scope and 13 declarations](papers/five-to-seven/)
 - **The integer leading coefficient for recovery from unlabeled projections** · [English PDF](papers/integer-coefficient/en/main.pdf) · [LaTeX](papers/integer-coefficient/en/main.tex) · [Proof scope and separate Lean package](papers/integer-coefficient/README.md)
 - **Completing prescribed samples for four unlabeled polynomials** · [English PDF](papers/prescribed-samples/en/main.pdf) · [LaTeX](papers/prescribed-samples/en/main.tex) · [Proof scope and separate Lean package](papers/prescribed-samples/)
 

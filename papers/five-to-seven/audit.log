@@ -1,0 +1,38 @@
+F51Plane.threshold : IsLeast {m | ∃ v, P50.works v} 5 ∧ IsLeast {m | ∀ᵐ (v : Fin m × Fin 2 → ℝ), P50.works v} 5
+'F51Plane.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tri51.threshold {d : ℕ} (hd : 3 ≤ d) :
+  IsLeast {m | ∃ v, P50.works v} (3 * d - 2) ∧ IsLeast {m | ∀ᵐ (v : Fin m × Fin d → ℝ), P50.works v} (3 * d - 2)
+'Tri51.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hex52.threshold {d : ℕ} (hd : 10 ≤ d) :
+  IsLeast {m | ∃ v, Flag50.Recover 6 v} (3 * d - 1) ∧
+    IsLeast {m | ∀ᵐ (v : Fin m × Fin d → ℝ), Flag50.Recover 6 v} (3 * d - 1)
+'Hex52.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rainbow53.interval {d : ℕ} (hd : 17 ≤ d) :
+  IsLeast (Hept52.someRows d) (Hept52.minimum d) ∧
+    IsLeast (Hept52.typicalRows d) (Hept52.typical d) ∧
+      3 * d ≤ Hept52.minimum d ∧ Hept52.minimum d ≤ Hept52.typical d ∧ Hept52.typical d ≤ 3 * d + 3
+'Rainbow53.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven53.exact_rows {d : ℕ} (hd : 32 ≤ d) :
+  IsLeast {m | ∃ v, Flag50.Recover 7 v} (3 * d) ∧ IsLeast {m | ∀ᵐ (v : Fin m × Fin d → ℝ), Flag50.Recover 7 v} (3 * d)
+'Seven53.exact_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+F51Plane.upper_many {m : ℕ} (v : Fin m × Fin 2 → ℝ) (alg : AlgebraicIndependent ℚ v) (hm : 5 ≤ m) : P50.works v
+'F51Plane.upper_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tri51.uniform {d : ℕ} (hd : 3 ≤ d) (v : Fin (3 * d - 2) × Fin d → ℝ) (alg : AlgebraicIndependent ℚ v) : P50.works v
+'Tri51.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hex52.uniform {d : ℕ} (hd : 10 ≤ d) (v : Fin (3 * d - 1) × Fin d → ℝ) (alg : AlgebraicIndependent ℚ v) :
+  Flag50.Recover 6 v
+'Hex52.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hept52.uniform {d : ℕ} (hd : 17 ≤ d) (v : Fin (3 * d + 3) × Fin d → ℝ) (alg : AlgebraicIndependent ℚ v) :
+  Flag50.Recover 7 v
+'Hept52.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven53.uniform {d : ℕ} (hd : 32 ≤ d) (v : Fin (3 * d) × Fin d → ℝ) (alg : AlgebraicIndependent ℚ v) :
+  Flag50.Recover 7 v
+'Seven53.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three52.six {m d : ℕ} (hd : 2 ≤ d) (hm : m < 3 * d - 1) (v : Fin m × Fin d → ℝ) : ¬Flag50.Recover 6 v
+'Three52.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rainbow53.seven {d : ℕ} {I : Type} [Fintype I] (hd : 2 ≤ d) (hm : Fintype.card I ≤ 3 * d - 1) (v : I × Fin d → ℝ) :
+  ¬Flag50.Recover 7 v
+'Rainbow53.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rainbow53.obstruction {d q m n : ℕ} (hd : 2 ≤ d) (hq : 3 ≤ q) (hn : 7 * 2 ^ (q - 3) ≤ n) (v : Fin m × Fin d → ℝ)
+  (ok : Flag50.Recover n v) : q * (d - 1) + 3 ≤ m
+'Rainbow53.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

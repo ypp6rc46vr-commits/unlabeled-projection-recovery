@@ -1,0 +1,664 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,vmargin=25.4mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,needspace}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155260}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Jiming Zhang},pdftitle={Unlabeled projections of five, six and seven points}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\typ}{\widetilde m}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\eqb}{\eqref{eq:cost}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{Unlabeled projections of five, six and seven points}
+\author{Jiming Zhang}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A table of linear functionals measures a point multiset by returning one unordered list of scalars per row. We give self-contained proofs of the thresholds previously tabulated for five, six and seven points. For five points the minimum number of rows is five in the plane and $3d-2$ in dimension $d\ge3$. For six points it is $3d-1$ when $d\ge10$, and for seven it is $3d$ when $d\ge32$. At each of these row counts, almost every table separates all input multisets of the indicated size. The upper bounds come from counting the parameters of the space of linear relations between two competing inputs. In the critical ranks the count depends on how several matchings intersect. For seven points we use the structure of two alternating boxes both to construct indistinguishable inputs and to rule out a family of possible counterexamples.
+\end{abstract}
+
+\section{The thresholds and the role of the additive constant}
+A table $A$ has rows $v_1,\ldots,v_m\in(\R^d)^*$. Its data on a multiset $X=(x_1,\ldots,x_n)$ are the $m$ multisets
+\[
+                \{\!\{v_i(x_j):1\le j\le n\}\!\},\qquad 1\le i\le m .
+\]
+The table \emph{separates} $n$ points if equality of the data on $X,Y$ implies equality of their point multisets. One may use a different permutation in each row to test equality of the readings. The conclusion requires one permutation for the points themselves. Repetitions are allowed throughout.
+
+Write $m_d(n)$ for the least $m$ admitting a separating table and $\typ_d(n)$ for the least $m$ such that Lebesgue almost every table separates. Both definitions put the choice of table before the universal quantifier over inputs. An \emph{independent table} below has its $md$ entries jointly algebraically independent over $\Q$. This property holds off a countable union of zero sets of nonzero polynomials, hence on a set of full measure. It passes to sublists. A weaker condition is \emph{full spark}, meaning that every $d$ rows are independent as linear functionals.
+
+\begin{theorem}\label{th:main}
+In each row of the following table every real table with fewer than $L$ rows fails to separate, and every independent table with $U$ rows separates. In particular
+$L\le m_d(n)\le\typ_d(n)\le U$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$n$ & dimension & $L$ & $U$\\
+\midrule
+5 & $d=2$ & 5 & 5\\
+5 & $d\ge3$ & $3d-2$ & $3d-2$\\
+6 & $d\ge10$ & $3d-1$ & $3d-1$\\
+7 & $17\le d\le31$ & $3d$ & $3d+3$\\
+7 & $d\ge32$ & $3d$ & $3d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lower bounds $3d-1$ for six and $3d$ for seven hold for all $d\ge2$.
+\end{theorem}
+
+For instance, in dimension 32 one needs 94 rows for five points, 95 for six and 96 for seven. The three values have the same leading term. The difference between them is already visible in the counterexamples. A product of three two-point differences gives an ambiguity on $3(d-1)$ rows with four points per side. A triangle construction and a translation cover one more row with six points. A difference of two products covers yet another row with seven. For sufficiency we must exclude every possible ambiguity on the next row count.
+
+\paragraph{Relation to previous work.}
+The values in Theorem~\ref{th:main} were listed in the author's high-dimensional preprint \cite[table of small cardinalities]{high} and public Lean archive \cite{archive}. That preprint proves the seven-point lower bound. The purpose here is to give the full mathematical arguments behind the table, particularly the upper bounds. We include the auxiliary results on three and four points from \cite{small} that are needed to handle cancellations.
+
+For full spark tables the bound $n(d-1)+1$ follows by counting possible partners of a single point. Theorem~4 of the authors\textquoteright{} version \cite[arXiv v3]{dym} gives this bound and Theorem~5 gives the product obstruction at $(1+\lfloor\log_2 n\rfloor)(d-1)$ rows. Lester and S{\o}rensen \cite[Theorem 1.2]{ls} prove failure for triples at $2d-1$ rows and its consequence for six points. In the plane the four-row obstruction for five points is due to Bianchi and Longinetti \cite[p.~234 and Fig.~2]{bl}. See also \cite[Remark 3.1 and Lemma 3.2]{ls} for a separating five-row example and the multiset calculation. We give the details of the obstructions to distinguish the quantifier over all tables from the one used in the upper bounds.
+
+\paragraph{Plan.}
+Section~\ref{sec:lower} proves all lower bounds. Section~\ref{sec:space} sets up a common parameter count and Section~\ref{sec:small} treats the smaller inputs. Sections~\ref{sec:five}--\ref{sec:seven} handle the three cardinalities in succession. In each, $r$ denotes the affine dimension of the union of the inputs, which may be much smaller than $d$. The two most delicate cases have $(n,r)=(5,3)$ and $(7,6)$. The first involves orthogonal extensions in dimension four, the second intersections of planes in dimension six.
+
+\section{Ambiguities for arbitrary tables}\label{sec:lower}
+
+Assume $d\ge2$ throughout this section. In dimension one a single nonzero row already recovers every multiset by rescaling the readings. Represent a pair of inputs by the signed sum $\mu=\sum_j(\delta_{x_j}-\delta_{y_j})$. A nonzero such sum with zero image under every row is an ambiguity. We can pad the two inputs with common points or pad a short table with extra rows before constructing a counterexample. Write $D=d-1$. For $u\ne0$ put $\Delta_u=\delta_0-\delta_u$. The convolution $\Delta_u*\mu$ stays nonzero if $\mu\ne0$, since a finite nonempty support cannot be invariant under nonzero translation. This operation preserves invisibility on all old rows and adds any $D$ rows by taking $u$ in their common kernel. It at most doubles the number of points per side. Three groups of $D$ rows therefore admit the ambiguity $\Delta_{u_1}*\Delta_{u_2}*\Delta_{u_3}$ with four points per side, proving the general five-point lower bound.
+
+\begin{lemma}\label{le:trilow}
+For every integer $d\ge2$, any table of $2d-1$ rows admits a triple ambiguity.
+\end{lemma}
+\begin{proof}
+If $d$ rows are dependent, a product of two differences handles these and the remaining $D$ rows. Otherwise split the rows into groups of sizes $D,D,1$. Choose nonzero vectors $a,b$ killed by the first and second groups respectively. Full spark makes them nonparallel, and the final row is nonzero on each. Scale them so it kills $a+b$. In $\Delta_a*\Delta_b*\Delta_{a+b}$ the two terms at $a+b$ cancel, leaving at most three per sign.
+\end{proof}
+
+Adding $D$ rows gives failure at $3d-2$ rows for six points. For five in the plane only the case of four pairwise nonparallel nonzero rows remains, by Lemma~\ref{le:trilow}. Apply an invertible change of basis and rescale the rows to $(1,0),(0,1),(1,1),(1,\lambda)$, where $\lambda\ne0,1$. Here is the calculation of \cite[Lemma 3.2]{ls} in paired coordinates. Put $c=1-\lambda$ and take the common list of first coordinates
+\[
+ (0,\lambda c,-\lambda^2,-\lambda,\lambda(1-2\lambda)).
+\]
+Use the lists of second coordinates
+\[
+ (0,c^2,1,1-\lambda c,\lambda^2),\qquad
+ (c^2,0,\lambda^2,1,1-\lambda c).
+\]
+The third row gives the list $(0,c,1-\lambda^2,c^2,\lambda c)$ on both sides up to order, and the fourth gives $(0,\lambda c(1+c),\lambda c,-\lambda^2c,\lambda c^2)$. The origin occurs only on the first side, including when $\lambda=1/2$.
+
+\subsection{Two boxes and two reserved rows}
+For a triple $a=(a_0,a_1,a_2)$ put $B(a)=\Delta_{a_0}*\Delta_{a_1}*\Delta_{a_2}$. We record a test which we will also need in the upper bound.
+
+\begin{lemma}\label{le:mom}
+Suppose the $a_i$ are nonzero and span at least a plane, and $b_i=t_i a_i$ with $t_i\notin\{0,1\}$. Then $B(a)\ne B(b)$.
+\end{lemma}
+\begin{proof}
+If they agree, test the equality on $\exp(sx(\cdot))$ for variable linear functionals $x$. Comparing leading coefficients for $x$ nonzero on every $a_i$ gives $\prod_i t_i=1$. Divide both products by the common leading term. The expansion $\log((e^z-1)/z)=z/2+z^2/24+O(z^3)$ gives
+\[
+   \sum_i(1-t_i)a_i=0,\qquad
+   \sum_i(1-t_i^2)x(a_i)^2=0
+\]
+with the second identity extending to all $x$. If two vectors are parallel the first equation forces the remaining ratio to equal one. Otherwise the three squares are independent. In the polarized identity isolate any term by choosing two functionals each killing a different one of the other vectors and neither killing the chosen vector. Hence all $t_i=-1$, impossible for their product.
+\end{proof}
+
+For $d\ge2$, take $3d-1$ rows. If $d$ are dependent, apply Lemma~\ref{le:trilow} on the remaining rows and convolve once. Otherwise reserve two rows $v,w$. For any $D$-set $S$ of the remaining $3D$ indices let $u_S$ be the unique vector killed by $S$ with $v(u_S)=1$. Set $h_S=w(u_S)\ne0$. Sets differing by one exchange have different $h_S$. Indeed, equality forces the two vectors to agree by the $d-2$ shared rows together with $v,w$, and then their union kills a nonzero vector.
+
+We can partition the indices into three $D$-sets with distinct $h$-values. In a uniform ordered partition, condition on the first set. Among the $D$-subsets of the remaining $2D$ indices, those with any specified value have disjoint collections of $(D-1)$-subsets. Thus the chance that the next value repeats the first is at most
+\[
+           \frac{\binom{2D}{D-1}}{D\binom{2D}D}=\frac1{D+1}.
+\]
+A union bound over the three pairs suffices for $D\ge3$, and $D=1$ follows by the exchange property. For $D=2$ color the edges of $K_6$ by their values. Each color is a matching of size $s\le3$. Each monochromatic pair of edges extends to just one perfect matching, and $\sum\binom{s}{2}\le\sum s=15$ over colors. There are 15 perfect matchings. Equality in the count forces every nonempty color to be a perfect matching, itself counted three times. In all cases some matching has three different colors.
+
+Index the resulting triples $u_i,h_i$ modulo three and set
+\[
+ a_i=\frac{u_i}{h_{i-1}h_i},\qquad b_i=\frac{u_i}{h_i h_{i+1}}.
+\]
+Every unreserved row kills an edge of each product. On $v$ the two edge lists agree up to cyclic shift, and on $w$ both give the three reciprocals of the $h_i$. Thus $B(a)-B(b)$ is invisible. It is nonzero by Lemma~\ref{le:mom}, since the $u_i$ are pairwise nonparallel by full spark. The two empty subsets cancel, leaving seven points per side. This proves all the lower bounds.
+
+In particular, as in \cite{high}, doubling gives $m_d(n)\ge qD+3$ for integers $d\ge2$, $q\ge3$ and $n\ge7\cdot2^{q-3}$. Starting with $3D+2$ rows, apply the convolution step $q-3$ times. At each step the new difference vanishes after projection by each of the $D$ added rows, while the old rows still see equal multisets. Pad with common points if necessary. The exact upper bounds below concern fixed small cardinalities. The doubling argument by itself gives no corresponding general upper bound.
+
+\section{The space of relations}\label{sec:space}
+For the upper bounds fix an independent table with $m\ge d$ and suppose an ambiguity exists. Write $D=d-1$ throughout. The rows span the dual of $\R^d$, so summing the readings identifies the centroid. Before counting edges cancel common points with their full common multiplicities, then translate the remaining centroid to zero. For the remaining pair, with $n$ labels per side, every actual difference $x_j-y_l$ is nonzero. Thus a fixed edge $j\mapsto l$ occurs in at most $D$ selected row matchings by full spark. In particular $m\le nD$, and repetition on one side requires $2m\le nD$ by counting the partners of two copies. For each fixed opposite label the two copies give the same nonzero difference. They use disjoint sets of rows, with at most $D$ rows in total for that partner.
+
+Let $E$ be the span of both centered inputs and $r=\dim E$. Put $s=n-1$,
+\[
+ A_0=\{z\in\R^n:\textstyle\sum_j z_j=0\},\quad V=A_0\oplus A_0,\qquad
+ T(a,b)=\sum_j a_jx_j-\sum_j b_jy_j,\quad K=\ker T .
+\]
+We use on $V$ the bilinear form
+$\langle(a,b),(a',b')\rangle=a\cdot a'-b\cdot b'$.
+Thus $M=K^\perp$ consists of the pairs of reading lists
+$F(v)=((v(x_j))_j,(v(y_j))_j)$ for all linear functionals $v$.
+For a permutation $g$, acting by $g e_j=e_{g(j)}$, set
+\[
+ L_g=\{(a,ga):a\in A_0\},\quad Q_g=K\cap L_g,\quad
+ U_g=T(L_g),\qquad p_g=\dim U_g .
+\]
+Then $L_g=L_g^\perp$. The actual differences $x_j-y_{g(j)}$ span $U_g$ because they sum to zero. A row admits $g$ precisely when it kills $U_g$, or equivalently when $F(v)\in L_g$. We have
+\begin{equation}\label{eq:dims}
+ \dim K=2s-r,\quad \dim Q_g=s-p_g,\quad
+ \dim(M\cap L_g)=r-p_g,\quad \max(1,r-s)\le p_g\le s .
+\end{equation}
+Here and below the lower bound $1$ uses the absence of common points. Choose one matching per row and write $U_i,p_i$ for its space and rank, $k$ for the number of rank-two rows and $S=\sum_i p_i$. A line $U_g$ of rank one is called an \emph{axis}. We may consider matchings even if no row used them. At most $D$ rows kill a fixed axis. In particular at most $D$ of the chosen spaces can contain it.
+
+Fix the rational basis $e_j-e_n$ ($1\le j<n$) in each copy of $A_0$. To obtain quotient coordinates from a basis of $K$, complete it to a basis of $V$ by adjoining coordinate vectors and use the cosets of the added vectors in $V/K$.
+
+\begin{lemma}\label{le:cost}
+Let $\mathbb F\subseteq\R$ be a subfield with $\trdeg_{\Q}\mathbb F\le P$. Suppose $K$ has a basis over $\R$ such that, relative to the fixed rational basis of $V$, every coordinate of every basis vector belongs to $\mathbb F$. Then
+\begin{equation}\label{eq:cost}
+                       S<rd+P .
+\end{equation}
+Identify $V/K$ with $E$ via the isomorphism $\bar T$ induced by $T$. Let $H\subseteq V/K$ be a real subspace of dimension $h>0$. If $H$ has a basis over $\R$ whose quotient coordinates all belong to the same field $\mathbb F$, then
+\begin{equation}\label{eq:sub}
+                  \sum_i\dim(H\cap U_i)<hd+P .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The quotient map has matrix over $\mathbb F$ by inversion of the completed basis matrix. Changing the completion thus changes quotient coordinates by an invertible matrix over $\mathbb F$. Each $L_g$ has a rational basis. Thus the preimage of $U_g$ under $\bar T$ is $(K+L_g)/K$ and has a real basis with coordinates in $\mathbb F$. We call such a space defined over $\mathbb F$. Sums and intersections in these coordinates are computed by elimination over $\mathbb F$, since ranks are unchanged over $\R$ by the minor criterion.
+
+Choose a basis of $H$ with coordinates in $\mathbb F$. In this basis each $H\cap U_i$ has a basis with entries in $\mathbb F$. Write $c_i=\dim(H\cap U_i)$. The ambient images of the basis of $H$ form a $d$-by-$h$ matrix of rank $h$. Divide the whole matrix by one nonzero entry. This leaves all annihilation constraints unchanged and adjoining its entries costs at most $dh-1$ further transcendence degrees. Over this enlarged field each row $v_i$ satisfies $c_i$ independent linear equations, so at most $d-c_i$ of its coordinates suffice to recover it. Joint algebraic independence over $\Q$ gives
+\[
+ md\le P+dh-1+\sum_i(d-c_i).
+\]
+This count uses algebraic independence only over $\Q$. The field $\mathbb F$ may depend on the ambiguity. This proves \eqref{eq:sub}. Taking $H=V/K$ gives \eqb.
+\end{proof}
+
+We refer to such an upper bound $P$ as a parameter count. It suffices to give the point coordinates up to an affine change, since recentering followed by elimination recovers a basis of the unchanged kernel over the coordinate field. Specifying an $a$-plane in a $b$-space already given over the current field costs at most $a(b-a)$ parameters by normalizing an invertible minor. Containment of a known subspace is handled by passing to the quotient. Algebraic extensions cost zero. In particular a nonzero polynomial relation over the current field among the new chart entries saves at least one parameter. When a rank test is made on arbitrary generators before normalizing, a nonzero minor remains a nontrivial condition on every nonempty open chart of generators, since a nonzero polynomial cannot vanish on an open set. The rank condition is invariant under changing bases. Thus a witness with the required nonzero minor on the open set can be normalized in that chart, so at least one of the relevant minors remains nontrivial in the normalized coordinates.
+
+\paragraph{One and two matching spaces.}
+The unrestricted count is $P=r(2s-r)$. Put $b=s-p_g$. Choosing $Q_g$ in $L_g$ costs at most $bp_g$. Choosing $K/Q_g$ in $V/Q_g$ costs at most $(2s-r-b)r$ more. Adding gives
+\begin{equation}\label{eq:one}
+             P=r(2s-r)-(s-p_g)(r-p_g).
+\end{equation}
+Write $e(g,h)=n-\#\mathrm{cycles}(g^{-1}h)$, counting fixed points. This is the transposition distance, by splitting cycles into transpositions and noting that multiplying by one transposition changes the cycle count by one. We have $\dim(L_g\cap L_h)=s-e(g,h)$ by constancy on cycles. For two ranks $p_g=p_h=p$, put $b=s-p$, $j=\dim(Q_g\cap Q_h)$ and $e=e(g,h)$. Choosing the intersection, the two extensions inside their graphs, and the extension of their sum to $K$ gives
+\begin{equation}\label{eq:pair}
+ P=j(s-e-j)+2p(b-j)+r(2s-r-2b+j),
+ \quad \max(0,2b-2s+r)\le j\le\min(b,s-e).
+\end{equation}
+Indeed the common $j$-space lies in the rational $(s-e)$-space $L_g\cap L_h$. After quotienting by it, each extension has dimension $b-j$ and codimension $p$ in its graph quotient. The sum $Q_g+Q_h$ in $V$ has dimension $2b-j$. In the quotient by this sum, the remaining choice has dimension $2s-r-2b+j$ and codimension $r$. Each step uses the field generated by the preceding choices and the new normalized entries. The lower bound on $j$ uses $Q_g+Q_h\subseteq K$, and the upper bound uses $Q_g\cap Q_h\subseteq L_g\cap L_h$ and $j\le b$.
+
+\paragraph{Dual points.}
+Restrict the $n$ left and $n$ right coordinate functions to $K$. They give two centered tuples in $K^*$ of combined rank $2s-r$. For matching $g$ the common kernel of the dual differences is $Q_g$, so the dual rank is
+\begin{equation}\label{eq:dual}
+                          p'_g=p_g+s-r.
+\end{equation}
+Giving the dual points up to affine equivalence also gives $K$, by centering and taking the span of the coordinate rows. Indeed the matrix with these dual points as columns has as its rows the vectors of a basis of $K$ in the two original blocks. Passing to the fixed rational coordinates uses only rational operations. The dual tuples may have common points. For any $j$-space $J\subseteq L_g$, the left coordinate functions restricted to $J$ span its dual and sum to zero, so at least $j+1$ of them are distinct. If $2(j+1)>n$, a value occurs just once. All matchings with $J\subseteq L_g$ then share an edge and hence account for at most $D$ rows. For this same $J$, fix a left index whose restricted coordinate has multiplicity $a$. Among matchings with $J\subseteq L_g$ it has only $a$ possible right partners. Hence at most $aD$ rows can use these matchings.
+
+\paragraph{Axes and blocks.}
+Along each line parallel to an axis the two counts agree. Modulo the span $W$ of two distinct axes every nonempty block has at least two points per side, because the two partners of any point are distinct. Thus
+\begin{equation}\label{eq:twoaxes}
+                  r\le 1+\lfloor n/2\rfloor.
+\end{equation}
+Within a block use the two axis coordinates. Draw the two sets of coordinate values as the parts of a bipartite graph. Each point is an edge directed from the first part to the second for a positive point and in reverse for a negative one. Balance gives a decomposition into directed simple cycles, each of length at least four because opposite signs cannot coincide. A four-label block is an alternating rectangle. A six-label block is an alternating hexagon with positive and negative points
+\begin{equation}\label{eq:hex}
+                  (u_i,v_i),\quad (u_i,v_{i+1}),\qquad i\bmod 3 ,
+\end{equation}
+each coordinate taking three distinct values. The same argument works for two complementary subspaces with vector-valued coordinates.
+
+With three independent axes, each block modulo their span has at least eight labels, by slicing along one coordinate and applying the four-label bound on each nonempty slice. If every coordinate has two values, balance forces a full alternating cube of constant multiplicity. These facts apply also to dual tuples after canceling common points.
+
+Suppose $u\ge3$ distinct axes lie in a plane. Choose a plane basis in which three of the lines are the coordinate axes and the diagonal. The basis in ambient coordinates up to common scale costs at most $2d-1$ parameters, and the remaining slopes cost at most $u-3$. Each row killing one of the lines imposes one constraint on its entries, so at most $2d-1+u-3$ rows can do so by the same count as in Lemma~\ref{le:cost}. This argument specifies the lines directly without specifying $K$. Always $u\le n$ by distinct partners. When $r=2$, any row of rank two kills the entire plane. In the absence of axes this gives $m\le D$. With one or two axes every row kills one of them, giving $m\le2D$. Thus $r=2$ forces
+\begin{equation}\label{eq:plane}
+                    m\le\max(2D,2d+n-4).
+\end{equation}
+Rank one forces $m\le D$.
+
+\paragraph{Quadratic interpolation.}
+For $d=3,4$ and $m\ge3d-2$, a quadratic form vanishing on all rows is zero. Indeed $d(d+1)/2$ evaluations suffice, witnessed by the standard vectors and their pairwise sums. Apply this to $\langle F(v),F(v)\rangle$. Polarization gives $M\subseteq K$. Thus $M$ is the graph of an isometry from an $r$-space of $A_0$ to another, and $r\le s$.
+
+\section{Auxiliary separation results}\label{sec:small}
+We supply the parts of \cite{small} used in the sequel, in the notation of Section~\ref{sec:space}.
+
+\begin{lemma}\label{le:tri}
+An independent table of $2d$ rows separates triples for $d\ge2$.
+\end{lemma}
+\begin{proof}
+If cancellation left at most two labels per side in an ambiguity, the partner bound would give $2d=m\le2D$, impossible. Center the disjoint triples as in Section~\ref{sec:space}. Color each row by its matching. In $V$ the six planes $L_g$ come in two parity classes. Distinct planes of the same class are complementary and planes of opposite classes meet in a line by the cycle formula. If two opposite colors cover at least $d$ rows then $M$ lies in the three-space spanned by their planes. Every other plane meets that space in a line lying in one of the original planes, since it is complementary to one and meets the other in a line. Thus all row images lie in the union of the original two planes. One contains $d$ row images and hence $M$, yielding a global match. Assume every opposite pair covers fewer than $d$ rows.
+
+If one color occurs $a$ times in a class of size at most $2a$ (possibly zero), project $F$ modulo its plane. The projected map to a two-space vanishes on these $a$ rows. Each opposite color constrains the image to a line, and the three lines are distinct by complementarity within that class. Put $b=d-a$. There are at least $2b$ opposite rows with fewer than $b$ per color. Select $2b$, group them by color and pair positions $j$ and $j+b$. Each pair has distinct colors. To see that the $2d$ scalar constraints are independent, specialize the $a$ vanishing rows to the first $a$ basis vectors and each pair to one remaining basis vector. The map has to vanish. This witnesses a nonzero determinant, so the independent table also forces vanishing and gives a global match.
+
+Otherwise every color occurs strictly less than half its class size. For two even class sizes, pair within each class as above. A basis vector per pair forces $F=0$ in this specialization, proving full rank. For odd sizes reserve one row of each color. A class of size $2q+1$ now has at most $q-1$ of each color, so pairing treats $d-3$ coordinates. On column coordinates in the basis $e_1-e_3,e_2-e_3$ of $A_0$ the permutations are generated by
+\[
+ R=\begin{pmatrix}0&1\\-1&-1\end{pmatrix},\qquad
+ J=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}.
+\]
+On the three remaining coordinates use the rows
+$e_1,e_2,e_3,e_1+e_2,e_1+e_3,e_2+e_3$ for the inverse permutation matrices $I,R,R^2,J,JR,JR^2$, respectively. For a row vector $v_i$, the two equations read $a-g^{-1}b=0$ on $F(v_i)=(a,b)$. Stack the blocks $(I,-g^{-1})\otimes v_i$ in the displayed order, with the three coefficients of each of $a_1,a_2,b_1,b_2$ consecutive in that order. Direct elimination gives determinant $-27$. This supplies the final full rank specialization.
+\end{proof}
+
+\begin{lemma}\label{le:four}
+For $d\ge3$ an independent table of $m=3d-2$ rows separates quadruples.
+\end{lemma}
+\begin{proof}
+After cancellation at most three points per side would force $m\le3D$. Hence we can assume disjoint inputs, and $2m>4D$ excludes repetitions. Equation~\eqref{eq:plane} excludes $r\le2$.
+
+For $r=3$, let $a$ be the number of distinct axes used. Each gives a plane $M\cap L_g$. Two different axes have no common edge. Their graphs meet in at most a line by the cycle formula, hence precisely in a line $C$ because two planes in $M$ meet. The relative permutation is a double transposition and $M$ is the sum of the two planes. With at least three axes, relabel the first two as the identity and $(12)(34)$. The third exchanges the two blocks, so its graph misses $C$, on which both lists have the form $(t,t,-t,-t)$. The annihilators of the three axes in $M$ thus have zero common intersection. The axes are independent and the eight labels form an alternating cube. A row killing none of its edges has a unique maximizing vertex. Hence all rows kill one of the three axes, impossible since $m>3D$.
+
+For $a=2$ the two planes containing $C$ take one parameter each. If $d=3$, isotropy even determines the second from the first, since a vector of the first outside $C$ imposes a nonzero orthogonality equation on the second graph. Thus $S\ge 2m-2D=4d-2\ge3d+P$ in both ranges. For $a\le1$ and $d=3,4$ the isometry costs three parameters by choosing successive orthonormal columns. Now $S\ge2m-D=5d-3\ge3d+3$. For $d\ge5$, use $P=9$ if $a=0$ and $P=5$ if $a=1$ by \eqref{eq:one}. The respective lower bounds $2m,2m-D$ again contradict \eqb.
+
+For $r\ge4$ we necessarily have $d\ge5$ by quadratic interpolation. At $r=4$ an axis gives $P=2$ and is unique by \eqref{eq:twoaxes}, so $S\ge 2m-D\ge4d+2$. Otherwise each rank-two row gives a line $Q_g$ in $K$. Two distinct such lines determine the plane $K$ for $r=4$ at cost four. If all are the same, there are at most $2D$ such rows by the multiplicity argument of Section~\ref{sec:space}, and specifying the line costs two. Extending it to $K$ costs four more when $r=4$ and zero when $r=5$. Here are all remaining comparisons. Each lower bound on $S$ is at least $rd+P$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Case & $S$ at least & $P$\\
+\midrule
+$r=4$, two different lines & $2m$ & 4\\
+$r=4$, one line & $3m-2D$ & 6\\
+$r=4$, no rank two & $3m$ & 8\\
+$r=5$, one line & $3m-2D$ & 2\\
+$r=5$, no rank two & $3m$ & 5\\
+$r=6$ & $3m$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}\nopagebreak
+\end{proof}
+
+\section{Five points}\label{sec:five}
+Take $m=5$ for $d=2$ and $m=3d-2$ otherwise. Canceling a common point gives a contradiction by $m>4D$ in the plane and Lemma~\ref{le:four} elsewhere. Nor can one side repeat a point since $2m>5D$.
+
+\subsection{Five planar matchings}
+In the plane all five selected matchings have pairwise disjoint edges. Two of the same parity have a five-cycle as relative permutation and form a connected graph. The remaining three also form a connected graph, since each component needs at least three vertices per side. Specialize the normals of the first pair to the first coordinate functional and the others to the second. The matching equations on twenty point coordinates then have only translations as solutions, witnessing a nonzero minor of order eighteen. This proves the planar upper bound.
+
+Rank two for $d\ge3$ is excluded by \eqref{eq:plane} except at $d=3$, where equality requires five axes with two algebraically independent slopes after normalizing the first three. Indeed a relation between the slopes saves a parameter in the plane count. The axes yield five edge-disjoint matchings again. Perturb the preceding specialization slightly to make all normals pairwise nonparallel while retaining rank eighteen. An invertible change of coordinates normalizing three kernels preserves rank, so some minor in the two remaining slopes is a nonzero rational polynomial. This excludes the exceptional case as well.
+
+We use the following observations on axes. Two axes force $r\le3$, and at $r=3$ give a rectangle and a hexagon by the block argument. Only the two edge directions can balance the rectangle in its plane. A third independent axis would force at least four labels per slice in each coordinate, hence only two values per coordinate and an alternating cube, impossible with ten labels. Thus there are at most two axes at $r=3$. The two blocks take at most four parameters. Translate a chosen hexagon vertex to the origin and take a chosen rectangle vertex as the third basis vector. These vertices are in different blocks. Along each axis normalize one nonzero hexagon coordinate difference to one. One coordinate per axis remains for the hexagon, and the rectangle needs just its two signed edge lengths.
+
+\begin{lemma}\label{le:axis}
+If $g$ gives an axis and $U_h$ does not contain it, then
+\[
+             L_g\cap (K+L_h)=Q_g,\qquad L_g\cap L_h\subseteq Q_g .
+\]
+The relative permutation has no fixed point. If it has type $(2,3)$ on five letters, its transposition provides a known line in $Q_g$, the graph lift of the centered indicator of the pair. Any three distinct such indicators are independent in $A_0$.
+\end{lemma}
+\begin{proof}
+Apply $T$ to the intersection. A shared edge would put the axis in $U_h$. The line follows by constancy on cycles. For independence, a linear combination of three pair indicators equal to a constant has constant zero if the pairs miss a vertex. Use leaf deletion for a forest and the three vertex equations for a triangle. If the pairs cover five vertices they form a path of length two and a separate edge. Comparing the two ends and middle of the path forces the constant to vanish, and all coefficients follow.
+\end{proof}
+
+\subsection{Rank three with axes}
+Call a rank-two row \emph{external} here if its difference plane contains none of the axes under discussion. If there are $a=1$ or $2$ axes and $b$ external rows, then
+\begin{equation}\label{eq:ext}
+                    S\ge 2m-aD,\qquad S\ge3m-2aD-b .
+\end{equation}
+
+\paragraph{Two axes.}
+Let their matchings be $g,h$. Their relative permutation has type $(2,3)$ since the two three-spaces $Q_g,Q_h$ in the five-space $K$ meet and the matchings are disjoint. Hence $Q_g\cap Q_h=L_g\cap L_h$ is a known line and $K=Q_g+Q_h$. If $d\ge6$, $P=4$ already contradicts $S\ge4d-2$. For $d=3,4,5$ the second bound in \eqref{eq:ext} gives $b\ge2d-5$. For $d=3$ a nonzero row cannot kill $E=\R^3$, so all rows have rank at most two, and $b\ge m-2D=3$.
+
+Every external matching $l$ has relative type a five-cycle with one axis and $(2,3)$ with the other, by parity. Say the five-cycle is relative to $g$. Then $Q_g+L_l=K+L_l$ since $Q_g\cap L_l=0$ and both sums have dimension seven. Lemma~\ref{le:axis} recovers $Q_h$ as $L_h\cap(Q_g+L_l)$, since the external plane misses the axis of $h$. Specifying $Q_g$ through the known line costs two parameters. This suffices for $d=4,5$ by $S\ge4d-2$.
+
+For $d=3$ we save one more. If both relative types occur with $g$, the second type forces another line in $Q_g$. The transposition differs from the one for $h$, since an external matching shares no edge with $h$. Thus $Q_g$ takes one parameter and a five-cycle determines $Q_h$ as above. Otherwise interchange axes so that all external rows have type $(2,3)$ with $g$. At least two different transpositions occur, since any one fixes an edge for at most $D=2$ rows. Together with the one from $h$ they determine $Q_g$ by Lemma~\ref{le:axis}. Since $Q_h\subset L_h$ and $K=Q_g+Q_h$, we have $K+L_h=Q_g+L_h$. As $L_h=L_h^\perp$, the orthogonal complement is $M\cap L_h$, a known plane contained in $Q_h$ by $M\subseteq K$. Thus $Q_h$ costs at most one parameter. In either case $S\ge10=3d+1$ contradicts \eqb.
+
+\paragraph{One axis.}
+Let $g$ give the axis. Equation~\eqref{eq:one} gives $P=9$, so $b\ge4d-12$ by \eqref{eq:ext}. For $d\ge5$ choose one external matching $h$. If its relative type is a five-cycle, $Q_g,Q_h$ are disjoint and determine $K$ at cost $3+4=7$. For type $(2,3)$ their common line is known, by Lemma~\ref{le:axis}. The two extensions cost $2+2$ and completing their sum to $K$ costs three. Both contradict $S\ge5d-3\ge3d+7$.
+
+For $d=3,4$, write $C_l=M\cap L_l$. Then $C_g$ is a plane in $Q_g$, and $C_h$ for an external $h$ is a line outside $C_g$ since $U_h$ misses the axis. It lies in $Q_g^\perp\cap L_h$, of dimension $1+\dim(L_g\cap L_h)$ by Lemma~\ref{le:axis}. Thus it is determined for a five-cycle and costs one parameter for type $(2,3)$. In the latter case $Q_g$ itself costs at most two parameters instead of three. Specifying $C_g$ in $Q_g$ costs two. One external row therefore gives $M=C_g+C_h$ at cost five, enough for $d=4$ since $b\ge4$ and $S\ge17$.
+
+For $d=3$ at least five rows are external. Any three of their lines $C_h$ span $M$ because the equality $E=\R^3$ makes $F$ injective and any three rows are independent. If at least three are five-cycles, $Q_g$ determines $M$. If one or two are five-cycles, the other rows give at least two different transpositions, so $Q_g$ costs one, $C_g$ two, and one five-cycle finishes. If none is a five-cycle, at least three transpositions determine $Q_g$ and one external line costs one in addition to the two for $C_g$. Always $P\le3$, impossible since $S\ge12$.
+
+\subsection{Rank three without axes}
+For $d\ge5$, if no row has rank two then $S=3m\ge3d+15$. Otherwise \eqref{eq:one} gives $P=13$, so $k\ge 3m-3d-12=6d-18>2D$. Among at least three different rank-two matchings two have distance at least two, since two distinct transpositions have product of distance two. Equation~\eqref{eq:pair} gives $P\le11$, contradicting $S\ge2m\ge3d+11$.
+
+For $d=4$, an isometric graph $M$ costs nine parameters, three for the domain and $3+2+1$ for successive orthonormal images. There must be a rank-two row since $30>12+9$. Give its line of contact in the domain at cost two. Its image is fixed by the matching, leaving $2+1$ parameters for the rest. This gives $P\le8$ whereas $S\ge20$.
+
+\paragraph{The seven rows in dimension three.}
+Here $S=14$, so it suffices to give $M$ at cost five. Extend its isometry to an orthogonal map $O$ of the four-space $A_0$. Relabel the right side so at least four matchings are even, and choose the extension of determinant one. Write $B$ for the three-dimensional domain of the original isometry. The restriction of $O-g$ to $B$ has rank two for every selected matching. For a selected even $g$, the contact space $A_g=\ker(O-g)$ is a plane. For a selected odd $g$ it is a line in $B$. Indeed the parity of the rank of $I-O^{-1}g$ is determined by the determinant, by conjugate eigenvalue pairs, and the rank is two or three.
+
+For each even row, $A_g\cap B$ is the line of the corresponding reading, in domain coordinates. Any three such lines span $B$ by full spark and injectivity of $F$. In particular the contact planes are distinct and any three span $A_0$, since their sum contains $B$ and each plane also has a vector outside $B$.
+
+\begin{lemma}\label{le:contact}
+Suppose $O$ is an orthogonal map on a four-space with algebraic orthonormal coordinates, and $A_i=\ker(O-g_i)$ are distinct planes for algebraic orthogonal maps $g_i$. If any three span the space and there are at least three, then $O$ costs at most three parameters. In the seven-row setting above, if all matchings are even, it costs at most two.
+\end{lemma}
+\begin{proof}
+Take the field generated by the entries of $O$ over the real algebraic numbers. Its transcendence degree equals the dimension over this field of its derivations vanishing on the base field. Indeed one can freely assign derivatives to a transcendence basis and extend by the quotient rule. For a simple algebraic extension generated by $\alpha$ with minimal polynomial $f$, the unique prescription $\partial\alpha=-(\partial f)(\alpha)/f^\prime(\alpha)$ differentiates the defining relation and hence descends to the extension. Here $\partial f$ acts on the coefficients and $f^\prime(\alpha)\ne0$ in characteristic zero. Each derivation $\partial$ gives an alternating form
+\[
+                \beta_\partial(x,y)=\langle(\partial O)x,Oy\rangle_{\rm eucl}
+\]
+by differentiating $O^{\mathsf T}O=I$. The assignment is injective. Each contact plane has a basis with coordinates in the field by elimination on $O-g_i$. Differentiating $Ox=g_i x$ for a field-valued $x$ in it shows $\beta_\partial(x,y)=0$ on the plane, since $(\partial O)x=(g_i-O)\partial x$ and $Oy=g_i y$ there. Hence each independent area element chosen as a nonzero generator of the exterior square of a contact plane saves one of the six parameters of an alternating form. If the area elements span dimension $a$ over this field, the derivation space therefore has dimension at most $6-a$.
+
+Any three such area elements are independent. If two planes meet, their sum is a three-space and the third plane is not contained in that three-space. If the first two are complementary, a linear combination of their two area elements with both coefficients nonzero has nonzero exterior square, so cannot represent a plane. This proves the first assertion.
+
+Now assume that all seven selected matchings are even. Each edge occurs at most $D=2$ times. Choose a pair sharing an edge. Such a pair exists because the seven rows give a fixed left label only five possible partners. Their contact planes cannot span $A_0$. Otherwise the shared coordinate equality would hold on the whole graph of $O$, making the corresponding two points equal, since the original graph on $B$ gives all linear readings. Thus their sum $H$ has dimension three. Each remaining plane cuts $H$ in a line. These five lines cannot all coincide. A nonzero vector on a common line would match its coordinates to those of its image under all five permutations. Each value on the left would need at least three positions on the right by the edge bound two, impossible for a nonconstant vector of length five. Two different such lines give independent area elements modulo $\bigwedge^2 H$, as is seen by adjoining one basis vector outside $H$. Together with the first two this gives four independent constraints.
+\end{proof}
+
+With an odd matching present, $O$ costs three and a three-space $B$ containing the resulting known line costs two. Otherwise $O$ costs two and $B$ costs three. This proves the required contradiction in dimension three.
+
+\subsection{Rank four}
+First suppose an axis exists, given by $g$. It is unique and $P\le7$ by \eqref{eq:one}. Let $b$ count external rank-two rows as in \eqref{eq:ext}. Then $b\ge3d-10$. For $d=4$ isotropy gives $K=M$, an orthogonal graph agreeing with $g$ on the hyperplane $Q_g$ in its graph coordinates. The extension distinct from $g$ is determined, so $P\le3$ and $b\ge6$. In all dimensions $b>D$.
+
+Each external matching $h$ has type $(2,3)$ relative to $g$ because $Q_g,Q_h$ have dimensions three and two inside the four-space $K$. They meet in the known line of Lemma~\ref{le:axis}. At least two different pairs occur, so $Q_g$ costs at most one. For $d=4$ this determines $K$, contradicting $S\ge17$. For $d\ge5$ one $Q_h$ costs two more and $K=Q_g+Q_h$. The resulting $P\le3$ gives $b\ge3d-6>2D$. Three pairs now determine $Q_g$, so $P\le2$, contradicting $S\ge5d-3$.
+
+Without axes at $d=4$ the isometry $O$ on $A_0$ costs six, so $k\ge9$. Two different rank-two matchings give two contact planes. If they coincide, the common plane is the kernel of the difference of the permutations, since the relative permutation is even and nonidentity. Thus it is known and extending the common isometry costs at most one. Otherwise their two area elements are independent, giving $P\le4$ by the derivation argument in Lemma~\ref{le:contact}. Both cases contradict $S\ge20$.
+
+\paragraph{Rank four without axes for $d\ge5$.}
+If $k=0$, then $3m\ge4d+16$ contradicts the unrestricted count. If only one rank-two matching occurs, $P\le12$ and $3m-D\ge4d+12$. For at least two, \eqref{eq:pair} gives $P\le10$, hence $k\ge5d-15>2D$. A pair at distance at least two gives $P\le9$ and $k\ge5d-14$.
+
+In fact some pair has distance at least three. Otherwise relabel one matching as the identity. Only double transpositions agree with it on fewer than two edges. There are at most $D$ such rows. Indeed, if two double transpositions have different fixed points they must share a transposition, since otherwise their edges form a four-edge path with product a five-cycle. Relabel these two as $(12)(34),(12)(35)$. Every further double transposition shares $(12)$, since to share with both without it would require the incompatible $(34),(35)$, and one with the same fixed point as either must share with the other. If all fixed points coincide the bound is immediate. Count agreements with the identity. Each rank-two row contributes at least two, except for at most $D$ double transpositions contributing one each. The chosen identity row contributes three extra. Its five edges each occur at most $D$ times, so
+$5D\ge2k+3-D\ge9d-24$, impossible for $d\ge5$.
+
+A pair at distance at least three gives $P\le8$ and $k\ge5d-13$. For $d\ge6$ this already contradicts $S\ge2m$. For $d=5$ we have $k\ge12$ and need a third matching.
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{le:third5}
+In the preceding $d=5$ case one can take $P\le6$.
+\end{lemma}
+\begin{proof}
+Choose $g,h$ at maximum distance $e=3$ or $4$. When $e=3$ we can take a third matching $l$ at distance three from one of them, say $g$. Otherwise every third matching has distances one and two in some order by parity, and hence shares at least three edges with one and at least one with the other. Rows using $g$ or $h$ contribute at least five. Counting against the ten edges with multiplicity gives $10D\ge4k$, impossible. For $e=4$ take any third matching. Put $a=e(g,l)$ and $b=e(h,l)$, interchanging $g,h$ to have $a\ge b$. When $e=3$ we have $a=3,b=2$.
+
+Project to $V/L_l$. The images $G,H$ of $L_g,L_h$ have dimensions $a,b$. The image of $K$ is a plane. First suppose $Q_g,Q_h$ are disjoint, so they determine $K$. A plane in a four-space costs four parameters. For projection of rank $c$ in that four-space, a plane with one-dimensional image costs at most $5-c$ by choosing a kernel line and extending it, and one with zero image costs $2(2-c)$ when possible.
+
+If $a\le2$, then $e=4$ and $G,H$ are complementary planes. The projected ranks must sum to two, so the cost is at most $3+3$ or $4+0$. Now let $a\ge3$. If $Q_g$ projects to zero or a line, its cost is at most two, leaving four for $Q_h$, as required. Likewise a zero image of $Q_h$ costs at most two since $b\ge1$, leaving four for $Q_g$. In the remaining cases $Q_g$ projects onto a plane containing the nonzero image of $Q_h$. For $a=4$ this containment costs at most two parameters after choosing $Q_h$. The same is true for $a=3$ if the image of $Q_h$ is a plane, by lifting it through a one-dimensional kernel. In the remaining case $a=3$ and $Q_h$ projects to a line. Then $b\ge2$, since for $e=4,b=1$ the line $H$ would be outside $G$. Thus $Q_h$ costs at most three and the projected plane through the line plus its lift costs $1+2$.
+
+If the two planes meet then $e=3$ and they share the known line $R=L_g\cap L_h$. If $Q_g,Q_l$ are disjoint, apply the preceding argument to this pair. If they share a different line, $Q_g$ is determined by the two known lines, $Q_h$ costs two and extending the sum to $K$ costs four. Otherwise all three contain $R$. Modulo $R$ they give lines in three known three-spaces. If the lines span dimension three they determine $K/R$ at cost six. The first two lines are distinct since $Q_g\cap Q_h=R$. If the three lines span only two dimensions, the first two lines have dependent images in $V/L_l$. The first ambient three-space maps injectively and the second with rank two. If the second line maps to zero it is fixed, and otherwise it determines the first. Thus the two lines cost at most two and completing $K$ costs four.
+\end{proof}
+Now $S\ge26=4d+6$, as required.
+
+\subsection{Ranks five and above}
+We first collect two facts that will also treat the corresponding cases for six and seven points.
+
+\begin{lemma}\label{le:topaxis}
+An axis implies $r\le n$. If $r=n$, one can take $P=n-2$ and any matching whose space misses the axis has rank at least $\lceil n/2\rceil$.
+\end{lemma}
+\begin{proof}
+Modulo the axis the two lists coincide and span affine dimension $r-1$. For $r=n$ the $n$ positions are affinely independent. A matching missing the axis induces a derangement, whose projected differences have rank $n$ minus the number of cycles. Apply \eqref{eq:one} for the count.
+\end{proof}
+
+\begin{lemma}\label{le:duals}
+Suppose $r=n\in\{5,6,7\}$ and no matching gives an actual axis. Then each dual axis accounts for at most $D$ rank-two rows. For $n=7$, $k\le D$. For $n=5,6$, if at least two dual axes occur among the rank-two rows, then $P\le 2n-4$ and $k\le2D$, with one possible exception for $n=5$ where $P\le1$ instead.
+\end{lemma}
+\begin{proof}
+Here $\dim K=n-2$. A rank-two row gives a dual axis by \eqref{eq:dual}. Its kernel $Q_g$ has dimension $n-3$ and is common to all rows of that axis, giving the bound $D$ by the singleton argument in Section~\ref{sec:space}. Two distinct dual axes have kernels meeting in dimension $n-4$, so \eqref{eq:pair} with $e\ge1$ gives $P\le2n-4$.
+
+Cancel common points in the dual lists. The remaining number $l$ per side is positive by \eqref{eq:dual}, since equality of the dual tuples would give an actual axis. All the dual axes still balance the remaining points, so are parallel to their affine hull. If three axes are independent, there is just one block modulo their span, since $2l<16$, and $l\ge4$. For $n=7$ this leaves at most three canceled pairs. Their images and the one residual position must span the two-dimensional quotient. At least two other positions are needed, one with just a single pair. That pair is forced in every rank-two row. If all the axes span a plane, let the residual points occupy $t$ positions modulo it. We have $l\ge2t$. At least $4-t$ additional positions are needed to span the three-dimensional quotient. If each required two canceled pairs we would have $7-l\ge2(4-t)$, impossible. This proves the seven-point bound.
+
+For $n=5,6$ suppose there are at least three axes, since two suffice for $k\le2D$. If they are coplanar, each residual block needs at least three points per side by counting partners. Two blocks would require $n=l=6$ and fail to span the four-dimensional dual. Thus only one block remains. For $l\ge4$, whether or not the axes are coplanar, the residual affine hull has dimension at most three. In dimension four some canceled point must lie outside it, and it can have at most $6-l\le2$ partners. The same argument works in dimension three when the axes are coplanar. If $l=3$, all axes are coplanar. For $n=5$ there are at most two outside partners. For $n=6$ the three canceled pairs must give at least two additional quotient positions, one a singleton.
+
+Finally, for $n=5$ with three independent axes every coordinate has exactly two values, by the slice bound. We have a unit alternating cube in affine coordinates and one canceled pair at $p$. No further axis balances the cube. Indeed a direction with two nonzero coordinates misses all other vertices on the line through a vertex chosen with opposite inward signs in these coordinates. If $p$ is on an edge line, two of its coordinates are prescribed, so $P\le1$. Otherwise the canceled pair must match itself on all three axes.
+\end{proof}
+
+Return to five points. At $r=5$ an axis gives $S\ge3m-2D\ge5d+3$ by Lemma~\ref{le:topaxis}. Without axes, if rank two occurs then $P\le9$. With one dual axis $S\ge3m-D\ge5d+9$, and with more than one, Lemma~\ref{le:duals} gives $S\ge3m-2D\ge5d+6$ or $P\le1$ and $S\ge2m\ge5d+1$.
+
+The remaining comparisons are displayed below. The minimum refers to the selected row ranks. At $r=6$ any rank-two matching contains $K$ in its graph, so all such rows share an edge by the singleton argument. Use \eqref{eq:one} and $d\ge r$ in every row to obtain $S\ge rd+P$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$r$ & minimum & $S$ at least & $P$\\
+\midrule
+5 & 3 & $3m$ & 13\\
+5 & 4 & $4m$ & 15\\
+6 & 2 & $3m-D$ & 4\\
+6 & $\ge3$ & $3m$ & 12\\
+7 & 3 & $3m$ & 3\\
+7 & 4 & $4m$ & 7\\
+8 & 4 & $4m$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This completes the five-point proof.
+
+\enlargethispage{\baselineskip}\section{Six points}\label{sec:six}
+Let $d\ge10$ and $m=3d-1$. A common point is excluded by applying the five-point result to a subtable. Repetitions are excluded by $2m>6D$. We will use the following consequence of the triple result.
+
+\begin{lemma}\label{le:split}
+The twelve signed points cannot be partitioned into six opposite-sign pairs with the same displacement up to sign.
+\end{lemma}
+\begin{proof}
+Orient each pair to have displacement $u\ne0$. Then $\mu=\Delta_u*\nu$ where $\nu$ consists of the six starting points with their original signs. At least $m-D=2d$ rows do not kill $u$. On these the image of $\nu$ must be zero by finite support. Hence it has three points of each sign, contrary to Lemma~\ref{le:tri} on this subtable.
+\end{proof}
+
+\subsection{Several axes}
+Three independent axes would put all twelve points in one three-dimensional block. Each coordinate takes two or three values by the slice bound. Two values give the common displacement of Lemma~\ref{le:split}. With three values throughout, slice along the first coordinate. The three slices are alternating rectangles, whose signed arrays are rank-one matrices summing to zero. They have a common column space or a common row space. Indeed two rank-one matrices with independent column directions and independent row directions have sum of rank two. The common direction is a difference of two unit vectors, so one coordinate has just two values after all.
+
+By \eqref{eq:plane} we may take $r\ge3$. Two axes imply $r=3$ or $4$. At $r=3$ there are $t=2$ or $3$ blocks modulo their plane. Normalize a representative of the first to zero, a representative of the second to the third basis vector, and a nonzero difference on each axis to unit length. In each block each coordinate has at most as many values as points per side. This gives
+\[
+                 P\le 2(6-t-1)+3(t-2)=4+t\le7 .
+\]
+With just two axes, at most $2D$ rows have rank one. With more, each block needs three partners per point, so there are exactly two blocks and three axes. The plane count gives at most $2d-1$ rank-one rows. Thus $S\ge2m-(2d-1)\ge3d+7$.
+
+At $r=4$ there are three rectangles with affinely independent quotient positions, and only the two original axes. Normalizing three block representatives and the two axes gives $P\le4$ from the six edge lengths. Some rank-two row has a plane $T_0$ containing neither axis, since otherwise $S\ge3m-4D\ge4d+4$. It cannot match within any rectangle. Draw an arrow between blocks for each positive point and its negative partner. The three vertices have in-degree and out-degree two and no loops. The graph is connected, so its differences span the quotient. Therefore $T_0$ meets the axis plane trivially.
+
+The degree equations give a doubled directed triangle or a triangle with both orientations on each edge. In the first case the two differences on each doubled arrow agree, since their difference lies in both planes. Thus the positive diagonal of each rectangle is parallel to the negative diagonal of the next. The two diagonals in one rectangle have opposite nonzero slopes, impossible around an odd cycle. In the second case the two differences on opposite arrows sum to zero for the same reason. Thus each pair of neighboring rectangles supplies equal and opposite edge vectors. In each rectangle the two neighbors use disjoint edges, hence parallel edges of equal length. All six edges used in this way have one displacement up to sign, contradicting Lemma~\ref{le:split}.
+
+\subsection{At most one axis in ranks three to five}
+At rank three the unrestricted $P=21$ suffices without an axis since $2m\ge3d+21$. With one axis, \eqref{eq:one} gives $P=13$ and $S\ge2m-D\ge3d+13$. At rank four without an axis, use $P=24$ and $S\ge3m$ if $k=0$, or $P=18$ and $S\ge2m$ otherwise.
+
+For a single axis $g$ at $r=4$ we have $P=12$. There must be a rank-two matching $h$ missing the axis among the rows, since $3m-2D\ge4d+12$. Here $Q_g,Q_h$ have dimensions four and three in a six-space. Their intersection has dimension $\ell\ge1$ and equals $L_g\cap L_h$ by Lemma~\ref{le:axis}. The relative permutation is a derangement, so $\ell\le2$. Extending this known intersection first to the two spaces and then their sum to $K$ gives
+\[
+               P\le(4-\ell)+2(3-\ell)+4(\ell-1)\le8 .
+\]
+Now $S\ge2m-D\ge4d+8$.
+
+At $r=5$ with an axis $g$ we have $P=9$. If no selected rank-two space misses the axis, then $S\ge3m-2D=7d-1>5d+9$, a contradiction. Otherwise relabel so $x_j-y_j=t_j u$ along it. For any selected rank-two matching $h$ missing the axis the same intersection argument gives $\dim(Q_g\cap Q_h)\ge2$, so $h$ must consist of three transpositions. Each swapped pair satisfies $t_j+t_{h(j)}=0$, since the two differences sum to an axial vector in $U_h$. If all absolute values agree, Lemma~\ref{le:split} applies. Otherwise one absolute value occurs just twice, because each class has even size. Those two indices are exchanged in all such rows, giving at most $D$ of them. Counting also the rows whose spaces contain the axis gives $S\ge3m-3D\ge5d+9$.
+
+\subsection{The third matching in rank five}
+Without an axis at $r=5$, $k=0$ gives $3m\ge5d+25$. Otherwise $P\le16$ and $k\ge4d-18>2D$. A pair of rank-two matchings at distance at least two exists. Formula~\eqref{eq:pair} gives $P\le11$ and $k\ge4d-13$. If all distances are at most two, count agreements with one such matching. This yields $6D\ge 2k+4\ge8d-22$, impossible.
+
+Choose a pair $g,h$ at distance $e\ge3$. The three-spaces $Q_g,Q_h$ in $K$ meet in dimension $j\ge1$, so $e\le4$. For $e=4$ we obtain $P\le8$, enough since $2m\ge5d+8$. For $e=3$ the two possibilities $j=1,2$ give $P\le9$. Take any third distinct rank-two matching $l$. In $V/L_l$ the images $G,H$ of $L_g,L_h$ are nonzero and their sum has dimension at least $8-5=3$. The image of $K$ has dimension just two. This last condition saves a parameter, as follows.
+
+If $j=1$, extend the common line by two arbitrary generators in each graph. Among the four generators we can arrange three independent images. Indeed choose two independent vectors in one image space and one in the other outside their span, interchanging sides if necessary. Such a choice exists since both spaces are nonzero and their sum has dimension at least three. If $j=2$, the common plane is fixed. Take one generator from each graph with independent images and a last generator in $V$ projecting outside their span. In both cases a third-order minor is a nonzero polynomial on the generator space, so rank two imposes a nontrivial relation on the normalized parameters as explained after Lemma~\ref{le:cost}. Thus $P\le8$, a contradiction.
+
+\subsection{The higher ranks}
+For $r=6$ an actual axis gives $S\ge3m-2D\ge6d+4$ by Lemma~\ref{le:topaxis}. Without one, if $k>0$ use $P\le12$ and $S\ge3m-D$ for one dual axis, or $P\le8$ and $S\ge3m-2D$ for several, by Lemma~\ref{le:duals}. At rank seven the rank-two matchings all contain $K$ in their graphs, giving $k\le D$. The remaining comparisons follow from \eqref{eq:dims} and \eqref{eq:one}, each contradicting \eqb.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$r$ & minimum & $S$ at least & $P$\\
+\midrule
+6 & $\ge3$ & $3m$ & 24\\
+7 & 2 & $3m-D$ & 6\\
+7 & 3 & $3m$ & 13\\
+7 & $\ge4$ & $4m$ & 21\\
+8 & 3 & $3m$ & 6\\
+8 & $\ge4$ & $4m$ & 16\\
+9 & $\ge4$ & $4m$ & 9\\
+10 & 5 & $5m$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Seven points}\label{sec:seven}
+Use
+\[
+ m=3d+\delta,\qquad
+ \delta=\begin{cases}3&17\le d\le31,\\0&d\ge32.\end{cases}
+\]
+In particular $d+6\delta\ge32$. Having a common point contradicts the six-point result on a subtable. There can now be repetitions on one side, so we retain multiplicities.
+
+\subsection{What a small array with zero line sums looks like}
+We use the same observation in ranks three and six. The resulting support is a special case of the small unitrades classified by Potapov \cite[Propositions 3--6]{pot}. We give the argument starting with integer multiplicities, since a priori a line could contain more than two labels.
+
+\begin{lemma}\label{le:array}
+Suppose the signed array of fourteen labels in three coordinates has zero sums on all coordinate lines, with no cancellation at a point, and every coordinate takes at least three values. Coordinates may themselves be vectors. After translation and an overall choice of sign the array is
+\[
+                              B(a)-B(b),
+\]
+with $a_i,b_i$ nonzero and distinct in coordinate $i$. Its nonzero entries have absolute value one.
+\end{lemma}
+\begin{proof}
+Each nonempty coordinate slice has mass at least four, counting absolute multiplicities, by the directed cycle argument of Section~\ref{sec:space}. Thus there are three slices of masses $4,4,6$ in the first coordinate, and every coordinate takes exactly three values. The two small slices are rectangles and the third is their negative sum. In each of the other coordinates the two pairs of values have union of size three, so the rectangles share exactly one corner in their two-dimensional arrays. The shared corner must cancel to give mass six. Use the third slice level and these two shared coordinate values as the origin. Completing the two rectangles to boxes through this origin gives the claimed difference, with only the origin canceled.
+\end{proof}
+
+\begin{lemma}\label{le:direct}
+Three matching planes cannot have direct sum equal to the six-dimensional space $E$.
+\end{lemma}
+\begin{proof}
+Use the three planes as coordinates. Each coordinate must take at least three affinely spanning values. Each of the three matchings balances the fibers obtained by fixing the other two coordinates. By Lemma~\ref{le:array} the two edge vectors per coordinate are bases of their planes, so together the six form a basis. In it the points have integer coordinates up to translation and $P=0$.
+
+Modulo any selected difference space $U_i$ the two boxes agree as signed measures. If an edge vanishes in the quotient then an edge from the other box vanishes as well, since a convolution of nonzero differences is nonzero. These rows have rank at least two and number at most $3D$ by counting annihilations of the three $a$-edges. Otherwise the leading coefficient test of Lemma~\ref{le:mom} gives equality of the two products of three linear forms $x(\bar a_j)$ and $x(\bar b_j)$ on the quotient dual. Unique factorization pairs the forms up to proportionality. Thus the six quotient vectors span at most three dimensions, forcing rank at least three. Consequently $S\ge3m-3D>6d$, contradicting \eqb.
+\end{proof}
+
+\subsection{Ranks at most four}
+Rank at most two is excluded by \eqref{eq:plane}. For $r=3$ without axes, $S\ge2m\ge3d+27$. If the axes span at most a plane and one exists, $P\le17$ and the plane count gives $S\ge2m-(2d+3)\ge3d+17$. For three independent axes use them as coordinates. A coordinate with only two values would give opposite slices of seven labels each, impossible since each slice is balanced along the remaining axes. Lemma~\ref{le:array} now applies, giving $P\le3$ by setting $b_i=t_i a_i$ in the basis $a_i$. A fourth axis is impossible. Modulo it the three $a_i$ remain nonzero and span a plane, so the boxes cannot agree by Lemma~\ref{le:mom}. Hence $S\ge2m-3D\ge3d+3$.
+
+At $r=4$ without axes, $S\ge2m\ge4d+32$. A single axis gives $P\le17$ and $S\ge2m-D\ge4d+17$. With two axes spanning $W$ there are three blocks, two rectangles and one hexagon. Their quotient positions are affinely independent. No third axis exists, since an independent triple would leave just one block modulo its span, and a coplanar axis would have to balance the rectangles. Use three block representatives and two axial units to normalize. The hexagon costs two and each rectangle two, giving $P\le6$. If $\delta=3$, $S\ge2m-2D$ already suffices.
+
+For $\delta=0$ let $b$ count rank-two rows whose planes contain neither axis. By $S\ge3m-4D-b$ we have $b\ge D$. These rows cannot match inside either rectangle. If the matching connects the three blocks, its plane projects onto the full quotient, so meets $W$ trivially. Modulo this plane the three blocks are translated into the same copy of $W$. The signed sum of the rectangles equals the negative hexagon. Its mass six forces exactly one cancellation of opposite corners, since the two rectangles together have mass eight. Each rectangle has three corners left in the hexagon, determining its edge lengths from the hexagon. Thus $P\le2$, impossible since $S\ge2m-2D$.
+
+If no such matching connects all three blocks, each matches the hexagon internally. In \eqref{eq:hex} the only possible partner of $(u_i,v_i)$ is $(u_{i+1},v_{i+2})$, since the two axial directions are unavailable. Hence $b\le D$ by a shared edge. Also these three differences in $W$ must lie on a line, since the matching plane projects nontrivially between the rectangles. With $u_0=v_0=0$ and $u_1=v_1=1$, the first two differences have a nontrivial determinant equation, as seen by setting $u_2=2,v_2=3$. This saves one parameter, and $S\ge3m-5D=4d+5$ gives the contradiction.
+
+\subsection{Rank five and the heights along one axis}
+Without axes use $P\le35$ and $S\ge3m$ if $k=0$, and $P\le23$ and $S\ge2m$ otherwise. With an axis it is unique by \eqref{eq:twoaxes}, and $P\le15$. Relabel along it so $x_j=y_j+t_j u$, with all $t_j\ne0$ and $t_1=1$. Let $b$ count rank-two rows whose difference planes miss this axis. Call these rows external. Then
+\begin{equation}\label{eq:bseven}
+              S\ge3m-2D-b,\qquad b\ge2d+3\delta-12>D.
+\end{equation}
+
+Modulo the axis write $z_j$ for the seven positions of the $y_j$. They span affine dimension four, so their affine relation space $R\subset A_0$ has dimension two. For the matching $g$ selected for any external row counted by $b$, let $B_g$ be the space of vectors summing to zero separately on its cycles. This is the span of $e_j-e_{g(j)}$. Since $g$ is a derangement, $\dim B_g\ge4$. Its image under $e_j\mapsto z_j$ has dimension two, as the difference plane misses the axis. Hence $\dim B_g=4$, the cycle sizes are $2,2,3$, and $R\subset B_g$. Summing actual differences on each cycle gives a vector both axial and in the difference plane, so $t\in B_g$ as well.
+
+\paragraph{The remaining heights.}
+Choose a basis of $R^\perp$ starting with the all-ones vector by elimination over a field defining $R$. Use the four remaining rows as affine coordinates of the quotient positions. Then write $h_j$ for the heights of the $y_j$. The difference plane is the graph of a functional on its projected plane. Extend it to a functional $l$ on the quotient. Then
+\begin{equation}\label{eq:height}
+              q_{g(j)}-q_j=t_j,\qquad q_j=h_j-l(z_j).
+\end{equation}
+For given $t$ the solutions differ by cycle constants, which belong to $R^\perp$ in $\R^7$ since $R\subset B_g$. This orthogonal complement consists of affine function values on the quotient positions. Adding these to the heights amounts to a shear and translation. Consequently $R,t$ determine affine coordinates, and solutions for different external rows must agree modulo $R^\perp$.
+
+There are at least two different cycle partitions, as otherwise a fixed transposition would violate $b>D$. The corresponding $B_g$ are distinct, since membership of $e_i-e_j$ recovers the partition. Thus $R,t$ are contained in a known space of dimension at most three. Choosing the plane and normalized vector costs at most four parameters in total. This suffices when $\delta=3$ since $S\ge2m-D$. We now take $\delta=0$.
+
+\paragraph{Opposite columns.}
+Form a matrix with a basis of $R$ as its first two rows and $t$ as its third. Its seven columns are nonzero and have sum zero. Each transposition pairs opposite columns. In this paragraph and the next two, use only the matchings counted by $b$. In each class of columns equal up to sign, choose a representative to define the two signs, independently of the labels of the input points. Group columns up to sign and within each group count the smaller of the two sign multiplicities. The sum of these counts is at least two and cannot be three, since removing three opposite pairs leaves one nonzero column. Thus all possible pairs are used in every matching, in the sense that the smaller multiplicity is exhausted. No group of size two can have a pair, as it would force a fixed edge.
+
+If two groups each supply one pair, both sizes are at least three. Sizes four and three would leave two equal columns and another column summing to zero, forcing rank one. Hence the sizes are three, three and one, with column pattern
+\[
+                         \zeta,\zeta,-\zeta,\eta,\eta,-\eta,-\zeta-\eta
+\]
+up to order. The row space is contained in a fixed two-space, which therefore equals $R$. If a single group supplies two pairs and has at least six columns, rank one follows again. For size five the pattern is $\zeta,\zeta,\zeta,-\zeta,-\zeta,\eta,-\zeta-\eta$, with the same two-space conclusion. In both cases specifying normalized $t$ costs at most one parameter, contradicting $S\ge2m-D=5d+1$.
+
+It remains that a group of four supplies both pairs. Its two positive and two negative copies define a sign vector $a$, zero on the other three indices. Write $B$ for the zero-sum space on those remaining indices. Then $R\subseteq\spn(a)\oplus B$ and $t\in\spn(a)\oplus B$. Both orientations of the remaining three-cycle occur, since a single orientation would force an edge. In \eqref{eq:height} use $q_j=-t_j/2$ on the first four indices and the zero-sum solution on the last three. The difference of the two resulting vectors is a nonzero $w\in B$ determined by $t$. Equality would force the last three solution values to be invariant under a three-cycle and hence constant, impossible for nonzero $t_j$. Since $w\perp R$, we obtain $R=(\spn(a)\oplus B)\cap w^\perp$. Thus $P\le2$. A fixed first-group index has at most two partners in that group, giving $b\le2D$. Now \eqref{eq:bseven} gives $S\ge3m-4D=5d+4$, a contradiction.
+
+\subsection{Rank six and many planes}
+With an axis, an external rank-two matching would have $Q$-space of dimension four meeting the axial five-space in dimension at least three inside $K$. A derangement has at most three cycles, so its graph meets the axial graph in dimension at most two. Hence $S\ge3m-2D\ge6d+16$, contradicting \eqref{eq:one}. Without axes $k=0$ gives $S\ge3m\ge6d+36$. Thus $k>0$ and
+\[
+        P\le20,\qquad k\ge 3d+3\delta-19>2D .
+\]
+Choose two rank-two matchings at maximum distance $e\ge2$. Two four-spaces in $K$ must meet in dimension at least two, so $e\le4$. With $s=r=6$ and $b=4$, \eqref{eq:pair} gives $P=4+j(8-e-j)$. Thus
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$e$ & intersection dimension $j$ & maximum $P$ & minimum $k$ from $3m-k<6d+P$\\
+\midrule
+2 & $2,3,4$ & 13 & $3d+3\delta-12$\\
+3 & $2,3$ & 10 & $3d+3\delta-9$\\
+4 & $2$ & 8 & $3d+3\delta-7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Distance two gives $3k\le7D$ by agreements with a fixed matching, contradicting the first line. Distance three requires a sharper count.
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{le:pack}
+A multiset of permutations on seven letters, all of the same parity and of pairwise distance at most two, has size at most $7D/5$ if each directed edge occurs at most $D$ times.
+\end{lemma}
+\begin{proof}
+The empty family satisfies the bound. Otherwise normalize one permutation to the identity. If only identities remain, a fixed edge gives at most $D$ rows. Besides identities we have three-cycles and double transpositions. Any two three-cycle supports overlap in at least two letters, since otherwise the product of one cycle with the inverse of the other has distance four. If a three-cycle occurs and there are no double transpositions, take the four letters outside one three-cycle. Each row fixes at least three of them, giving at most $4D/3$ rows. A common fixed letter throughout always suffices for the bound.
+
+The support of each three-cycle contains both ends of an edge of each double transposition. Otherwise its letters are in three different cycles of the double transposition, and multiplication joins those cycles, giving distance four. Two double transpositions with different supports share an edge. Otherwise their edges form a forest, because an alternating four-cycle would have the same support. Multiplying the four transpositions in the forest joins cycles four times.
+
+We show that unless there is a common fixed letter, some edge occurs in every double transposition and is contained in every three-cycle support. If all double transpositions have the same support, each of the three outside letters must be used by a three-cycle, together with two inside letters. The overlap condition makes the inside pair common to all these cycles, and it must be an edge of every double transposition. An entirely internal three-cycle must also contain the pair by overlap.
+
+If there are different supports, a single support cannot carry two different double transpositions. A double transposition on another support would have to share an edge with each, and those two edges would intersect. Thus the distinct two-edge sets are pairwise intersecting. Either all have a common edge or they are the three pairs of a triple of disjoint edges. In the latter case no three-cycle can cover an edge from each pair, and the seventh letter is fixed. In the former case any three-cycle omitting the common edge must contain every second edge. At least two different second edges would then lie on its three letters, disjoint from the common edge. A three-cycle containing the common edge could not overlap this one in two letters. Hence all cycles omitting the common edge have this same support and two other letters are fixed.
+
+Finally, let $a,b,c$ be the multiplicities of the three types in order, starting with identities. Outside the common pair the fixed edges give $5a+4b+3c\le5D$, while the two directed edges of the pair give $b+2c\le2D$. Adding proves the result.
+\end{proof}
+
+At maximum distance three apply Lemma~\ref{le:pack} to each parity class, since distances within it are even. The resulting $k\le14D/5$ contradicts $k\ge3d+3\delta-9$, precisely when $d+15\delta>31$.
+
+\paragraph{Two matchings at distance four.}
+Let $g,h$ be such a pair, with difference planes $U,V_0$. Then $K=Q_g+Q_h\subset L_g+L_h$ and $\dim(L_g+L_h)=10$. Thus $W=U\oplus V_0$ has dimension four. Fix the field from \eqref{eq:pair} for this pair, of transcendence degree at most eight. In the coordinates of Lemma~\ref{le:cost}, $W$ and every selected matching plane are defined over that field, since all $L_g$ are rational and $W$ is a sum of two matching planes. The matchings have three alternating cycle components, one per cycle of the relative permutation. Each becomes a single position modulo $W$. The three positions span the quotient plane and hence are affinely independent. Each component balances along $U$ and along $V_0$, so the single-side sizes are $2,2,3$. In coordinates on $W$ the components are rectangles $A,B$ and a hexagon $C$ as in \eqref{eq:hex}, now with vector coordinates. Denote the two edge lines of a rectangle by $a_A\subset U,b_A\subset V_0$ and similarly for $B$. All within-block coordinate differences together span $U$ and $V_0$ respectively, since they include the two original matching families.
+
+Consider any selected rank-two plane $T_0$. A matching connecting the three blocks would project onto the full quotient, making $U,V_0,T_0$ a direct sum, excluded by Lemma~\ref{le:direct}. A matching internal to the blocks has $T_0\subset W$. Every other one connects two blocks and isolates the third. Call these rows crossing rows and label their type by the isolated block. Then $T_0$ projects onto the corresponding side direction of the quotient triangle and $L=T_0\cap W$ is a line. At least two crossing types occur. Otherwise take $H=W$ if no row crosses, and $H=W+T_0$ for a single representative crossing plane if exactly one type occurs. All crossing planes of that type project to the same line modulo $W$. Thus $H$ has dimension at most five and contains every selected rank-two plane. Each such plane contributes two to the left side of \eqref{eq:sub}, which would imply $2k\le5d+7$, whereas $k\ge3d+3\delta-7$ and $d+6\delta\ge32$.
+
+\paragraph{The line of an isolated block.}
+If $A$ or $B$ is isolated, $L$ is one of its edge lines. Suppose $C$ is isolated and $L$ has nonzero components in both $U$ and $V_0$. The only available matching in $C$ sends $(u_i,v_i)$ to $(u_{i+1},v_{i+2})$. Therefore the $U$-differences in $C$ lie on one line $a_C$, and the $V_0$-differences on one line $b_C$, the two projections of $L$.
+
+Modulo $T_0$ the two rectangles must cancel each other. Neither has internal cancellations since its edges are pure in one of the two coordinates. Match the corners of $A$ to opposite-sign corners of $B$ in that quotient, retaining labels with multiplicity. Even when like-signed corners coincide in the quotient, adjacency of the original labels is preserved because opposite signs within a rectangle are exactly the adjacent corners. Corresponding oriented edge vectors differ by elements of $L$. If the two edge types are exchanged, projecting these differences forces all $U$-edges of both rectangles onto $a_C$ and all $V_0$-edges onto $b_C$. This contradicts the spanning property. If the types agree then the edge vectors coincide, since $L$ has neither pure direction. Thus $a_A=a_B\ne a_C$ and $b_A=b_B\ne b_C$. But a row isolating $A$ or $B$ must have one internal pair in $C$, which has more labels per sign than the other rectangle. Its difference must lie in the isolated rectangle's edge line, impossible for a pure difference in $C$. This contradicts the existence of two types.
+
+\paragraph{A plane meeting every rank-two plane.}
+Each crossing line $L$ therefore lies in $U$ or in $V_0$. Within a fixed type there is at most one such line in each space. For $C$, for example, pure $U$-differences force equality of the $V_0$ coordinates and hence prescribe the entire matching. Different types cannot give two different lines in $U$. Their quotient directions would be independent, so the two crossing planes and $V_0$ would form a direct sum, by first projecting modulo $W$. The same applies with the roles interchanged.
+
+If there is only one line in all, at most $D$ rows cross by full spark. Each crossing plane contributes one dimension and each internal plane two, so \eqref{eq:sub} on $W$ gives $2k-D\le4d+7$, impossible. Hence there are two lines, spanning a plane $H$. We can choose two crossing planes $T_1,T_2$ of different types realizing the two lines, since otherwise all pairs of different types would have equal lines. They are disjoint and $(T_1+T_2)\cap W=H$. An internal plane missing $H$ would form a direct sum with $T_1,T_2$. Hence every rank-two plane meets $H$ nontrivially. The formula $H=(T_1+T_2)\cap W$ uses only sums and intersections over the same field, so the bound $P=8$ still applies. Equation~\eqref{eq:sub} now yields $k\le2d+7$, contradicting the last line of the table.
+
+\enlargethispage{\baselineskip}\subsection{Ranks seven to twelve}
+For $r=7$, Lemma~\ref{le:topaxis} gives $S\ge4m-3D$ with $P\le5$ in the presence of an axis. Without axes $k>0$ gives $P\le15$ and $k\le D$ by Lemma~\ref{le:duals}. If $k=0$, use $P=35$ and $S\ge3m$. These all contradict \eqb.
+
+\Needspace{33\baselineskip}
+At $r=8$, if the minimum rank is three, $P\le17$ and $S\ge3m\ge8d+17$. If it is higher use $4m\ge8d+32$. Otherwise $P\le8$ and $K$ is contained in all rank-two graphs. Hence $k\le D$ and
+\[
+                 k\ge 3m-8d-7=d+3\delta-7.
+\]
+This excludes $\delta=3$. For $\delta=0$ the dual tuples coincide and their positions span affine dimension four. There are at least five different positions, at least three singletons. Let $f$ count rank-three rows. From $4m-2k-f\le8d+7$ we have
+\[
+                  2k+f\ge4d-7,\quad f\ge2d-5,\quad D-k\le6 .
+\]
+A rank-three row gives a dual axis and at most $D$ use the same one, since its common kernel in $K$ has dimension three. A singleton matched to itself uses an edge already used $k$ times. If all seven positions are singletons then modulo each such axis at least four positions remain, one a singleton, giving $f\le7(D-k)\le42$, impossible.
+
+Otherwise at most five positions are singletons. Among rows moving all the singletons, at most one axis occurs. Indeed modulo two such axes there must be at least three blocks, since the quotient has affine dimension two. Each block contains at least two labels per side, hence at most three. In the block of any original singleton its two partners along distinct axes are different and away from it. These three positions exhaust the block, since it has at most three labels on each side and the two lists coincide. Thus each of the three positions is a singleton. All three need partners along both axes. Partitioning three points along parallel lines with no isolated point makes them collinear, which cannot hold in two directions. This proves the assertion. Consequently
+\[
+               4d-7\le2k+f\le2k+D+5(D-k)
+                    =6D-3k\le3d+15,
+\]
+a contradiction even at $d=32$.
+
+At $r=9$ the rank-three matchings contain the three-space $K$ in their graphs, giving at most $D$ such rows. We finish with \eqref{eq:dims} and \eqref{eq:one}.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$r$ & minimum & $S$ at least & $P$\\
+\midrule
+9 & 3 & $4m-D$ & 9\\
+9 & $\ge4$ & $4m$ & 27\\
+10 & $\ge4$ & $4m$ & 20\\
+11 & $\ge5$ & $5m$ & 11\\
+12 & 6 & $6m$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each lower bound on $S$ is at least $rd+P$. This exhausts the ranks and proves Theorem~\ref{th:main}.
+
+\clearpage
+\section{Scope and remaining questions}
+For $d\ge32$ the three thresholds have the form $3(d-1)+c$, with $c=1,2,3$ in order. The lower bounds persist on doubling. For example, convolving the seven-point ambiguity once shows that every $4(d-1)+2$ rows fail for fourteen points. Our upper-bound argument relies on the number of different partners available to each point, so this doubling step only transfers failure. The proof also identifies a specific limitation of the seven-point construction. In the full spark case the two boxes use parallel edge pairs. When $d$ rows are dependent, the construction instead convolves a triple ambiguity. Under the independent-table, row-count and ambiguity assumptions of Section~\ref{sec:seven}, three matching planes spanning the six-dimensional difference space in direct sum are excluded by Lemma~\ref{le:direct}. Thus a bound restricted to such direct sums would miss the arbitrary-table obstruction.
+
+The dimension cutoffs 10 and 32 are sufficient. We do not establish their optimality. In particular the count for rank six at seven points uses $d>31$ when the rank-two permutations have maximum distance three and there are exactly $3d$ rows. Our estimates leave a gap for $17\le d\le31$. The arguments concern injectivity and give neither an efficient reconstruction procedure nor quantitative noise bounds.
+
+\section*{Verification and disclosure}
+The tabulated bounds in Theorem~\ref{th:main} have Lean proofs in the public archive \cite{archive}. The corresponding entries are \texttt{F51Plane.threshold}, \texttt{Tri51.threshold}, \texttt{Hex52.threshold}, \texttt{Rainbow53.interval} and \texttt{Seven53.exact\_rows}. The algebraically independent case uses \texttt{F51Plane.upper\_many} and the \texttt{uniform} declarations of \texttt{Tri51}, \texttt{Hex52}, \texttt{Hept52} and \texttt{Seven53}. For $d\ge2$ the lower bounds for six and seven points use \texttt{Three52.six} and \texttt{Rainbow53.seven}, respectively. The integer doubling bound is \texttt{Rainbow53.obstruction}. The formal proofs take different routes in some of the rank cases. The verification claim concerns the archived declarations and their hypotheses. The parameter counts and intermediate arguments in this exposition are supplied for mathematical checking.
+
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{bl}
+G.~Bianchi and M.~Longinetti.
+\href{https://doi.org/10.1007/BF02187787}{Reconstructing plane sets from projections}.
+\emph{Discrete Comput. Geom.} \textbf{5} (1990), 223--242.
+\bibitem{dym}
+N.~Dym, M.~Wellershoff, E.~Tsoukanis, D.~Levy and R.~Balan.
+\href{https://doi.org/10.1109/TIT.2026.3679460}{Quantitative bounds for sorting-based permutation-invariant embeddings}.
+\emph{IEEE Trans. Inform. Theory} \textbf{72} (2026), 4297--4311.
+\href{https://arxiv.org/abs/2510.22186v3}{Author version, arXiv:2510.22186v3}.
+\bibitem{ls}
+C.~G.~Lester and R.~H.~S{\o}rensen.
+\href{https://arxiv.org/abs/2611.06470v4}{How many sorted projections determine any $n$ points in $\R^k$?}
+Preprint, arXiv:2611.06470v4 (2026).
+\bibitem{pot}
+V.~N.~Potapov.
+\href{https://doi.org/10.1134/S0037446613020146}{Multidimensional Latin bitrades}.
+\emph{Siberian Math. J.} \textbf{54} (2013), 317--324.
+\bibitem{small}
+J.~Zhang.
+\href{https://github.com/ypp6rc46vr-commits/unlabeled-projection-recovery/blob/5ef3d5478a32d75bbba4c318e26043ed7356ad1e/papers/small/en/main.pdf}{Sharp uniform projection thresholds for triples and quadruples}.
+Research preprint, revision \texttt{5ef3d547}.
+\bibitem{high}
+J.~Zhang.
+\href{https://github.com/ypp6rc46vr-commits/unlabeled-projection-recovery/blob/5ef3d5478a32d75bbba4c318e26043ed7356ad1e/papers/recovery/en/main.pdf}{How many unlabeled projections suffice in high dimension?}
+Research preprint, revision \texttt{5ef3d547}.
+\bibitem{archive}
+J.~Zhang.
+\href{https://github.com/ypp6rc46vr-commits/unlabeled-projection-recovery/tree/5ef3d5478a32d75bbba4c318e26043ed7356ad1e/lean}{Unlabeled projection recovery}.
+Lean 4 source archive and checked theorem signatures, revision \texttt{5ef3d547}.
+\end{thebibliography}
+\end{document}
