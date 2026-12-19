@@ -6,8 +6,15 @@ A sensor reports a list of scalar projections, but not which point produced each
 
 - **Sharp uniform projection thresholds for triples and quadruples** · [English PDF](papers/small/en/main.pdf) · [LaTeX](papers/small/en/main.tex) · [中文译稿](papers/small/zh/main.pdf) · [中文源码](papers/small/zh/main.tex)
 - **How many unlabeled projections suffice in high dimension?** · [English PDF](papers/recovery/en/main.pdf) · [LaTeX](papers/recovery/en/main.tex) · [中文译稿](papers/recovery/zh/main.pdf) · [中文源码](papers/recovery/zh/main.tex)
+- **The integer leading coefficient for recovery from unlabeled projections** · [English PDF](papers/integer-coefficient/en/main.pdf) · [LaTeX](papers/integer-coefficient/en/main.tex) · [Proof scope and separate Lean package](papers/integer-coefficient/README.md)
 
 These are research preprints, not peer-reviewed publications. See the [proof index and limitations](LEAN.md). Compile each standalone source three times in its own directory with pdfLaTeX (English) or XeLaTeX (Chinese).
+
+## Leading term for every fixed point count
+
+Put q = ⌊log₂(2n)⌋. Every real measurement table that recovers all multisets of n points needs at least q(d − 1) + 1 rows. Almost every table with qd + (n − 1)² rows suffices. For fixed n, both the optimal and the typical thresholds divided by d therefore tend to q. For example, nine points require at least 4d − 3 rows, and 4d + 64 suffice generically.
+
+The [new preprint](papers/integer-coefficient/en/main.pdf) determines the coefficient left as an optimization problem in the high-dimensional paper. Its projection results are paper proofs, not part of the original Lean audit below.
 
 ## Verified thresholds
 

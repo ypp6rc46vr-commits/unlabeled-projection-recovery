@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,needspace}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155260}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Jiming Zhang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\allowdisplaybreaks
+\raggedbottom
+\author{Jiming Zhang}
+\date{}
+\newcommand{\typ}{\widetilde m}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\codim}{\operatorname{codim}}
+\hypersetup{pdftitle={The integer leading coefficient for recovery from unlabeled projections}}
+\title{The integer leading coefficient for recovery\\ from unlabeled projections}
+\begin{document}
+\maketitle
+\begin{abstract}
+Each row of a real matrix measures a cloud of points by returning the multiset of their scalar projections. The rows are known, but the readings cannot be matched across rows. We determine the leading term of the number of rows needed to distinguish every multiset of $n$ points in dimension $d$ as $d\to\infty$ for every fixed $n$. Put $q=\floor{\log_2(2n)}$. At least $q(d-1)+1$ rows are needed, and almost every table of $qd+(n-1)^2$ rows suffices. The integer coefficient comes from a bound for signed measures with zero sums along cosets. We apply a tensor dimension inequality to the successive degree quotients of polynomial evaluation spaces. Multiplication by a separating linear form gives a second rank estimate. Together with a reduction along lines, these estimates put the integer part on the logarithm before multiplication by the ambient dimension.
+\end{abstract}
+
+\section{A uniform measurement problem}
+Two lists of measurements do not say which readings belong together. For example, the two diagonals of the unit square give the same coordinate lists for their endpoints. Measuring $x_1+x_2$ distinguishes the pairs. To choose a measurement table in advance one must rule out all such pairs, including those constructed using the table itself.
+
+Let $V=(v_i)_{i=1}^m$ consist of linear functionals on $\R^d$. For $X=(x_1,\ldots,x_n)$ the data in row $i$ are the sorted list of the $v_i(x_j)$, with repetitions. The row index is known. Say $V$ separates if equality of the data implies equality of the point multisets. The input can have repeated points. Write $m_d(n)$ for the least $m$ for which some table separates, and $\typ_d(n)$ for the least $m$ for which Lebesgue-almost every table in $\R^{m\times d}$ separates. Throughout the recovery problem $n,d\ge2$ are integers. Write
+\[
+ q=\floor{\log_2(2n)},\qquad C=(n-1)^2 .
+\]
+
+\begin{theorem}\label{th:table}
+For all such $n,d$,
+\begin{equation}\label{eq:table}
+ q(d-1)+1\ \le\ m_d(n)\ \le\ \typ_d(n)\ \le\ qd+C .
+\end{equation}
+The upper bound holds for every table of the indicated size with entries jointly algebraically independent over $\Q$. For fixed $n$ both thresholds divided by $d$ tend to $q$ as $d\to\infty$. If $q\ge4$ and $d\ge C$, the additive term $C$ in the upper bound can be replaced by $\min\{C,8(q-1)(n-1)\}$.
+\end{theorem}
+
+For example, nine points give $4d-3$ as a necessary count and $4d+64$ as a sufficient count for almost every table. Replacing $4d$ by $\floor{d\log_2 18}$ would increase the latter count by an amount linear in $d$. The same leading coefficient four applies to every size from eight to fifteen. We do not determine the constant term in general.
+
+\subsection{The support bound}
+Let $X$ now denote a finite set of $N\ge1$ distinct points of a finite-dimensional real vector space $E$. Take a signed measure $\mu$ with mass $c_x\ne0$ at each $x\in X$ and no other support. A linear subspace $U$ is balanced for $\mu$ if the sum of the masses in each coset of $U$ is zero. Given a finite list of balanced subspaces $U_i$ and positive real weights $w_i$, put $M=\sum_i w_i$. The dimension condition is
+\begin{equation}\label{eq:cap}
+ \sum_i w_i\dim(H\cap U_i)\le\dim H\qquad(H\le E).
+\end{equation}
+Repetitions are allowed.
+
+\begin{theorem}\label{th:pack}
+Under \eqref{eq:cap}, $M\le\floor{\log_2 N}$.
+\end{theorem}
+
+For $N=2^a$ with $a$ a positive integer take the Boolean cube of dimension $a$, assign the signs by parity, and take its coordinate axes with unit weights. Each coset meets the cube in zero or two points of opposite signs. The axes contained in any subspace are independent, so equality holds.
+
+The distinction from a real logarithm already matters for six points. Write $\pi_i:E\to E/U_i$ for the quotient. The vector space inequality of Christ, Demmel, Knight, Scanlon and Yelick \cite[Theorem 2.5]{cd} gives, for $M>1$,
+\begin{equation}\label{eq:continuous}
+ N^{M-1}\le\prod_i|\pi_i(X)|^{w_i}\le\floor{N/2}^{M}.
+\end{equation}
+Indeed the image dimensions weighted by $w_i$ sum to at least $(M-1)\dim H$ on every $H$. Divide by $M-1$, splitting a weight into identical maps if needed to keep exponents at most one. Balance gives the last inequality. Thus $M\le\log_2 N$. For five subspaces of weight $1/2$ the numerical test at $N=6$ reads $6^3\le3^5$. Theorem~\ref{th:pack} excludes that possibility. The test alone gives no construction.
+
+\subsection{Earlier bounds and the role of the integer part}
+Dym et al.\ \cite[Theorems 4 and 5]{dym} give the lower bound in \eqref{eq:table} for arbitrary tables. Their sufficient count $n(d-1)+1$ assumes that every $d$ rows are linearly independent. Indeed, after cancelling common points, one fixed point would have to agree with some opposite point on at least $d$ rows. Lester and S{\o}rensen \cite[Theorems 1.1 and 1.4]{ls} give a bound of order $d\log n\log\log n$ for growing $n$ and a zero-one law for generic separation. Their bound is particularly relevant when the quadratic additive term in \eqref{eq:table} is large.
+
+The author's earlier preprint \cite[Theorem 1 and final discussion]{old} expresses the typical leading coefficient $\alpha_n$ as the maximum of finitely many rational linear programs and asks whether it always equals $q$. It also asks whether exceptional tables can improve the leading coefficient. Its power-of-two result is more precise than \eqref{eq:table} in sufficiently large dimension, and its seven-point construction illustrates that the product lower bound can miss additive terms. We resolve both leading-coefficient questions. The point where additional information is needed is the support bound for sizes between consecutive powers of two.
+
+In fact, combining the simultaneous dimension bound of \cite{old} with the deletion argument below and \eqref{eq:continuous} gives
+\begin{equation}\label{eq:old}
+                 \typ_d(n)\le \floor{d\log_2(2n)}+C .
+\end{equation}
+We derive this comparison in Section~\ref{sec:table}. The projection comparison is our deduction from these tools. For powers of two it already gives the coefficient in Theorem~\ref{th:table}. Related uses of subspace intersections and discrete Brascamp--Lieb inequalities in finite-field list recovery appear in Brakensiek et al.\ \cite[Proposition 2.9]{bc}.
+
+Levi, Mosheiff and Shagrithaya \cite[Proposition 4.3 and (11)]{lms} use a related dimension comparison for random linear codes. In their finite-field formula take the full dual as ambient space, local spaces $U_i^\perp$ and competitor $H^\perp$. Each dimension loss is $\dim H-\dim(H\cap U_i)$ by duality. The projection problem here also requires a bound on the number of distinct points supporting cancellations. We first pass from \eqref{eq:cap} to tensor powers. The key rank estimates in Section~\ref{sec:rank} use both the degree filtration on the support and the degree filtrations on its images. Intersect each balanced subspace with the span of the differences of support points. If none of the resulting subspaces is a line, the affine dimension supplies enough extra rank in degree one to force the next power of two. A line permits a separate induction in which the support drops by at least half.
+
+\section{Tensor powers and vanishing moments}
+The next fact is also a consequence of the maximal slope theorem for multifiltered spaces \cite[Theorem 0.5, (6)]{andre}. For each $i$ assign weight $w_i$ to $U_i$ and zero to the remaining quotient. The total induced degree of $H$ is the left side of \eqref{eq:cap}. On the $j$th tensor power the first positive step for the $i$th filtration is $\ker\pi_i^{\otimes j}$, with weight at least $w_i$. The maximal slope is at most $j$. We include a real proof to make the dimension argument independent of the filtration formalism.
+
+\begin{lemma}\label{le:tensor}
+For an integer $j\ge1$ and any subspace $L\le E^{\otimes j}$, condition \eqref{eq:cap} implies
+\begin{equation}\label{eq:tensor}
+ \sum_i w_i\dim(L\cap\ker\pi_i^{\otimes j})\le j\dim L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Equip $E$ with a Euclidean structure, write $r=\dim E$, and omit zero subspaces, which contribute nothing. The case $r=0$ is immediate. For $0<\eta<1$ set $\lambda_i=(1-\eta)w_i$. We first find an invertible $g$ with
+\begin{equation}\label{eq:scale}
+               \sum_i\lambda_i P_{gU_i}\preceq I ,
+\end{equation}
+where $P$ denotes orthogonal projection. Write $C_i$ for an orthonormal column basis of $U_i$. On real symmetric positive definite $A$ maximize
+\[
+ \Phi(A)=\log\det A-\sum_i\lambda_i\log\det(C_i^\top A C_i)-\tr A ,
+\]
+using natural logarithms here.
+
+To verify existence, consider an escaping sequence with $\Phi(A)\ge\Phi(I)$. In decreasing eigenvalue order $a_1\ge\cdots\ge a_r>0$, we may pass to a subsequence on which $a_1\to\infty$ or $a_1$ is bounded and $a_r\to0$. Take orthonormal eigenbases converging to a limiting basis. Express $C_i$ in that limiting basis and greedily keep independent rows from the top down, obtaining $J_i$. The selected minor stays bounded away from zero in the moving bases. Hence Cauchy--Binet bounds the compressed determinant below by a positive constant times $\prod_{h\in J_i}a_h$. The number of selected rows from $k$ onwards equals the dimension of the intersection of $U_i$ with the span of the last $r-k+1$ limiting basis vectors, by the rank of the preceding rows. Consequently
+\[
+ B_k=\sum_{h=k}^r\left(1-\sum_{i:h\in J_i}\lambda_i\right)
+       \ge\eta(r-k+1).
+\]
+Summation by parts bounds $\Phi(A)$ above by
+\[
+ O(1)+B_1\log a_1+\sum_{k=2}^r B_k\log(a_k/a_{k-1})-a_1.
+\]
+This tends to $-\infty$ in the first case. In the second the logarithmic terms are at most $(B_1-\eta)\log a_1+\eta\log a_r$, again a contradiction. Thus the indicated upper level set is compact. At a maximizer the derivative gives
+\[
+ A^{-1}=I+\sum_i\lambda_i C_i(C_i^\top A C_i)^{-1}C_i^\top .
+\]
+Multiplying on both sides by $g=A^{1/2}$ yields $I=A+\sum_i\lambda_i P_{gU_i}$.
+
+Transform $L$ and the kernels by $g^{\otimes j}$ and write $L'$ for the transformed $L$. Put $P_i=P_{gU_i}$. The transformed kernel has orthogonal projector
+\[
+ Q_i=I-(I-P_i)^{\otimes j}\preceq\sum_{a=1}^j P_i^{(a)},
+\]
+where the superscript applies $P_i$ only in position $a$. Indeed, splitting each factor into $gU_i$ and its orthogonal complement, the left side counts whether any position is in $gU_i$, and the right counts how many. The trace of the compression of $Q_i$ to $L'$ dominates the intersection dimension, as seen by extending an orthonormal basis of the intersection in $L'$. Sum with weights $\lambda_i$ and use \eqref{eq:scale} in each position. The result is at most $j\dim L$. The dimensions do not depend on $\eta$, so letting $\eta$ decrease to zero proves \eqref{eq:tensor}.
+\end{proof}
+
+Translate $X$ to include the origin and replace $E$ by its span, intersecting each $U_i$ with that span. This preserves the coset partitions on $X$ and retains \eqref{eq:cap}. In the rest of the support proof $r$ denotes this actual affine dimension. For each integer $t\ge0$ put $A_t\subseteq\R^X$ equal to the space of evaluations of polynomials of total degree at most $t$, and $h_t=\dim A_t$.
+
+\begin{lemma}\label{le:pair}
+If $M>p$ for an integer $p\ge0$, then $N\ge h_a+h_b$ whenever $a,b\ge0$ are integers with $a+b=p$.
+\end{lemma}
+\begin{proof}
+The total mass is zero since at least one subspace is present. For $1\le j\le p$ the tensor $\sum_x c_x x^{\otimes j}$ is killed by every $\pi_i^{\otimes j}$ by balance. If nonzero its span in \eqref{eq:tensor} gives $M\le j$. Thus all moments through degree $p$ vanish. The diagonal pairing $\sum_x c_x f(x)g(x)$ on $\R^X$ is nondegenerate, and $A_a$ is contained in the orthogonal complement of $A_b$. This gives the claim even when those spaces intersect.
+\end{proof}
+
+\section{The two rank estimates}\label{sec:rank}
+Let $A_{it}\subseteq A_t$ consist of polynomials on $E/U_i$ of degree at most $t$ evaluated after $\pi_i$. Write $h_{it}=\dim A_{it}$ and
+\[
+ D_t=\sum_i w_i(h_t-h_{it}).
+\]
+We have $D_0=0$, $h_0=1$ and $h_1=r+1$.
+
+\begin{lemma}\label{le:rank}
+For integers $t\ge1$, with empty sums taken as zero,
+\begin{align}
+ D_t&\le t h_t-\sum_{a=0}^{t-1}h_a,\label{eq:upper}\\
+ D_t+D_{t-1}&\ge M h_{t-1}.\label{eq:lower}
+\end{align}
+Consequently
+\begin{equation}\label{eq:rec}
+ t h_t\ge (M-t+2)h_{t-1}+2\sum_{a=0}^{t-2}h_a .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j\ge1$ put $B_j=A_j/A_{j-1}$. Evaluation of products of $j$ linear forms modulo lower degrees defines a surjection $(E^*)^{\otimes j}\to B_j$. Its dual identifies $B_j^*$ with a subspace $L_j$ of $E^{\otimes j}$. Restrict the inputs to the image of $(\pi_i^*)^{\otimes j}$. The resulting subspace of $B_j$ is the image of $A_{ij}$, with annihilator $L_j\cap\ker\pi_i^{\otimes j}$. The dimension of the image in $B_j$ is
+\[
+ h_{ij}-\dim(A_{ij}\cap A_{j-1})\le h_{ij}-h_{i,j-1}.
+\]
+Here $A_{i,j-1}\subseteq A_{ij}\cap A_{j-1}$. A product involving only quotient coordinates may simplify to lower degree on $X$ without simplifying to that degree on the quotient image. The annihilator measures the codimension of this image in $B_j$. Thus
+\[
+ (h_j-h_{j-1})-(h_{ij}-h_{i,j-1})
+   \le \dim(L_j\cap\ker\pi_i^{\otimes j}).
+\]
+The left side may be negative. Weighting and summing gives $D_j-D_{j-1}\le j(h_j-h_{j-1})$ by Lemma~\ref{le:tensor}. Sum through $t$ to obtain \eqref{eq:upper}.
+
+For the reverse estimate choose a linear form $\ell$ taking distinct values on $X$ by avoiding finitely many proper hyperplanes. Multiplication induces an injection
+\[
+             A_{i,t-1}\longrightarrow A_t/A_{it},
+             \qquad f\longmapsto [\ell f].
+\]
+In fact $f$ is constant on each nonempty fiber and every such fiber has at least two points. If $\ell f$ is also constant there then $f$ vanishes there. Hence $h_t-h_{it}\ge h_{i,t-1}$. Sum to get \eqref{eq:lower}, then use \eqref{eq:upper} at $t$ and $t-1$, with the zero-degree identity for $t=1$.
+\end{proof}
+
+\begin{lemma}\label{le:numeric}
+Suppose $M>p$ for an integer $p\ge3$. Set
+\[
+ u=1+\frac{(r-p)(p-2)}{p(p-1)},\qquad
+ v=\frac{2(r-p)}{p(p-1)},\qquad Z_p=\binom p{\floor{p/2}}.
+\]
+Then
+\begin{equation}\label{eq:numeric}
+                 N\ge u(2^p+Z_p)+2v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $S_t=\sum_{j=0}^t\binom pj$. The binomial recursion gives
+\[
+ tS_t=(p-t+2)S_{t-1}+2\sum_{a=0}^{t-2}S_a,\qquad 1\le t\le p.
+\]
+Indeed consecutive differences reduce to $t\binom pt=(p-t+1)\binom p{t-1}$, with the identity immediate at $t=1$. Take $b_0=1$ separately and $b_t=uS_t+v$ for $1\le t\le p$. Then $b_1=r+1$ and $pv+2(1-u-v)=0$. The latter identity makes the same recursion hold for $b_t$ for $2\le t\le p$. Reduce $M$ to $p$ on the right of \eqref{eq:rec} using $h_{t-1}\ge0$. All coefficients in the comparison are nonnegative, giving $h_t\ge b_t$ by induction. Lemma~\ref{le:pair} applied at $\floor{p/2}$ and $\ceil{p/2}$ proves \eqref{eq:numeric} by binomial symmetry.
+\end{proof}
+
+\needspace{18\baselineskip}\section{Reaching the next power of two}
+We will need the following deletion rule twice.
+\begin{lemma}\label{le:delete}
+For a list of subspaces and a positive integer $D$, let
+\[
+ B=\max_{H\le E}\left(\sum_i\dim(H\cap U_i)-D\dim H\right).
+\]
+Then $B\ge0$, and deleting at most $B$ list entries makes the maximum zero.
+\end{lemma}
+\begin{proof}
+The expression $f(H)$ takes finitely many integer values including zero. For any $H,K$ we have
+$f(H)+f(K)\le f(H+K)+f(H\cap K)$ by the dimension formula applied to each pair $H\cap U_i,K\cap U_i$. Hence the maximizers are closed under sums and intersections. A maximizer of least dimension is contained in all maximizers. If $B>0$, some list entry meets it nontrivially. Delete that entry. Every maximizing value drops by at least one and every other value was already at most $B-1$. Iterate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:pack}]
+For every integer $p\ge0$ we prove $M>p\Rightarrow N\ge2^{p+1}$. It suffices to use lists of weight $1/D$ per entry. Indeed, if the original list has length $s$, choose a positive integer $D$ with $D(M-p)>s$ and replace entry $i$ by $\floor{Dw_i}$ copies of weight $1/D$ each. This can only decrease the left side of \eqref{eq:cap}. The new weight sum is at least $M-s/D>p$. From now on $M$ denotes this new sum in the induction.
+
+Induct on $p$. For $p=0$ a balanced subspace exists, so $N\ge2$. For $p\ge1$ restrict to the affine span as above. No entry is zero. First suppose every entry has dimension at least two. Then $r\ge2M>2p$ by \eqref{eq:cap}. For $p=1,2$, Lemma~\ref{le:pair} gives $N\ge h_0+h_1\ge5$ and $N\ge2h_1\ge12$, respectively. For $p\ge3$, use $r\ge2p+1$ in Lemma~\ref{le:numeric}. Then $u\ge2-2/(p(p-1))$ and $v>0$. Since $Z_p\ge2^p/(p+1)$,
+\[
+ N\ge\left(2-\frac{2}{p(p-1)}\right)
+        \left(1+\frac1{p+1}\right)2^p\ge 2^{p+1},
+\]
+where the last inequality uses $p(p-1)\ge p+2$.
+
+Now suppose a line $L$ occurs. Choose coordinates $E=Y\oplus L$ with points written as $(y,t)$, $t\in\R$. For each base point $y$ form the moments $\sum_t c_{y,t}t^a$ of its fiber. All zeroth moments vanish. There is a least $a\ge1$ for which
+\[
+                        c'_y=\sum_t c_{y,t}t^a
+\]
+is not identically zero, by univariate interpolation on any nonempty fiber. The new measure on $Y$ given by the nonzero $c'_y$ has at most $\floor{N/2}$ support points.
+
+Delete the $b$ entries containing $L$, where $b\le D$ by testing $L$. Each remaining entry is the graph of a linear form on its image $W_i\le Y$. Extend that form to $\ell_i$ on $Y$. Over any coset of $W_i$, grouping by the value of $t-\ell_i(y)$ partitions the support there into cosets of the original entry intersected with the support. Thus the sum of $c_{y,t}(t-\ell_i(y))^a$ over this region is zero. Expanding and using the vanishing of every lower moment separately at each $y$ proves balance of $W_i$ for the new measure.
+
+Testing $H\oplus L$ for $H\le Y$, the deleted entries contribute at least $b$ to the unweighted sum of intersection dimensions. The remaining entries contribute exactly $\sum_i\dim(H\cap W_i)$. This sum therefore exceeds $D\dim H$ by at most $D-b$. Lemma~\ref{le:delete} removes at most another $D-b$ entries. The remaining weight is at least $M-1>p-1$. Induction gives $\floor{N/2}\ge2^p$, as desired.
+\end{proof}
+
+\section{From an ambiguity to balanced subspaces}\label{sec:table}
+We first recover the lower bound of \cite[Theorem 5]{dym}. Given at most $q(d-1)$ rows, partition them into $q$ blocks of size at most $d-1$, allowing empty blocks. In each common kernel choose a nonzero vector and scale it to have norm larger than the sum of all earlier norms. All subset sums are distinct by the last differing index. Even and odd subsets give two clouds of $2^{q-1}\le n$ points. Toggling the block of any row matches their readings in that row. Add identical extra points on each side if necessary.
+
+For the upper bound take $m\ge d$ and a table with jointly algebraically independent entries. Such tables have full measure because there are countably many nonzero rational polynomials, each with a null zero set. Any $d$ rows are independent. Suppose two different inputs have equal data. Cancel coincident points with multiplicity and match the remaining $s$ labels on each side separately for each row. The two vector sums agree since all their projections agree, so $s\ge2$. Translate one left point to zero and eliminate a right point by the sum identity. Among the remaining $2s-2$ vectors choose $r$ giving a basis of their span, with columns forming a $d\times r$ matrix $A$. Here $r\ge1$. Write the entire configuration in this basis. Its coordinates generate a field $K$ over $\Q$ of transcendence degree at most
+\[
+ P=r(2s-2-r)\le(s-1)^2\le C .
+\]
+Indeed only $2s-2-r$ remaining coordinate vectors need specifying.
+
+On the $N\le2s$ distinct points in $\R^r$ put the signed differences of multiplicities. The positive and negative supports are disjoint. Let $U_i$ be the span of the matched differences for row $i$ in these coordinates. Each $U_i$ is a balanced real subspace with $v_i A U_i=0$. The matched differences lie in $K^r$, so we can select from them a real basis of $U_i$ whose vectors have coordinates in $K$.
+
+\begin{lemma}[Simultaneous dimension bound, {\cite{old}}]\label{le:charge}
+For every nonzero $H\le\R^r$, with $h=\dim H$,
+\begin{equation}\label{eq:charge}
+                   \sum_i\dim(H\cap U_i)\le dh+P-1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give a differentiation proof allowing $H$ to depend arbitrarily on the table. Choose a maximal subset $S$ of the entries of $V$ algebraically independent over $K$. Since $\trdeg_{\Q} K(V)\ge md$, we have $|S|\ge md-P$. Complete $S$ to a transcendence basis of $K(V,A)$ over $K$ using entries of $A$.
+
+For each $z\in S$ take the derivation $\partial_z$ fixing $K$ and the other basis elements and sending $z$ to one. Ordinary formal differentiation on the rational function field extends over each algebraic generator $\alpha$ with minimal polynomial $f$ by setting
+$\partial_z\alpha=-(\partial_z f)(\alpha)/f'(\alpha)$, differentiating only coefficients in the numerator. The denominator is nonzero in characteristic zero. The product rule then gives zero on all multiples of $f$ after evaluation, so this descends through the defining relation. For each vector $u$ of the selected real basis of $U_i$ we have $\partial_z u=0$. Differentiating $v_iAu=0$ gives
+\[
+                   (\partial_z v_i)Au=-v_i(\partial_z A)u .
+\]
+This identity extends by real linearity in $u$ to $H\cap U_i$, without differentiating $H$.
+
+The linear map from all real tables $G$ to $\bigoplus_i(H\cap U_i)^*$ given by $G\mapsto(u\mapsto G_iAu)_i$ is onto by injectivity of $A$. Restricting it to the real span of the $\partial_z V$ loses at most $P$ dimensions, since their coordinates on $S$ form an identity matrix. By the identity above the restricted image lies in the range of the following map.
+\[
+         T\longmapsto (u\mapsto -v_iTu)_i,\qquad T\in\operatorname{Hom}(H,\R^d).
+\]
+The latter map has $A|_H\ne0$ in its kernel, so its rank is at most $dh-1$. This proves \eqref{eq:charge}.
+\end{proof}
+
+\begin{proof}[Completion of \eqref{eq:table}]
+Lemma~\ref{le:delete} with $D=d$ removes at most $\max(0,P-1)$ rows by \eqref{eq:charge}. Give each remaining row weight $1/d$. From \eqref{eq:continuous} we would get $m\le d\log_2(2n)+C-1$ (also valid if the remaining weight is at most one). Since $m$ is integral this proves the comparison \eqref{eq:old}. Theorem~\ref{th:pack} instead gives
+\begin{equation}\label{eq:fail}
+ m\le d\floor{\log_2 N}+\max(0,P-1)\le dq+C-1 .
+\end{equation}
+Thus every table of the specified generic kind with $qd+C$ rows separates all inputs. Combining with the product construction proves the two limits.
+\end{proof}
+
+\needspace{12\baselineskip}\begin{corollary}\label{co:lp}
+The configuration optimum $\alpha_n$ of \cite{old} equals $q$ for every $n\ge2$.
+\end{corollary}
+\begin{proof}
+In that optimization one allows two lists of the same size $s\le n$, $s\ge2$, disjoint across sides, with equal sums, translated to put the first point at zero. One takes their span and uses the spans of the matched differences for all bijections as subspaces, maximizing total weight under \eqref{eq:cap} and nonnegativity. After dropping zero weights, Theorem~\ref{th:pack} applies to the difference of their counting measures. Conversely take the two parity classes of a $q$-cube, translating by a common vector if necessary. Their sizes are $2^{q-1}$ and the sums agree since $q\ge2$. The $q$ coordinate flips give matchings whose spans are the coordinate axes. Assign unit weights to them and zero elsewhere.
+\end{proof}
+
+\section{A smaller additive term in large dimension}
+The rank estimate can bound the number of parameters $P$ before we make the final use of \eqref{eq:fail}. We keep the original configuration, including its affine dimension, when deleting rows.
+
+\begin{proof}[Proof of the last assertion of Theorem~\ref{th:table}]
+Let $q\ge4$, $d\ge C$ and suppose an algebraically independent table of $m\ge dq$ rows fails. After the deletion above the retained weight satisfies
+\[
+ M\ge(m-C+1)/d>q-1=:p .
+\]
+We claim $r<4p$. Otherwise in Lemma~\ref{le:numeric} we have
+$u\ge4-3/(p-1)$ and $v\ge6/(p-1)$. For $p=3$ this gives $N\ge(5/2)\cdot11+6>32$. For $p\ge4$, $Z_p\ge 2^p/(p-1)$, since the first two and last two binomial coefficients sum to $2(p+1)\le2Z_p$ and the other $p-3$ coefficients are at most $Z_p$. Hence
+\[
+ N\ge 2^p\left(4-\frac3{p-1}\right)\left(1+\frac1{p-1}\right)
+     =2^p\left(4+\frac{p-4}{(p-1)^2}\right)\ge 2^{p+2}.
+\]
+Both cases contradict $N\le 2n<2^{p+2}$. Thus $P\le2(n-1)r<8(q-1)(n-1)$. Substitution into \eqref{eq:fail} proves the assertion.
+\end{proof}
+
+For $q\ge12$ one can reach the same additive term from a weaker dimension condition. The argument below also gives a bound at intermediate dimensions.
+
+\begin{proposition}\label{pr:extra}
+For $q\ge12$ and all $d\ge2$,
+\[
+ \typ_d(n)\le\max\{dq+8(q-1)(n-1),\,4d+C\}.
+\]
+In particular the first term suffices for $d\ge C/(q-4)$.
+\end{proposition}
+\begin{proof}
+Let $m$ be the displayed maximum and suppose again that a table with algebraically independent entries fails. Write $L=n-1$. Use the same row deletion once. For any integer $p<q$, if $m\ge pd+P$, then $M>p$ since at most $P-1$ rows are lost for $P>0$, and none for $P=0$ with $m\ge dq$. In particular $M>4$.
+
+For $4\le p\le q-2$ we show that $M>p$ implies
+\begin{equation}\label{eq:iterate}
+                     P\le C\frac{q-p-1}{q-4}.
+\end{equation}
+At $p=4$, \eqref{eq:numeric} gives $2n\ge4r+6$, so $r\le L/2$ and $P\le r(2L-r)\le3C/4$, sufficient for \eqref{eq:iterate}. For $p\ge5$ and $r\ge p$ we have $v\ge0$ and $Z_p\ge2^p/(p-1)$. Hence
+\[
+  2n\ge 2^p\frac{(p-2)r+p}{(p-1)^2},
+  \qquad r\le 2^{1-p}\frac{(p-1)^2}{p-2}L
+             \le2^{1-p}(p+1)L .
+\]
+Here $2^{1-p}(p-1)^2\le p$. If $r<p$, the last bound follows from $L\ge2^{q-1}-1\ge2^{p-1}$. Thus $P\le2Lr\le(p+1)2^{2-p}C$.
+
+It remains to bound $(p+1)2^{2-p}(q-4)/(q-p-1)$ by one. For $5\le p\le q-4$ the ratio of the next value to the current value is at most $(7/12)(3/2)=7/8$. At $p=5$ the value is $3(q-4)/(4(q-6))\le1$. At $p=q-2$ it is $(q-1)(q-4)2^{4-q}$, which starts at $88/256$ and decreases for $q\ge12$. This proves \eqref{eq:iterate}.
+
+Finally
+\[
+ m-(p+1)d\ge\max\{(q-p-1)d,C-(p-3)d\}
+           \ge C\frac{q-p-1}{q-4}
+\]
+by comparing $d$ with $C/(q-4)$. We get $M>p+1$ and hence, by induction, $M>q-1$. The preceding proof from that point on gives $P<8(q-1)L$, contradicting \eqref{eq:fail}.
+\end{proof}
+
+\paragraph{Scope.}
+These results concern exact data on real multisets. They give no decoding or noise guarantee. For fixed $n$ the remaining question is the additive error, including whether the two minima coincide at each dimension. For growing $n$ the term $4d+C$ in Proposition~\ref{pr:extra} cannot simply be discarded from the argument.
+
+\paragraph{Verification and use of AI.}
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript. Local Lean checks cover a fiberwise kernel argument, the passage from the rank inequalities to a recurrence, and numerical consequences of the recurrence under the stated initial and pairing bounds. These include the estimate in Lemma~\ref{le:numeric} and the implication $N<2^{p+2}\Rightarrow r<4p$ under those hypotheses for $p\ge3$. The tensor inequality, the derivation of the pairing and rank hypotheses, the induction along lines and the projection theorems rely on the paper proofs.
+
+\small\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{andre}
+Y. Andr\'e.
+\href{https://doi.org/10.2748/tmj/1325886284}{On nef and semistable hermitian lattices, and their behaviour under tensor product}.
+\emph{Tohoku Math. J.} \textbf{63} (2011), 629--649.
+
+\bibitem{bc}
+J. Brakensiek, Y. Chen, M. Dhar and Z. Zhang.
+\href{https://doi.org/10.1145/3798129.3800756}{Combinatorial bounds for list recovery via discrete Brascamp--Lieb inequalities}.
+\emph{Proc. STOC} (2026), 365--376.
+Numbering from \href{https://arxiv.org/abs/2510.13775v2}{arXiv:2510.13775v2}.
+
+\bibitem{cd}
+M. Christ, J. Demmel, N. Knight, T. Scanlon and K. Yelick.
+\href{https://doi.org/10.4115/JLA.2024.16.4}{On multilinear inequalities of H\"older--Brascamp--Lieb type for torsion-free discrete Abelian groups}.
+\emph{J. Log. Anal.} \textbf{16} (2024), no.~4.
+Numbering from \href{https://arxiv.org/abs/1510.04190v1}{arXiv:1510.04190v1}.
+
+\bibitem{dym}
+N. Dym, M. Wellershoff, E. Tsoukanis, D. Levy and R. Balan.
+\href{https://doi.org/10.1109/TIT.2026.3679460}{Quantitative bounds for sorting-based permutation-invariant embeddings}.
+\emph{IEEE Trans. Inform. Theory} \textbf{72} (2026), 4297--4311.
+Numbering from \href{https://arxiv.org/abs/2510.22186v3}{arXiv:2510.22186v3}.
+
+\bibitem{ls}
+C. G. Lester and R. H. S{\o}rensen.
+How many sorted projections determine any $n$ points in $k$ dimensions?
+\href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4} (2026).
+
+\bibitem{lms}
+M. Levi, J. Mosheiff and N. Shagrithaya.
+\href{https://doi.org/10.1109/FOCS63196.2025.00112}{Random Reed--Solomon codes and random linear codes are locally equivalent}.
+\emph{Proc. FOCS} (2025), 2097--2131.
+Numbering from \href{https://arxiv.org/abs/2406.02238v7}{arXiv:2406.02238v7}.
+
+\bibitem{old}
+J. Zhang.
+\href{https://github.com/ypp6rc46vr-commits/unlabeled-projection-recovery/blob/main/papers/recovery/en/main.tex}{How many unlabeled projections suffice in high dimension?}
+Preprint (2026).
+\href{https://api.github.com/repos/ypp6rc46vr-commits/unlabeled-projection-recovery/git/blobs/cd806b328bbfba5efbacc33d1f75cf1e685040bc}{Source version cd806b32}.
+\end{thebibliography}
+\end{document}

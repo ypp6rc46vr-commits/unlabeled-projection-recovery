@@ -1,0 +1,42 @@
+Ranks63.next (q t : ℕ) : Ranks63.B q (t + 1) = Ranks63.B q t + ↑(q.choose (t + 1))
+'Ranks63.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ranks63.pascal (q t : ℕ) (ht : t ≤ q) :
+  (↑t + 1) * Ranks63.B q (t + 1) = (↑q + 1 - ↑t) * Ranks63.B q t + 2 * ∑ i ∈ Finset.range t, Ranks63.B q i
+'Ranks63.pascal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ranks63.combine {q t s D E u v : ℝ} (a : D ≤ (t + 1) * u - (s + v)) (b : E ≤ t * v - s) (c : q * v ≤ D + E) :
+  (q + 1 - t) * v + 2 * s ≤ (t + 1) * u
+'Ranks63.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ranks63.grow (q t : ℕ) (ht : t < q) (h : ℕ → ℝ) (z : h 0 = 1) (rec : Ranks63.ranks q h) (u v : ℝ)
+  (bal : ↑q * v + 2 * (1 - u - v) = 0) (base : u * (↑q + 1) + v ≤ h 1) :
+  u * Ranks63.B q (t + 1) + v ≤ h (t + 1) ∧
+    u * ∑ i ∈ Finset.range (t + 1), Ranks63.B q i + v * (↑t + 1) + (1 - u - v) ≤ ∑ i ∈ Finset.range (t + 1), h i
+'Ranks63.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ranks63.central (q a b : ℕ) (hab : q = a + b) : Ranks63.B q a + Ranks63.B q b = 2 ^ q + ↑(q.choose a)
+'Ranks63.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ranks63.middle (q : ℕ) : 2 ^ q ≤ (↑q + 1) * ↑(q.choose (q / 2))
+'Ranks63.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ranks63.strong (q : ℕ) (hq : 3 ≤ q) (h : ℕ → ℝ) (z : h 0 = 1) (rec : Ranks63.ranks q h) (base : 2 * (↑q + 1) ≤ h 1) :
+  2 ^ (q + 1) ≤ h (q / 2) + h (q - q / 2)
+'Ranks63.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ranks63.fibre {X Y : Type} (π : X → Y) (l f : X → ℝ) (sep : Function.Injective l)
+  (many : ∀ (x : X), ∃ y, y ≠ x ∧ π y = π x) (flat : ∀ (x y : X), π x = π y → f x = f y)
+  (mul : ∀ (x y : X), π x = π y → l x * f x = l y * f y) : f = 0
+'Ranks63.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ranks63.bridge (q : ℕ) (h D : ℕ → ℝ) (z : D 0 = 0) (inc : ∀ t < q, D (t + 1) - D t ≤ (↑t + 1) * (h (t + 1) - h t))
+  (low : ∀ t < q, ↑q * h t ≤ D (t + 1) + D t) : Ranks63.ranks q h
+'Ranks63.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ranks63.support (q : ℕ) (h D : ℕ → ℝ) (z : D 0 = 0) (one : h 0 = 1)
+  (inc : ∀ t < q, D (t + 1) - D t ≤ (↑t + 1) * (h (t + 1) - h t)) (low : ∀ t < q, ↑q * h t ≤ D (t + 1) + D t)
+  (base : 2 * (↑q + 1) ≤ h 1) (N : ℕ) (pair : ∀ (i j : ℕ), i + j = q → h i + h j ≤ ↑N) : 2 ^ (q + 1) ≤ N
+'Ranks63.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+RankAdd126.sharp (p : ℕ) (hp : 4 ≤ p) : 2 ^ p ≤ (↑p - 1) * ↑(p.choose (p / 2))
+'RankAdd126.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+RankAdd126.numeric (p : ℕ) (hp : 3 ≤ p) (h : ℕ → ℝ) (r N : ℝ) (z : h 0 = 1) (b : h 1 = r + 1) (rec : Ranks63.ranks p h)
+  (pair : h (p / 2) + h (p - p / 2) ≤ N) :
+  have u := 1 + (r - ↑p) * (↑p - 2) / (↑p * (↑p - 1));
+  have v := 2 * (r - ↑p) / (↑p * (↑p - 1));
+  u * (2 ^ p + ↑(p.choose (p / 2))) + 2 * v ≤ N
+'RankAdd126.numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+RankAdd126.cutoff (p : ℕ) (hp : 3 ≤ p) (h : ℕ → ℝ) (r N : ℝ) (z : h 0 = 1) (b : h 1 = r + 1) (rec : Ranks63.ranks p h)
+  (pair : h (p / 2) + h (p - p / 2) ≤ N) (small : N < 2 ^ (p + 2)) : r < 4 * ↑p
+'RankAdd126.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
