@@ -1,0 +1,49 @@
+Cyclic122.success {D k n : ℕ} {T : Finset Cyclic122.Node} {x : Fin n → ℝ} (hd : 2 ≤ D) (hk : 1 ≤ k) (ku : k ≤ D)
+  (size : 3 * D + k ≤ T.card + n) (few : T.card < Cyclic122.cutoff D k)
+  (h : AlgebraicIndependent (↥(Cyclic122.base (Cyclic122.atFinite T))) x) :
+  Cyclic122.Works D (T ∪ Cyclic122.Affine (Cyclic122.nodes x))
+'Cyclic122.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclic122.almost_all {D k n : ℕ} {T : Finset Cyclic122.Node} (hd : 2 ≤ D) (hk : 1 ≤ k) (ku : k ≤ D)
+  (size : 3 * D + k ≤ T.card + n) (few : T.card < Cyclic122.cutoff D k) :
+  ∀ᵐ (x : Fin n → ℝ), Cyclic122.Works D (T ∪ Cyclic122.Affine (Cyclic122.nodes x))
+'Cyclic122.almost_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclic122.minimal {D n : ℕ} {T : Finset Cyclic122.Node} {x : Fin n → ℝ} (hd : 2 ≤ D) (size : 3 * D + 1 ≤ T.card + n)
+  (few : T.card < Cyclic122.barrier D) (h : AlgebraicIndependent (↥(Cyclic122.base (Cyclic122.atFinite T))) x) :
+  Cyclic122.Works D (T ∪ Cyclic122.Affine (Cyclic122.nodes x))
+'Cyclic122.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclic122.final_row {D : ℕ} {T : Finset Cyclic122.Node} {x : Fin 1 → ℝ} (hd : 2 ≤ D) (size : T.card = 4 * D - 1)
+  (h : AlgebraicIndependent (↥(Cyclic122.base (Cyclic122.atFinite T))) x) :
+  Cyclic122.Works D (T ∪ Cyclic122.Affine (Cyclic122.nodes x))
+'Cyclic122.final_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclic122.sharp (D k : ℕ) (hd : 2 ≤ D) (hk : 1 ≤ k) (h : k ≤ D) :
+  ∃ T,
+    T.card = Cyclic122.cutoff D k ∧
+      none ∉ T ∧ ∀ (S : Finset Cyclic122.Node), S.card ≤ 3 * D + k - Cyclic122.cutoff D k → ¬Cyclic122.Works D (T ∪ S)
+'Cyclic122.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclic122.critical_iff {D k n : ℕ} {S : Finset ℝ} {y : Fin n → ℝ} (hd : 2 ≤ D) (hk : 1 ≤ k) (h : k < D)
+  (c : S.card = Cyclic122.cutoff D k) (m : S.card + n = 3 * D + k) (g : AlgebraicIndependent (↥(Cyclic122.base S)) y) :
+  ¬Cyclic122.Works D (Cyclic122.Affine S ∪ Cyclic122.Affine (Cyclic122.nodes y)) ↔
+    Cyclic122.Covered (Cyclic122.lim D k) S
+'Cyclic122.critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclic122.force_cover {D k : ℕ} {S : Finset ℝ} (h : k < D) (c : S.card = Cyclic122.cutoff D k)
+  (p : Cyclic122.Covered (Cyclic122.lim D k) S) : Cyclic122.Forced D k S
+'Cyclic122.force_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclic122.full_dimension {D m : ℕ} (hd : 2 ≤ D) (l : 3 * D + 1 ≤ m) (h : m ≤ 4 * D) :
+  Cyclic122.ExactDimension (fun T => T.card = m ∧ ¬Cyclic122.Works D T) (2 * D + 2)
+'Cyclic122.full_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclic122.preset_dimension {D k : ℕ} (hd : 2 ≤ D) (hk : 1 ≤ k) (h : k < D) :
+  Cyclic122.ExactDimension (Cyclic122.Unavoidable D k) (2 * Cyclic122.lim D k + 1) ∧
+    Cyclic122.ExactDimension (Cyclic122.CriticalBad D k) (2 * Cyclic122.lim D k + 1)
+'Cyclic122.preset_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclic122.dimension_bad {D m : ℕ} (hd : 2 ≤ D) (a : 2 * D + 2 ≤ m) (b : m ≤ 4 * D) :
+  Cyclic122.Projects (Cyclic122.Bad D m) (2 * D + 2) ∧ Cyclic122.Independent (Cyclic122.Bad D m) (2 * D + 2)
+'Cyclic122.dimension_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclic122.dimension_critical {D k : ℕ} (hd : 2 ≤ D) (hk : 1 ≤ k) (h : k < D) :
+  Cyclic122.Projects (Cyclic122.Critical D k) (2 * Cyclic122.lim D k + 1) ∧
+    Cyclic122.Independent (Cyclic122.Critical D k) (2 * Cyclic122.lim D k + 1) ∧
+      (∀ (n : ℕ), Cyclic122.Projects (Cyclic122.Critical D k) n → n ≤ 2 * Cyclic122.lim D k + 1) ∧
+        ∀ (n : ℕ), Cyclic122.Independent (Cyclic122.Critical D k) n → n ≤ 2 * Cyclic122.lim D k + 1
+'Cyclic122.dimension_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace122.threshold {m D r : ℕ} (hd : 2 ≤ D) (l : 3 * D + 1 ≤ m) (u : m ≤ 4 * D) :
+  (∃ T, T.card = m ∧ Replace122.safe D r T) ↔ r + 2 * D + 3 ≤ m
+'Replace122.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

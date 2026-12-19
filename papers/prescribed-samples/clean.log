@@ -1,0 +1,1379 @@
+main.tex: OK
+main.pdf: OK
+CHECK.md: OK
+CHANGES.diff: OK
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+importGraph d768126816be17600904726ca7976b185786e6b9
+proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+clean local modules 268
+compiling Check119/Q122ParamField.lean d1b138f5265e7728377f45f9289208b2e24e897a791dd1d6cd581545a7b9c9bf
+'Q122.trdeg_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122ParamRow.lean f9a4c1f07fa588dd25cc9349918c781f290d91b63d8ff866498130fa030aa651
+'Q122.coord_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.image_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Param.lean 00be3e5797d7b89ca2956105a6278ce33ad26e35a786af2b1941ea79242adb6a
+'Q122.param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.param_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122ParamNorm.lean 5f4e098d50cef497bec497284fbd083a9131a4c26d164b4cbbb9b514489bc58b
+'Q122.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.param_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.rank_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.rank_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122ParamGrass.lean fb6ae2333f37222159da0d8848128a9608da5b7b2ccfded1c9b6fbc88611ed99
+'Q122.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.grass_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.rational_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.grassmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122ParamInside.lean 4541d023a58e623e70cb83b12bf6d4431bf2969f6b082c338a65ed15aaebd1e8
+'Q122.split_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.grass_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122ParamPair.lean fd918114de348968f67b4a251105922f5cb0cbe7a152d7aebb6752195d488c9c
+'Q122.two_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.two_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/P50Base.lean 64e90e5d2cb38e9b575c1a136ea4b78878fb676fd61440f37cf4358a3828ff7b
+compiling Check119/P50Rows.lean 582e16b471b77cfcb88e4bc732d116c6320e3321c64a632f5e9da336b7ed5c44
+compiling Check119/P50Bound.lean 77740533dc1cb5a807af153181643629aa862d22c2bc600d1efaa77643a01c37
+compiling Check119/P50Field.lean 71ac41464b1aea9997c85b72f2d140fc84e1beb83e9b8c999cec944827854d37
+compiling Check119/P50Core.lean 223ad762b9c08bd8167f0b57463564bc8909131401ebe25d0ee8020e97f7c2cb
+compiling Check119/P50Match.lean f437b32792eda4729244339ccc00ecf7cb0be070194e14b28f973d62c2d77e56
+compiling Check119/TriGeneric.lean 8fc77c41d1a40555cb8e81b9cd2812304333dea817ddc8ef87e7371a3b3bb604
+'TriGeneric119.Universal.inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.Universal.exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.Universal.iInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/TriGenericLine.lean ceb934c5aeb73455d4d7fd5bd84c7a4215743211fa96f5cdf33a4d437d857c38
+'TriGeneric119.ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.isOpen_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.finite_bad_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/TriGenericAE.lean 9ca43ddd700d26051c20d2648e18cf11c3076e44c779e8594e0d559fdfa5703f
+'TriGeneric119.ae_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.Typical.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.Typical.inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.Typical.iInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.Typical.ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.Typical.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.Typical.exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriGeneric119.Typical.univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAMax.lean bbe5af9353c813101b77f06c6fa8507dab788369c42a1ea8d26ee471c70e86ca
+'OAMax119.abs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.abs_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.max_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.min_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.omit_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.erase_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.kernel_extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.singleton_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.peak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.complement_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.endpoint_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.endpoint_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAMax119.endpoint_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocFill.lean 3810232a90f1c498bf22c54273c9498e9b8d3cbb8a1c398b65a172d34ce1731b
+'StocFill119.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocFillRound.lean 55364aa48c1bd01e1ecf638538aef417e7f212c4de93e8b10c13e425f9cd7c9a
+'StocFill119.rem_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.margin_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.product_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocFillInject.lean 635d36e1a0a26e1095355e13ae28ec03f22d635d1b6b9ff278f7ddfae0f9d22d
+'StocFill119.mass_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.block_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.reproduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.product_mom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.law_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.bound_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.kernel_mom' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocFillSparse.lean b232e0f430d8dcd9a55826e1fa6a8acb4ef5ef5c5bf5a2dc39488a0530aa3422
+'StocFill119.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocFillMain.lean 5885fd2c6b93b19acfc042ee02da75b42e308c0c8ae81e10323c3251c0687f24
+'StocFill119.inject_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.integer_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocFill119.lemma_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocFillRows.lean 4dae572d038d148b8d8f693395fc9bd456778862daa4c246f3ddedc55109cb31
+'StocFill119.array_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+def StocFill119.Bounded : {I : Type} → (I → ℚ) → Prop :=
+fun {I} p => ∀ (i : I), 1 / 4 ≤ p i ∧ p i ≤ 3 / 4
+def StocFill119.rows : ℕ → ℕ → ℕ → ℕ :=
+fun u t n => n ^ t * ⌈4 * 3 ^ t * ↑(∑ j ∈ range (t + 1), u.choose j) ^ 4 / ↑n ^ t⌉₊
+def StocFill119.margin : {I : Type} → [DecidableEq I] → [Fintype I] → (Finset I → ℤ) → Finset I → Finset I → ℤ :=
+fun {I} [DecidableEq I] [Fintype I] w A Z => ∑ B, if A ⊆ B ∧ Disjoint Z B then w B else 0
+StocFill119.lists {I : Type} [DecidableEq I] [Fintype I] {t n P : ℕ} (hn : 0 < n) (multiple : n ^ t ∣ P) (p : I → ℚ)
+  (hp : StocFill119.Bounded p) (den : ∀ (i : I), ∃ a, p i = ↑a / ↑n) (big : 3 ^ t * #(StocFill119.low I t) ^ 4 ≤ P) :
+  ∃ w,
+    (∀ (B : Finset I), 0 ≤ w B) ∧
+      ∑ B, w B = ↑P ∧
+        ∀ (A Z : Finset I),
+          Disjoint Z A → #A + #Z ≤ t → ↑(StocFill119.margin w A Z) = (↑P * ∏ i ∈ A, p i) * ∏ j ∈ Z, (1 - p j)
+StocFill119.lemma_two {I : Type} [DecidableEq I] [Fintype I] {t n : ℕ} (hn : 0 < n) (p : I → ℚ)
+  (hp : StocFill119.Bounded p) (den : ∀ (i : I), ∃ a, p i = ↑a / ↑n) :
+  have P := StocFill119.rows (Fintype.card I) t n;
+  ∃ w,
+    (∀ (B : Finset I), 0 ≤ w B) ∧
+      ∑ B, w B = ↑P ∧
+        ∀ (A Z : Finset I),
+          Disjoint Z A → #A + #Z ≤ t → ↑(StocFill119.margin w A Z) = (↑P * ∏ i ∈ A, p i) * ∏ j ∈ Z, (1 - p j)
+StocFill119.array_rows {I : Type} [DecidableEq I] [Fintype I] {t n : ℕ} (hn : 0 < n) (p : I → ℚ)
+  (hp : StocFill119.Bounded p) (den : ∀ (i : I), ∃ a, p i = ↑a / ↑n) :
+  have P := StocFill119.rows (Fintype.card I) t n;
+  ∃ X,
+    ∀ (A Z : Finset I),
+      Disjoint Z A → #A + #Z ≤ t → ↑(#{r | A ⊆ X r ∧ Disjoint Z (X r)}) = (↑P * ∏ i ∈ A, p i) * ∏ j ∈ Z, (1 - p j)
+compiling Check119/OAUniform.lean 4b3fe91871b86a0cd7ccf16ddd1cf423f392aa1bc4a171ac5071918815b7a308
+compiling Check119/OAUniformLift.lean 50645be3a9157fa3f746bbd5453d49dfa293facd2f98d8628911fd0c1000de78
+'OAUniform119.lift_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.balanced_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.code_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.seed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.row_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAUniformCount.lean 82e9564121852ed9fbe49dd201d0737d4ac09802b3b3851646876ef2d52aec77
+'OAUniform119.pattern_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.conditional_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.output_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.projection_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OATransferMargin.lean d010060ff9bd7398c3b7f7502aac4ed328fbfbdc150e35733c320263c08c69ce
+'OATransferMargin119.match_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.projected_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAUniformRank.lean bf44301e04dd27786744da8264c209050d18be6067b9b968ee68f97d4bcba80a
+'OAUniform119.encode_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.encode_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.uniform_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.agree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.encode_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.outer_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OATransferMarginTags.lean 72c81eb18a80e97d08e61985dc5ff82fb939922b6f18ebbdcc7d07108c02329b
+'OATransferMargin119.tag_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.tags_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.labels_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.tags_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.tags_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OATransferMarginPeriod.lean 1d49f010bea1446471c75f797a117d6b55c448a38411a7d3faf92340dea9a77d
+'OATransferMargin119.period_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.period_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.agreement_scale' depends on axioms: [propext, Quot.sound]
+'OATransferMargin119.period_half' depends on axioms: [propext, Quot.sound]
+'OATransferMargin119.extended_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.extended_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OATransferMarginParam.lean 4641acd0275d7e1e06e38137561cd13d7b90462b60504ae68c1266c869ce38db
+'OATransferMargin119.label_capacity' depends on axioms: [propext, Quot.sound]
+'OATransferMargin119.period_sizes' depends on axioms: [propext, Quot.sound]
+'OATransferMargin119.transfer_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistance.lean 4c5224eb1e59cba8b93316167229c1b87fed0ba9fbbdd98b36dac55ed9c18278
+'OADistance119.binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.slot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.periods' depends on axioms: [propext, Quot.sound]
+compiling Check119/OADistanceBinomial.lean ed8ac6351b9c71b4b5d9ca5ca7103aef5377f1de90315f660f2dbfeb52d03a8f
+'OADistance119.choose_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.outer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.seed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARandom.lean 979860254881d5bed885e7b6f45ab3eb0628901d37f3833c5b3b66b4aae515e8
+'OARandom119.fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARandom119.null_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARandom119.null_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARandom119.null_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARandom119.bad_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARandom119.avoid_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARandomBound.lean 7e7c144b8739e3960fd5edff112ef11d67e59e724462daf8eb086e9e8a862f67
+'OARandom119.bad_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARandom119.bad_columns_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARandom119.bad_rows_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARandom119.all_subsets_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARandom119.avoid_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OATransferRank.lean ab74ce5cc16a37cea372ccd7c562cb89ea4d9e59287a9f5ab3f43915144b8d4f
+'OATransferMargin119.monotone_half' depends on axioms: [propext, Quot.sound]
+'OATransferMargin119.test_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.tags_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OATransferMargin119.tag_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OALevel.lean 0775be02f02a0e50759e496c67f8d68a5708e3b8439b90419cab64a862b112d6
+compiling Check119/StocSize.lean 6c133d9896ffb9346745a95051cca25f1468f4da95cbe18a601543d7383bdb38
+'StocSize119.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.choose_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.prime_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.fallback_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.up_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.width_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.tags_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.height_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.initial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.picked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.initial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.picked_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.pick_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.bounded_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.output_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.absorb_cost' depends on axioms: [propext]
+'StocSize119.bounded_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocSize119.tag_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceCount.lean c9c453e7672f7fdccbd3b3d6918215f4a02ce3e954b9d7b6ae8f62f5692034b7
+'OADistance119.witnesses_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.witnesses_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceSelect.lean ad509192c08315f45e7c59569c95d934c1e5c0c14b3d919135bcd2ccff15a1fd
+'OADistance119.greedy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.Greedy.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceRows.lean c22e439bbb5261561f7b0abed212ac5b8640ff4b0c719b767409e0211b97efc7
+'OADistance119.one_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.diff_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.expected_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.far_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OASlots.lean 1759d70184fc7aecb23cd41a74940be112d13cb6da2a75dc5721d2d2ecc6c2fe
+'OASlots119.Remaining.pair_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.Remaining.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.exists_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceMain.lean f5fa1ddb8467e6adc45111fbdf2959721265ae98c49c26629a4bfe797a10346b
+'OADistance119.greedy_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.exists_balanced_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistancePeriod.lean c9cec8ca4a2bc7e64ccb92fc635623e91641392dec10f6db797e3768c68ecda4
+'OADistance119.Far.puncture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.Far.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.cycle_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceArray.lean 49b33371e6370b54d8715c50ff44d21a85ac035668ba0b1990883b67724d5f27
+'OADistance119.main_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAUniformSeed.lean c245d5da9df14fa987ca02423f0997f3cc210cab1a399d6016c9e343db25eddc
+'OAUniform119.block_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.block_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.block_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.conditional_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAUniformIndex.lean 90140496336e27b282065e5a97d072f8d56f8cf486b8f0f8ae52765ac965d4c3
+'OAUniform119.ordinal_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.ordinal_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.exists_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceRank.lean a6ef7765a3aadde0de919a0a52e213fcef588a311649986f1059ac88d67f4ce4
+'OADistance119.main_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OASize.lean 6929357487078b1779ad81e7a7f0f120e681e15386bc975aec66281a9f88ef78
+compiling Check119/OARandomExist.lean c1dfb8a0bcb4a39756e2aa0d21fe48a575338d8b3fc0f404ee66d89ee557524b
+'OARandom119.outer_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARandom119.joint_inj' depends on axioms: [propext, Quot.sound]
+'OARandom119.seed_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceExist.lean 9b3ef516092f5f38b40845199f148ec102761e2f2242c093cf0cec57f05f325e
+'OADistance119.main_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAUniformMain.lean 83cc77e65cc77f5d27a64639fd7a61e4e71a7f1307d94c6972054256abe4e4fe
+'OAUniform119.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAUniform119.rank_strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFallbackComponent.lean c7039ef4dc883cb6ae4df6a583610e66fb4d0bdd2c6d5347647290a2e1fbd197
+'OAFallback119.large_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.Covers.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.Covers.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.matrix_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFallback.lean e55a09559c5bf1f5009549f020085e6fbbc90c901a7baeb16a984e5d8615b97b
+'OAFallback119.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.weight_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.combine_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.combine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.fallback_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAAny.lean 2321575327b17046791301eca9a37ada9ccc65504cdd3ced77a7bc7244c4d796
+compiling Check119/StocBlock.lean 979025838daae77de0d86cd6e4c924d13fb176c380558e96f4f06d0738c2f9c5
+'StocBlock119.pick_inj' depends on axioms: [propext, Quot.sound]
+'StocBlock119.block_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.block_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.small_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.poly_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.large_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocBlockProduct.lean 30fd63049549d5b03fd315fbff33ee03cc39fa4fe377e0aa67a0b75370d15ae7
+'StocBlock119.additive_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.digit_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.prime_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.product_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.fallback_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.arbitrary_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankStep.lean b9992ffdbb93329be34039d7459664fb4c7191819a6804b19608d3cfeb73cc45
+'OARankStep119.step_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.matrix_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.step_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.restrict_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.transition_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.exact_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.finish_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.finish_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.greedy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.greedy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.residual_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.failures_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.residual_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.greedy_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.greedy_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankBudget.lean 1bc76480ff7f6a987c2d522e9476acf4083aa27092a3ff478f02bc415945bfd0
+'OARankStep119.future_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.outer_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.seed_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankFamily.lean e65f7ada2b3885ca8316463f18eec362e27924ae3a4d3063d74d4f103a8efe24
+'OARankStep119.subset_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.subset_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.width_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.choose_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.choose_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankArray.lean 9b85fa6309131de6b28b484a95a391b84b8e0b52e81ab3526f86c133dcc8cda5
+'OARankStep119.unmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.outer_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.seed_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankStep119.main_greedy_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankDP.lean bbe872e828fc242feec15f709b9502fcaa67650be7c984fb16b408c5aa8d59a0
+'OARankDP119.power_exact' depends on axioms: [propext]
+'OARankDP119.tab_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankDP119.sweep_exact' depends on axioms: [propext, Quot.sound]
+'OARankDP119.rows_exact' depends on axioms: [propext, Quot.sound]
+'OARankDP119.dp_exact' depends on axioms: [propext, Quot.sound]
+'OARankDP119.eval_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankDP119.sweep_work' depends on axioms: [propext]
+'OARankDP119.rows_work' depends on axioms: [propext]
+'OARankDP119.dp_work' depends on axioms: [propext, Quot.sound]
+compiling Check119/OARankDPBits.lean 576c90ce82cea7a879b224adc8f26884f90db16427c4dedfcc923ce6d9400f4e
+'OARankDP119.cell_le' depends on axioms: [propext]
+'OARankDP119.sweep_bound' depends on axioms: [propext, Quot.sound]
+'OARankDP119.rows_bound' depends on axioms: [propext, Quot.sound]
+'OARankDP119.dp_bound' depends on axioms: [propext, Quot.sound]
+'OARankDP119.bits_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankDP119.operands_bound' depends on axioms: [propext, Quot.sound]
+'OARankDP119.trace_bound' depends on axioms: [propext, Quot.sound]
+'OARankDP119.traces_bound' depends on axioms: [propext, Quot.sound]
+'OARankDP119.dp_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankDPSelect.lean 3fb63870ac50d3f7adc1f793811c144dd55012e875f03755269c0684ca8cd2de
+'OARankDP119.firstMin_exact' depends on axioms: [propext, Quot.sound]
+'OARankDP119.score_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankDP119.score_bound' depends on axioms: [propext, Quot.sound]
+'OARankDP119.score_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankDPChoose.lean 1c2253831aba6bdcb7fa449c4ffc0ee28cb22cf9b6f36e33fbd55e9026e348b9
+'OARankDP119.advance_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankDP119.grade_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankDP119.choose_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankDP119.choose_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankElim.lean 33750900c966e36a83e8de8bd384fc216a356882155b94d1908bd09c39bb6763
+'OARankElim119.Rep.nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankElim119.clear_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankElim119.Rep.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankElim119.Rep.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankDPMatrix.lean 894e003b4ef9f2d3b7dcc9119f74d58b86f68c90e2daecf0c4bc797a807da2cf
+'OARankDP119.matrix_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankDP119.matrix_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAEnumerate.lean 2e37e10fdeb55bcf6347c3ab5cbf75a64690cc1cf9f812cc0de741f205efbc79
+'OAEnumerate119.family_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAEnumerate119.tests_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAEnumerate119.tests_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAEnumerate119.outer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAEnumerate119.seed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAEnumerate119.vectors_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAEnumerate119.vectors_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OASelected.lean da110657fa1392d2ee625e8e1ad6aa812edf13246ed5e1bd2e04c2898a6154da
+'OAEnumerate119.checked_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAEnumerate119.checked_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceCoeff.lean 3812a9feb5c9e84631f29d884a3537d3c3d1079621b9f99cb10d5f2ea5a28284
+'OADistance119.conditional_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.computed_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OASlotsConditional.lean afd1124a5e77599a317ebf46436e0ae7b63907247f014f87d20858486d6460d9
+'OASlots119.history_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.Remaining.count_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.Remaining.count_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.Remaining.pair_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.Remaining.known_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.Remaining.known_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.known_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceHistory.lean 29242d8cde21ed05076a7ffd9abfb6ce8e874d4a47921a2329bfc581c73d1efb
+'OADistance119.computed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.computed_exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.chance_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceDen.lean 0625cb88a40b2289d406101210898aa9b76635888214d27577970785e659110c
+'OADistance119.probability_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.conditional_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAIntCoeff.lean d201d054bcd444decbfcac92c47714ba35bbe0076163fa5a7e04b2f1912276e6
+'OAIntCoeff119.scale_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAIntScore.lean 2a4cb3830d83711def5e4712b7701c74843a3aebc12886b7568ef5968d4297f6
+'OAIntCoeff119.pad_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.single_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.single_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.total_val' depends on axioms: [propext, Quot.sound]
+'OAIntCoeff119.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.peak_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceRun.lean 832634ff815a34619b85007737afc42b689e5bfe7e79ccc7a0b9b6816cf7fd47
+'OADistance119.run_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OADistance119.survivors_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OADistanceMinimum.lean c3f64d375f93f5bbc99be3ece94825b6d472a876a39fc43fc9fb76ec005f650b
+'OADistance119.minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFastMap.lean b3296e29d89981cbe2c9a3d14c85dfe2b85ae8e6c8f7463592ee04ef6116d136
+'OAFastMap119.schedule_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastMap119.mem_schedule' depends on axioms: [propext, Quot.sound]
+'OAFastMap119.calc_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastMap119.chooseLabel_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFastSlotCore.lean cd04c48bf41d52d05729117200b8b8f83301f373c11a7da7bfc597462dfa3835
+compiling Check119/OAFastMapCore.lean 8a0ce6576390ec3888137d5673625c0cdd35d82bb025a5c18efb7b237e415f78
+'OAFastMap119.fresh_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OASlotsUniform.lean 4444aad2a75aaa5b428cddbd3c8f68239c27d1bbbd691cc5b3fafdd27247b281
+'OASlots119.shuffles_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.shuffles_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OASlots119.expose_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFastSlot.lean d9d71fe9c3767367596facb22d3e4f499b158a42bb06d4f3151120ccdb35f4d0
+'OAFastSlot119.State.Valid.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastSlot119.State.Valid.allow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastSlot119.State.Valid.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastSlot119.State.Valid.finished' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastSlot119.State.Valid.prob_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFastMapModel.lean 1352a21e2311c1023fd01e2a4fbdad3010b7b042e20cb73bceba20715f32542f
+'OAFastMap119.good_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastMap119.ok_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastMap119.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFastSlotBound.lean 76e1045e24231b75f6774d2939e76a1b246bc9dc934a4d9d695cd95f42c2c72a
+'OAFastSlot119.State.common_factorial' depends on axioms: [propext, Quot.sound]
+'OAFastSlot119.State.prob_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastSlot119.State.Valid.prob_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastSlot119.State.Valid.prob_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAIntMap.lean fb72a27f0155c0381003ff1c31149a43bed66d1c23cf9116539b32ea102a9415
+'OAIntCoeff119.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.points_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.points_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAIntPick.lean f4dfd4b5b68862f2292f589202bc103eeed2eeba359dd3f3d78effe77d5453e1
+'OAIntCoeff119.best_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.best_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.update_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.loop_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFastMapGreedy.lean 49eadf02eae728a3ff4714bba8eabd779d498efdda2fe5c335be8f6f2556be91
+'OAFastMap119.pick_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastMap119.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastMap119.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFastSlotLabel.lean d2c9518df0458b2d5f9e9b65747a619552bdb171bf1254f6237226b5e5d41f61
+'OAFastSlot119.labels_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastSlot119.labels_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFastMapFar.lean 190b9bffc3f1a7ed72f97fd8efa8425dabefcc9b60d78dcddacb9fa6b70e8c5a
+'OAFastMap119.assign_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastMap119.make_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFastMap119.make_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFastMapArray.lean f1a2617dba9f17e014608437591de44d8c15cb3f6d1806c75cc2aec65675ba79
+'OAFastMap119.make_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAIntRun.lean bcf3817d8f663416586b4b3df1a0d2984cce38259f26920c611ebc76d693794d
+'OAIntCoeff119.work_bound' depends on axioms: [propext]
+'OAIntCoeff119.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAIntCoeff119.verified_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAConstruction.lean f7f58192135bf851dc464f3901f124f626a713e3c145032c407d8a4f88c58b8b
+compiling Check119/OACost.lean 1ae62b7570ff4b17d2d532be184a9b2f050549b17777768313a1ca7325c7c94d
+compiling Check119/OAExecutable.lean e0a78cd0e6a150ec8dd40a001e350c6d7380b8339e9a5e9422cd0c454e759604
+'OAExecutable119.build_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAExecutable119.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankElimCost.lean ac033cd042249b2a4514a23a7d821fb7c9d4ef3e118ef7ff5aa35783e4cb3803
+'OARankElim119.run_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankElim119.Rep.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankElim119.Rep.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankElim119.Rep.feed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankElim119.matrix_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankDPField.lean 937ae43eefa88b20b63d742364ed191d45a9fb180a2d0d6b119da761f05c51e0
+'OARankDP119.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankDP119.fieldWork_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OARankDP119.matrix_field_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OARankDPCost.lean 583e7530d80d3a35cc35d7194d9b8ed21f11e166442bd631094f98a4944f4377
+'OARankDP119.work_bound' depends on axioms: [propext, Quot.sound]
+'OARankDP119.arithmetic_bound' depends on axioms: [propext, Quot.sound]
+'OARankDP119.score_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFullWork.lean 3b89acc8532ac47f77d94ce3802a6d00017fe68b33d3db15e8ff50e38db82cc6
+'OAExecutable119.matrixOps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAExecutable119.factor_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAExecutable119.factor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAExecutable119.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAFallbackGreedy.lean c8e581621e115bfcd570b81434270b5b8680992461fa5cf4c4097492cb105b6d
+'OAFallback119.forbidden_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.firstFree_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.Good.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.greedy_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.large_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.fallback_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAFallback119.enumeration_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/OAStored.lean 2cb9caeade6a2dde28e74b21e3079ff7b6b24e36800bb68eaacd635cf1068a83
+'OAStored119.fill_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAStored119.component_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAStored119.backup_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAStored119.store_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAStored119.assemble_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAStored119.big_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAStored119.little_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAStored119.gather_eq' depends on axioms: [propext, Quot.sound]
+'OAStored119.held_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocBlockSelect.lean ec60ca3c2a38e56ca98018db4a61c9e7dc506f44511301b50a03aea74766523c
+'StocBlock119.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.component_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.parts_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBlock119.bounded_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+StocBlock119.verified (m n t : ℕ) (hn : 2 ≤ n) (hm : t ≤ m) :
+  have r := StocBlock119.build m n t;
+  #r = ∏ p, #(StocBlock119.parts m n t p) ∧
+    n ^ t ≤ #r ∧
+      #r ≤ StocSize119.fallback m n t ∧
+        ∀ (T : Finset (Fin m)),
+          #T = t →
+            ∀ (a : { x // x ∈ T } → (p : Primes n) → StocBlock119.Digits n p),
+              n ^ t * OAUniform119.count (OAUniform119.project T fun x => ↑x) a = #r
+StocBlock119.bounded_program (K j : ℕ) :
+  ∃ C D,
+    1 ≤ C ∧
+      ∀ (m n t : ℕ),
+        1 ≤ t →
+          t ≤ m →
+            2 ≤ n →
+              m ≤ K * t →
+                have w := #(StocBlock119.build m n t);
+                have N := StocBlock119.actual m n t;
+                (∃ X, OAAny119.Spec t X) ∧
+                  n ^ t ≤ w ∧
+                    w ≤ StocSize119.fallback m n t ∧
+                      n ^ t ≤ N ∧
+                        N ^ j ≤ (C * n) ^ ((2 * j + 1) * t) ∧
+                          StocSize119.initial m n t ≤ N ^ D ∧ StocSize119.fallback m n t ≤ N ^ D
+compiling Check119/StocInput.lean a9782af6a2c641d0cde89fc81ccb420b40cb6d55eda65c2941bc0ad1342ab54f
+'StocInput119.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.up_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.copies_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.fill_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocBalanced.lean 6fb7bfa0a09df354908c5ff7ae0496b93e647c9d01572c72fa8c9ddaa736c6a9
+'StocBalanced119.plan_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBalanced119.slot_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocBalanced119.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocCycle.lean fd62e98565f517fc13890d59fbf65db186d6ebc6d561d0187e7bd59efcafcccc
+'StocCycle119.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocCycle119.range_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocCycle119.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+StocCycle119.cycle (n q : ℕ) (hn : 3 ≤ n) (hq : 4 * n ≤ q) :
+  ∃ e a extra,
+    (∀ (i : Fin n) (j : Fin 4), n ≤ 4 * a i j ∧ 4 * a i j ≤ 3 * n) ∧
+      ∀ (i : Fin n), n * extra i + 4 * n + ∑ j, a (e i) j = q + ∑ j, a i j
+compiling Check119/StocInputLift.lean d3e1af79666314a207b059f17e6a0df69698985f714784bf9d7678e6c07147e1
+'StocInput119.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.hit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocInputShift.lean 6c17e69d087e5cf00a1e029647e522d3d407475fb1bd0cf305bf0d638cfcdb99
+'StocInput119.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.good_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocShift.lean 444d3ca19404fa8353ae0eb48c981748038d02411e403f8b31fb91f644dd9e7e
+'StocShift119.step' depends on axioms: [propext, Quot.sound]
+'StocShift119.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocShift119.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocShift119.scan_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocShift119.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocInputMain.lean 5d40cb315514f0beda8b69231e3b4794bf2bd64b100e00523f1f3a481d57c57b
+'StocInput119.input_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocInput119.initial_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+StocInput119.initial_list (m n t : ℕ) (ht : 1 ≤ t) (hm : t ≤ m) (hn : 2 ≤ n)
+  (c : StocInput119.Channel (ZMod (2 ^ L m n t)) n) (bal : StocInput119.Balanced c)
+  (small : #{q | c.a q ≠ c.b q} ≤ 4 * n) : ∃ Y, StocInput119.Strength t Y
+compiling Check119/StocShiftRun.lean b911b5bb3fbba8f70e99c41e779d99022c6d9c6f419628bccb2ab41d8ebc885f
+'StocShift119.least_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocShift119.run_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocShift119.select_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocShift119.score_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocShift119.program_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+StocShift119.program_ok {m n t : ℕ} {W Q : Type} [Fintype W] [Fintype Q] [DecidableEq Q] [AddCommGroup Q]
+  (x : W → Fin m → Q) (c : Channel Q n) (e : Q ≃ Fin (Fintype.card Q)) (ht : 1 ≤ t) (hm : t ≤ m) (hn : 2 ≤ n)
+  (hq : Fintype.card Q = 2 ^ L m n t) (hw : Fintype.card W = 2 ^ bits m n t)
+  (h : ∀ (T : Finset (Fin m)), #T = t → UniformOn T x) (small : #(StocShift119.activeSet c) ≤ 4 * n) :
+  have y := StocShift119.program x c e t;
+  y.steps ≤ m * Fintype.card Q ∧
+    (∀ (T : Finset (Fin m)), #T = t → UniformOn T fun w i => x w i + y.z i) ∧
+      ∀ (w : W), #(Active c fun i => x w i + y.z i) ≤ limit m n t
+'StocShift119.selected_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+StocShift119.selected_list (m n t : ℕ) (ht : 1 ≤ t) (hm : t ≤ m) (hn : 2 ≤ n) (c : Channel (ZMod (2 ^ L m n t)) n)
+  (bal : StocInput119.Balanced c) (small : #(StocShift119.activeSet c) ≤ 4 * n) : ∃ Y, Strength t Y
+compiling Check119/StocStart.lean 2736c705eb5c2ac6f16eb17f735b6c7c5dd61e7fdce5c419ccecda3776de8f52
+'StocArrays119.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocArrays119.fallback_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocArrays119.base_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocTilt.lean 3d39d682e978a6f79fa74f33813a9e0aa231daa017338ce7b83631b15ee48ad6
+'StocTilt119.rem_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.tilt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.tilt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.one_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocMoment.lean ee3c5455cf4c534d7eaa138e86663b4cd21caad98063676e6867d90b2b515902
+'StocTilt119.hit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocExpose.lean 7a81a636b9e99f80b7eeca1a67ebe415eb2d856a99d93e8b9d9af6e52e814461
+'StocExpose119.avg_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.choose_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.construct_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.avg_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.start_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.avoid_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocTails.lean 5492f8fcf76073a458f591192e7e3be5c31942671e9d727a0da5eb079df38260
+'StocTilt119.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.failure_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocFar.lean 58b2cbd106443f095918ca2dad09569a2e667e75d94b3e0651eb264ea54e0566
+'StocTilt119.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.delta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.near_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.fail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocExposeBridge.lean acd5d508fca939ffc03e0d0ca541f83036723800caa1247819608225ea2bf682
+'StocExpose119.unique_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.exact_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocExposeTail.lean c806bddb373f85dab0532b22ae7e507a8033ef59993500eb245449b4bb3b7da3
+'StocExpose119.tail_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.price_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.price_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocExposePair.lean b5f681128abd85f8431e4125b63111ee96ca9e69e937b101d8b356ee01b98d46
+'StocExpose119.direct_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.score_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocExposeHarmonic.lean 9645971ab417bf362ff91c3376c42375c6a26239395e30e0efeb0d67214cccc0
+'StocExpose119.one_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.status_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocExposeFast.lean b7ad491bed7d020394ecab77c854dedb46fd9019f93619f7fb3b104082db576b
+'StocExpose119.all_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.all_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.fast_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocExposeBits.lean e26acc6f12db37673294f34a3bd84463881805c03c497e496651a5e2d895d069
+'StocExpose119.operand_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.partial_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.score_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.objective_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocExposeWork.lean 8edf8f7c40b960b45d924c5f653cbf579b296e4749f291903f402b9e182b95df
+'StocExpose119.sum_value' depends on axioms: [propext, Quot.sound]
+'StocExpose119.sum_work' depends on axioms: [propext, Quot.sound]
+'StocExpose119.rated_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocExposeRun.lean 44df72c8772f138148f73cf54e65f54db0f350322f90cfbd5b3cddfa5e58d78b
+'StocExpose119.best_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.execute_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocExpose119.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocExposeSize.lean 206952de3b65cdea94106f11a92bba03a32a6fbfc0c65a4e304685aaac3ac275
+'StocExpose119.cover' depends on axioms: [propext, Quot.sound]
+'StocExpose119.bound_mono' does not depend on any axioms
+'StocExpose119.budget_size' depends on axioms: [propext]
+'StocExpose119.output_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocSelect.lean 8a8efc25ad7a5e7cabb87f235d0e8d485a2241b4bd26b838969ce0cae5a19418
+'StocTilt119.choose_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocTag.lean f945d20e2b502e7bb78f21a8b94ac16f48bec48563e866cc443a97757fc56d7f
+'StocTag119.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTag119.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTag119.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTag119.tags_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTag119.label_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTag119.transfer_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTag119.tag_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+StocTag119.tags_matrix {B t l : ℕ} {Q : Type} [Field Q] [Fintype Q] {k a h : ℕ} [DecidableEq Q]
+  (e : Q ≃ Fin (Fintype.card Q)) (ht : 1 ≤ t) (hh : 4 ≤ h) (hB : B = 64 * h * (a + t)) (hl : l = 8 * (a + t))
+  (hq : h ^ 64 ≤ Fintype.card Q) (hk : k = dim (Fintype.card Q) B t) :
+  have M := StocTag119.selected e B t l k a;
+  (∀ (J : Finset (Fin B)), #J = t → ((topRows M).submatrix id Subtype.val).rank = t) ∧
+    ∀ (J : Finset (Fin B)), #J = l → (M.submatrix id Subtype.val).rank = k + a
+StocTag119.transfer_explicit {m t h a B l S k : ℕ} {Q D : Type} [Field Q] [Fintype Q] [DecidableEq Q] [AddCommGroup D]
+  [Fintype D] [DecidableEq D] (e : Q ≃ Fin (Fintype.card Q)) (X : Fin S → Fin m → D) (ht : 1 ≤ t) (hh : 4 ≤ h)
+  (hB : B = 64 * h * (a + t)) (hl : l = 8 * (a + t)) (high : h ^ 64 ≤ Fintype.card Q)
+  (hk : k = dim (Fintype.card Q) B t) (pos : 0 < B) (le : B ≤ m) (cap : S ≤ Fintype.card Q ^ a)
+  (hu : ∀ (J : Finset (Fin m)), #J = t → ∀ (a : { x // x ∈ J } → D), Fintype.card D ^ t * count (project J X) a = S) :
+  have M := StocTag119.selected e B t l k a;
+  have w := StocTag119.label e cap;
+  Injective w ∧
+    Injective (extended M w m pos) ∧
+      (∀ (p r : Fin S × (Fin k → Q)), p ≠ r → 4 * h * #{j | extended M w m pos p j = extended M w m pos r j} ≤ m) ∧
+        ∀ (f : Fin m → Q → D) (J : Finset (Fin m)),
+          #J = t →
+            ∀ (u : { x // x ∈ J } → D),
+              Fintype.card D ^ t * count (project J fun p j => X p.1 j + f j (extended M w m pos p j)) u =
+                S * Fintype.card Q ^ k
+StocTag119.tag_core {m t h a B l S k : ℕ} {Q D : Type} [Field Q] [Fintype Q] [DecidableEq Q] [AddCommGroup D]
+  [Fintype D] [DecidableEq D] (e : Q ≃ Fin (Fintype.card Q)) (X : Fin S → Fin m → D) (T b : ℕ) (ht : 1 ≤ t) (hh : 4 ≤ h)
+  (hb : 0 < b) (hq : Fintype.card Q = 2 ^ b) (hs : S ≤ 2 ^ T) (hm : 512 * h * t ≤ m) (hbT : 256 * h * T ≤ b * m)
+  (ha : a = (T + b - 1) / b) (hB : B = 64 * h * (a + t)) (hl : l = 8 * (a + t))
+  (hu : ∀ (J : Finset (Fin m)), #J = t → ∀ (a : { x // x ∈ J } → D), Fintype.card D ^ t * count (project J X) a = S)
+  (big : 64 * Nat.clog 2 h ≤ b) (hk : k = dim (Fintype.card Q) B t) :
+  have M := StocTag119.selected e B t l k a;
+  ∃ (pos : 0 < B),
+    ∃ w,
+      Injective w ∧
+        Injective (extended M w m pos) ∧
+          (∀ (p r : Fin S × (Fin k → Q)), p ≠ r → 4 * h * #{j | extended M w m pos p j = extended M w m pos r j} ≤ m) ∧
+            ∀ (f : Fin m → Q → D) (J : Finset (Fin m)),
+              #J = t →
+                ∀ (u : { x // x ∈ J } → D),
+                  Fintype.card D ^ t * count (project J fun p j => X p.1 j + f j (extended M w m pos p j)) u =
+                    S * Fintype.card Q ^ k
+compiling Check119/StocJoin.lean 29a9a7f549267b72d78c4612b966c275237b17a837bae2b3e7ff3751be657851
+'StocArrays119.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocArrays119.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocGrowth.lean ae7de0bdbd5f09eca3265e019ac741fe7358065553df1eda77204708264fa876
+'StocGrowth119.logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.choose_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.monomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.copies_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.initial_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.pick_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.block_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.tag_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.candidate_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.lower_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.log_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.small_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.log_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.height_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.base_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.high_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocGrowthReal.lean cce3b9496a0e646a25a3919cdebb2dd56375e2e8049287c8cccf51ebe45a77e0
+'StocGrowth119.uniform_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.two_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.log_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.log_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.exponent_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.asymptotic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocGrowthWork.lean 8c90f3ea295876c210c955f104590d2cbeb13267c08d804342829e3f9230c302
+'StocGrowth119.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.ratio_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.input_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.pick_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.low_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.fallback_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocGrowth119.lp_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocArrays.lean 4876e55f945eef936917de587ce5a6483fb701be973352a22d76c7026999d855
+'StocArrays119.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocArrays119.theorem_one_math' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocArrays119.work_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocPuncture.lean 2cd0992fb90a3c6fa582f945190069a4b4c82734c8ff0c2e9e16fcb17993d633
+'StocPuncture119.project_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocPuncture119.singleton_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocPuncture119.half_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocIndexSplit.lean 8852fe44e873e7d696730066c2bddac554e109e837cf2cadb0667907c348cc84
+'JointSplit119.residue_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSplit119.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSplit119.exact_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSplit119.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointSplit119.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocJointUnion.lean d279eb7d8347d765bf7591941c829a6acd182588b4623feb89625b68864854a7
+'JointUnion119.strength_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointUnion119.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointUnion119.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocJointBlocks.lean 3390448201e676fd54743d1c09bf8df70a9ab0e03b26a230ec6a6b7d8a49b411
+'JointBlocks119.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointBlocks119.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointBlocks119.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointBlocks119.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointBlocks119.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocJointLarge.lean 9886072c7f1641025f64f96251bc33b49e11ba62a4cb4f6994914bc758d6e0e9
+'StocTilt119.half_log_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.large_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.large_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.large_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.large_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.large_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.no_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.large_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StocTilt119.initial_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocJointFinish.lean 85bf904512f290e52e82953445455347aee7f1d0f6e3918f64462bf843a372fc
+'JointUnion119.small_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointUnion119.under_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointUnion119.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointUnion119.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/StocJointBound.lean e286ae0c19e145f78d67752d1b60f770e009872c03cfe6b4a32aa2a6118d3f14
+'JointUnion119.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointUnion119.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointUnion119.rank_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointUnion119.dimensions' does not depend on any axioms
+compiling Check119/LinearCoins.lean 4d6dd848f4d23201773a46a89f748ed4171f730ddbf53f9db734b789fa083a14
+'LinearCoin119.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCoin119.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCoin119.shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCoin119.perLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCoin119.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCoin119.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearCoin119.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/LinearRepair.lean 32d838658e4634f64bf732830cbbb4e0019e7fe5dece598bd32bb2a6f169e05e
+'LinearRepair119.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/LinearInverse.lean e362f80f7c9239bc4dc3c20b60a4da1597fef65b1e77b0d51ac602acfb06ae65
+'LinearRepair119.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/LinearIdeal.lean db6b35b58d7c0d44e58c5d307df994f0898aa420937d12c0a58bd9e733011d4a
+'LinearRepair119.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.floorLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/LinearSmall.lean e99ffaa12676aefcf29a02ee83e1f52d09954020d343b866877a183ba019d1fa
+'LinearRepair119.Small.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.Small.alphabet' depends on axioms: [propext, Quot.sound]
+'LinearRepair119.Small.exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.Small.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/LinearTail.lean fe5e08608cf39d211cc203b75a096c0cea0b06cbd464dfa826248eeb031d6729
+'LinearRepair119.amp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.allTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.tailTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/LinearInteger.lean bb0c390772cd4b8b0f5ea7577658848b40250b61492075b09742f2b1b7c21e3a
+'LinearRepair119.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.lemmaSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/LinearLabels.lean a551f9498fe3ccf5755a14deea1f4219f19e520ced3122aebf15d8858aade197
+'LinearRepair119.countExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.countExtensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearRepair119.countAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/CoreMass.lean d1451c4f5847fe1d9786c24bce9313f5bc8199c292bb9f5bfcb5ef5b03a0243d
+'CoreMass119.cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreMass119.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreMass119.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreMass119.specified' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/CorePotential.lean 0cb7daaac68afffdeab28190bb027a2afbf03a087d83e45d40218a29f6b43e5e
+'CorePot119.mean_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePot119.mean_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePot119.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePot119.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePot119.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePot119.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePot119.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/CoreTests.lean dc1cfe39c6f965101bb896e801052611f77b6f70a62bcb698d605b1e2a60b43e
+'CorePot119.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePot119.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePot119.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePot119.kernel_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePot119.prefix_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorePot119.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/TriPlane.lean fcbcb067fb7c0ebb8b99aadbb9a709409b3e6095ab6f3b51d9ab396f3d1284b9
+'Tri119.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri119.at_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri119.two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri119.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri119.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/TriPair.lean fc8bb9e74b1980d8f51e9c969b30bb8a053d922ccd7e861686895067a50f8317
+'Tri119.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/TriSystem.lean 1e22a5f48e3192fae9a5877b7d5f6545e5909ebf04abcb104532530cdca120bc
+'Tri119.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/TriSpark.lean 60c158a70455d36325fc344b23b0a6440f68b312868b7fd7237d83da120c3619
+'Tri119.spark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri119.plane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CountBase.lean fa03931207d280c7ec1efdcb261702d34c6a5b770e0f78a017140fd1cac90bab
+'Q122Count.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.fixMatches' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CountCancel.lean a375abe91933169a6f51b05016fe7c96ed85b9dd6dde2cb821d40503ec503148
+'Q122Count.noCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CountMain.lean 1ca1df7f1cf4710ccca143d7696467a96b9d6b1c2a5dfcbeca5278ff182020ae
+'Q122Count.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.sumEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CountAnnihilator.lean 2ce35186c7e08d8e4682c54f81f6362edb728cd4dff091ffdcdf2e1243dcca9b
+'Q122Count.kills_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.byTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.serviceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.lineBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CountSpark.lean 781cd867da7f45132884818cd87859d49bc8f4f9e2454f338963ce3a646c6a99
+'Q122Count.invertibleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.spark_of_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Latin.lean 7b24f65d87731b65b74590f8d7c9d0308a284b9423a29047e8a2aa245e25de35
+'Q122Latin.latin' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Matrix.lean 05a7ab1f116ab40836bd5465b5a98f32df8768ea2661c23e8216bdfd65c86248
+'Q122Latin.apply_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Probe.lean b1426f84ff3979e507c87d44888e65093d66b27baeeae5bef0da07f641952961
+'Q122Latin.trial3' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Plane.lean 38f2fc54283b3057f4ecb271b8adb47cb0548af2c8f0a68f19ebdb9a7b92e1b5
+'Q122Latin.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Signs.lean 5c9c348c5ebfb014d1742cde1a574eb12167791e550041dcf534a82e01c59cda
+'Q122.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Orth.lean 58ce2322dcd74650c88b45d2541e7b1a85b23c178f55cad2f8e612faea1b03c7
+'Q122.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CubeSlice.lean 0c536def5de48809645959c8c63475b0f5092a6c2334daae6ecc90bcbd573768
+'Cube122.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube122.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CubeRow.lean 6ed7eb3f94c85d6b989313687e4b20f00950197da6d5730aabd7565be91d49d6
+'Cube122.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube122.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CubeRank.lean 967ce2732906da24a5b00afac475799222b14af22b9fdadf8b419d488e76b98c
+'Cube122.zeroAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube122.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CubeMatch.lean 44b35036829ad1ac6420597a7b66376149e01170b326592c1b4daebb7bea31fa
+'Cube122.oneRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube122.hasMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube122.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Cube.lean 0066daa0aa352347d343a9349c98e1534ab3a7df627cfd7a9ea22dc24a7d8508
+'Cube122.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube122.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube122.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube122.fromThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube122.threeCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube122.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Quad.lean 144b080cebc94666c680fa234e3a5be553645fa8813229e7fbe87c6b2b5fed03
+'Q122.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Moment.lean 8a6d12a1f20f6b9e5ba6f96ef573a281b9486ac344b74fde23c628c70375544a
+'Q122.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Forms.lean 534be4b1daaaeddbd18a81d8bd1f3275ddb693ed63959235c0ecda5dba6bb007
+'Q122.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Pivot.lean ef3e5012a8c0c162e96ba16efd2e8c2d8990fbb56d71eaa35c8a68f30239c51d
+'Q122.pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Image.lean fabce9c185569a7bd1623910bc8ddfd9ca60f8c5d4674d00afb9fbbbbc6ac565
+'Q122.dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Pay.lean f0324932c7e5da11643b1a7b0213f2dfc7cb6d4e363c59edc5c1cb093bcc8bb7
+'Q122.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Prices.lean 7fe83d8772894b959e63627475312e95fabe103283af584f0bc8d1bb9e72372f
+'Q122.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CountSpace.lean 49468104c73f71fd80075b76705fefeb96af367656113001f4dfe316211c0cb8
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'Q122Count.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.squareZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.perpendicular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CountWitness.lean 963d6f9cc0b98d3fd259988526cef13386254a7aa67f30c81844e30b256c5b98
+'Q122Count.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122CountHigh.lean 8e1b14aa3853099f5c435de4fd955b22d64653c7fb089038c5a2e9a0ee8cb8eb
+'Q122Count.fewLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122Count.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122TwoPencil.lean 4c7cbca1956fd81986df8c24b924ff53c45cc4bb43e4bba750e3bbe7066b2495
+'Two122.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122TwoRows.lean 06e67c7a6c4b1512dbe0a9bc5ffebf4ef4d94cba42b48848f9ec7a45f851ae95
+'Two122.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two122.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Two.lean 0cdc15a6be880fa5c885d73da512a792714768feb6d348b4e724b92ae23640b1
+'Two122.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two122.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two122.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Two122.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122RectPair.lean ce74de8f3b2a5567f72104ce24b03f10b7e4f0c3de9be92a4eb9579f76b3cf6b
+'Rect122.varied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect122.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122RectForm.lean b90797a162d2c8f3c6db08fe296874fda644dabf7454f8e9054a68059bbcb116
+'Rect122.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect122.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122RectRank.lean 57a885fb5dd87478a28c10a992d5fdef8012f5003a3dde0c38ee005641a81403
+'Rect122.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect122.Form.surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect122.Form.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122RectFact.lean 65ea137d4966d404447f8680e30c625dd0046a6c3bba82dc5ed14a9aefef3add
+'Rect122.Form.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Rect.lean 5ec3f8c435c52b6ac906d7efab40e92ec8243ed6f2d7752d86a913e3d694999a
+'Rect122.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect122.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect122.Form.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect122.Form.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect122.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Exclude.lean 0a107134f86f98a111e2cd999131340aa7d2d842daf9a4f84e686e521ab7b237
+'Q122.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122ParamAE.lean f5d9671d55d425ba2c16571d099067cd13682a58bc255b6c20e4a59eb889ab91
+'Q122.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.affine_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.ae_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.ae_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Main.lean 35974d66a974e34544eca6518ba18242cc07770444dc33aa7c48d92352dd71f1
+'Q122.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.four_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.four_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Switch.lean 71fb305ca94285eacf10c740c5b90b8a5fb5ff352b47712ce9cccbe1601a5929
+'Q122.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Q122Threshold.lean 34a24ac404244a2d491f7068d0bb21dd7a084e188c610d79370c44b719c6cca7
+'Q122.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q122.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/P50Cancel.lean 12ff247cc9fe9ccdcff6a7acdae6c4d635104f455a6b8c231f4c758f034198fe
+compiling Check119/Flag50Model.lean 124e621ffc2c760e4780f2e68880820d9ff7abd3477d734b0946040ebfb5c872
+compiling Check119/Flag50Base.lean 35f2b77f65089d94854bbdaddbd549619ddb7be5e2a4f6d37d1d20120c79537d
+compiling Check119/Flag50.lean ff6df54f795f1f8dba25b56c0052c10817f0711d0dd1353d80360d61488ca12b
+compiling Check119/Ent50Base.lean 8d156124b65b34d8bdbbc3146ca9514ed82f241b5579831672ed758fe97b39f8
+'Ent50.mem_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.cell_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.cell_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.size_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.size_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.size_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.size_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.size_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.mass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.mass_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Ent50Super.lean cf5b68c6978f84f64cdbd023bb03240e7764714f911d8c2c8d1ae1d5148fc1f6
+'Ent50.joint_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.density_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.split_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.ratio_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.mass_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Ent50Rel.lean 91d2c9ba81ae7d3ceeadb0af057927fbbd7de5727e61fb95f80fb0157c54325f
+'Ent50.rel_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.rel_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.rel_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.f_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.f_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.f_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.f_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.f_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.f_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Ent50Match.lean fa46a9ec18e82b316788f66ef3e4b38bd444dff5f2179dc85a1ae87dd93d7246
+'Ent50.log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.gain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.sum_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.mass_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.f_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.injective_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Flag50Pack.lean 8988e5a83be2778978fdcc6744ab9617d1f28a7bea7701bdd3879e36fff87053
+compiling Check119/Flag50Bad.lean d89b637b439424c35037bf9819ce35eaaed70ccc3cd593f80f12c727747e22d3
+compiling Check119/Ent50Budget.lean 34d3677257a9342d68cd19930f7ddb6994444976eb3e323cee9af2dca611a3e8
+'Ent50.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.log_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ent50.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Flag50First.lean 670a68360b950619fd38fcd5713a981cbe3c4ba75834af7cb5380aaef2dfec2f
+compiling Check119/M122LowSpace.lean b09b9a581cdc9596d291ce2a0982cc557efe11b3535071588b51953b8b7d3c23
+'M122Low.mem_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Low.common_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Low.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Low.all_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122LowCells.lean 146d88ffca76b32e5b69f974e18c0806de29cd2fd5334cf17358e046cc8069f0
+'M122Low.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Low.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Low.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Low.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122LowDelta.lean 7540548e877897be1b5dcceee117dbda949cf56a3e35ef25f5d5927b1b80b5a2
+'M122Low.double_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Low.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Low.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Low.rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Low.rank_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122JacCoord.lean 74dff4e42bde4af20012ea8d1eeb45a86c2fa7fccabd8ebe57f24c19c18e8235
+'M122Jac.dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.low_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122JacLinear.lean ba507de3ad23c48d2c166b720abef5b618e0d1d791b790548aaf1448aed7de4f
+'M122Jac.pick_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.pick_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122JacJet.lean bcb5200fce6a1ef5ca3b01926f2484efc6f6aa7f9c87138629f9af0dc6aef02e
+'M122Jac.rest_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.jet_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.H_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.jet_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122JacInput.lean 7694c072ab7d9d81eb15c5ea39d3978196023525ecfb53f6484a579425bd8c9a
+'M122Jac.no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.H_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.H_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122JacRank.lean 0b0024b1e7450dd929374671ce8d264ce7059697aca36d289cc284c5a6a85e95
+'M122Jac.jac_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122JacLiftBasic.lean 26fdfa61d20e120425865bd97578f5e64b88bdf6304488d12f4084b216e56674
+'M122Jac.lift_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122JacLift.lean ebf8937c80fab07fc3105e710c3b2f925d2759314227ad69d4c14f2992c65173
+'M122Jac.basis_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.basis_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122JacDeriv.lean 2ee086f3b3abbfa0fa3c03d762fd10f4ca1e1eb65c5753cd264e88a5f0acf38e
+'M122Jac.asJet' depends on axioms: [propext, Quot.sound]
+'M122Jac.dlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.d_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122JacVelocity.lean 540c2d2bf801f0e5b192afa6379cc198de1c337cb719ba8fef97c4f88c6fdc92
+'M122Jac.velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.vel_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122JacEnd.lean 177585a45254e5ba8c6bfa256ae20c2b5a83fac513b98e69b9877b82e0d79729
+'M122Jac.constant_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Jac.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Slope50Diff.lean c588e7f86aa0603e334ca9a1801f35e1476d6100c93179ea5e87569fd94d6281
+'Slope50.stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope50.pinv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope50.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Slope50Generic.lean 3900ee3b9c975705012158a5fba156221a656496506eceee0dfe99366c07dee5
+'Slope50.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope50.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope50.ae_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122PreGrid.lean c6250cb8107b7b6282d58b10df995ea41250755e5bdba6cebe26e5486ce6088d
+'M122Pre.split_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122PreCount.lean a90692547fc1f7e0dfd027ba05386ffa05bfac15f7fb302dc1ce878b8fbe414d
+'M122Pre.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.turn_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122PreFlat.lean a7e50029acab7064c90946959aa72a61f3e7d726124b51d0199c2c5af5e20951
+'M122Pre.dtrim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.bound_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122PreZero.lean 45a5b6604cee0730c669a284630d8e5580e707c6612234a0e04be798f71d1de7
+'M122Pre.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.zero_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Wronskian.lean 8461f96141919a7989905c03ae7aa9dffd1ad9bfe5a4816e0f8d5caf113c215d
+'Cyclic122.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Samples.lean dbe5d13c0422ac2952e4252b23f6480c1f58a17d3be523c8065e72514ace3748
+'Cyclic122.roots_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.sample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Hits.lean 29ee10c7329c04320553af879380e5db3328ac006c64cda5dfa96709a178c718
+'Cyclic122.wr_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Two.lean b5596b9a3fd1267b32af6a4a20760cd7c21ffee9caf6c270c86165357b19a1b2
+'Cyclic122.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Fill.lean dead35ef8772324764952b358cda4a2d02fdcbf92349686185a22e42e25a2472
+'Cyclic122.fill_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Product.lean fc0500df92bb7e9f4471508ab18bce36f66debe0079dca8028db12e9755cb12f
+'Cyclic122.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.when_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Certificate.lean 0394d032f14c5bcc4bf77060243978a8d8ce1eb3427170d21563e9812c504c4f
+'Cyclic122.product_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.unstoppable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.full_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Preset.lean 2018e5b180c6517d316b61600e261d43f6de83c4f3eb73a9f43f27f08da6d0a6
+'Cyclic122.oscillates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.preset_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Sharp.lean 7e923536922ab0aa4c191b6579b5557f9db34a260ec68e20c0b192e101182b6d
+'Cyclic122.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Strip.lean c196229a5ba9c5fc257dafaa2f93e1eb69e740ee171098ab3dfd839c9aa9c9cd
+'Cyclic122.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Range.lean b9799b79f7b8faafbc6181aef62ff6c195e130a5754233dc0225478aece891f4
+'Cyclic122.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.range_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.range_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Center.lean eb25ea5d40edbe7084d14b24a37282b28f3b5202d869672fbe30802aa5c28fd3
+'Cyclic122.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.center_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Interlace.lean f6795f875ee03d4d2e45e63b9c9991192e7caa6b52d41a3c2a988c01ffcf3589
+'Cyclic122.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Expand.lean 67b2a8255dc747e5e3d1e3aaa091cbbab8718f5b0b683e5bd87ad4e5c7c29ee0
+'Cyclic122.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.enlarge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Extend.lean 726222d385c2d81285e3ce101c0c1896ca27b3134793fa024d0d0719984fb611
+'Cyclic122.extend_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.extend_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Generic.lean 7a3287aaec7ca6c9eabf16ad33cb29b6a71ca098d1b7e5cd9a04336c8aa920aa
+'Cyclic122.free_of_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.preset_of_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.ae_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.covered_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.packed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Flag.lean 4a744d65327e13c4d3b1a0ffcd8d2ab23e86d9d517bf4052cd700f7671d78a0b
+'Cyclic122.flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.flag_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Columns.lean b76badf098ffdc8dec012f2feb71b3b3f8dd315820367c940b6e069e7cc07840
+'Cyclic122.independent_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.rational_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122PreTetra.lean c779f93255dd8023c417257dc83fd7d89b5a83bfe9bc57f86356fc034fed38c2
+'M122Pre.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.moment2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.moment3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.match_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122PreTurn.lean e3bad8415d66d78c243eb057ff23e7933a1a4e3e4b4fa974c7dc55ec48f91afb
+'M122Pre.turn_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.turn_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.turn_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.turn_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/M122PreObs.lean cd564864c4b1045b552b4afe0ac1d08239f0cbc48f5ed56655d7a4fc0d69fc99
+'M122Pre.interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M122Pre.observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Normal.lean e918be9012240e5ec37efaebd9a891877348f49c86546d7834b93006ec40cb8b
+'Cyclic122.normal_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.dgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.dcubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.dquart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Degrees.lean c08bbbe673c8efe3f86c11aa176b38473b56f93d18c490b2a710a99247968fe3
+'Cyclic122.lower_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Tangent.lean b0e8516ebe8445b3d899e16943acab42d018c7962d87ba3d2f751de6c0c87eee
+'Cyclic122.row_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.tangent_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Space.lean 51b6705e4f2b83231890080591c601a8decc0e5bed03dba6913f57ebefc07cf2
+'Cyclic122.nondeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.cast_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.cast_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.two_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Fixed.lean ca50304b0f3c109949c2bde8f10c4c4aea8f96dfc52499778af1e7e43f1fecc9
+'Cyclic122.nodeprod_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.gram_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.cubic_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Border.lean 3795f6249469feef7855b6699bb783f633b825aa65dabcb3af4edf4394ee3d29
+'Cyclic122.border_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.border_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.border_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.border_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Radical.lean 5010873992c3e862483b98edf49f9c1932e568ae432a5ac09f1148c1682e1d6e
+'Cyclic122.null_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.border_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.border_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.border_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Square.lean f2e8a697cd8b96ffb65c2e66baa66b184a4b9ef8c329dea973186c6482c75fb1
+'Cyclic122.det_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.det_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.det_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.four_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Second.lean 3c1206d4c34ba5b832975571a5561241b228a740b49175affaa50c8dd1b48abe
+'Cyclic122.cross_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.second_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.integral_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Frame.lean d491a51435e5d9f9dd32e64710f7e5c2cc86a5130215c111cde4f73d08832039
+'Cyclic122.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.border_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122High.lean 01da6af1dfe603f72b6cb15b5bfa1a96e45c1194d42390b719e890b95152f2f7
+'Cyclic122.square_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.high4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.high3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Line.lean 1a241fc1fcf26da900664b86f6cf547fdefcd69331ac3589d68a83da93a9a7e4
+'Cyclic122.cubic_change' depends on axioms: [propext, Quot.sound]
+'Cyclic122.mixed_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Flat.lean 7efd640187d4faccdfd5104cc1799fb11ca9e9066c6450435ec9763f9308b064
+'Cyclic122.flat_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Slot.lean c160c6ca15fd5cc2ea3deaedb5c4c54a8fb42c2a2a2d845b02ba705ee9846b1f
+'Cyclic122.mixed_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Low.lean 946bdbcb66f28f6b1376c25d5ba3d503a7c748f281db8c8da26679fad50dd85d
+'Cyclic122.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.low2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.low1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.noncentral' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Primitive.lean 47b76d77ef6aafeaea84048cb2776b6afcd20b52f0dbf5fa1ee3d285c3e51935
+'Cyclic122.split_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.reduce_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.scale6' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Reduce.lean 8b62b4a5b9e5b11a33170096c4a09e36f5086f9ebf4dbeb7e1b3c6d389fefa2b
+'Cyclic122.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.defect_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.defect_noncentral' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Dimension.lean d6de8c04d855bdd06356845b2df8fb322b406c063657a3c1fb99d7790c610263
+'Cyclic122.projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.dimension_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.dimension_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.critical_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Affine.lean 53db41624a8d9914a77d81836d2086948847a6b984e728d6fd530c869a137bd0
+'Cyclic122.to_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.affine_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.dimension_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Chart.lean 5a97eea434b85787ccf7f5281523623a692ebed984d3759068d1fa251a186dde
+'Cyclic122.chart_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.slide_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Main.lean b08193c0077df3faa7fb38afd5c92b113f48a8d9e9599eac9b1f2171267acdc4
+'Cyclic122.projective_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.almost_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.final_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Critical.lean 16718f37ab736b60b8983eee586668345659d1967e681888975d80e07155c455
+'Cyclic122.critical_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.force_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.critical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Cyclic122Final.lean abb39b734f37fe6fd9e5c4f5561c53021ca7efda9a92925202aaea7d59c30afb
+'Cyclic122.exact_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.full_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.unavoidable_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic122.preset_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Check119/Replace122.lean b1c27e63683e146dc53bf7485ac9c4de886375ed7daf0607209e05c40cdd146b
+standard 12 pure 0
+PASS

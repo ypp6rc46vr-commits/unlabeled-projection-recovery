@@ -1,0 +1,515 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,vmargin=25.4mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,needspace}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155260}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Jiming Zhang},pdftitle={Completing prescribed samples for four unlabeled polynomials}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P^1(\R)}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\author{Jiming Zhang}
+\date{}
+\title{Completing prescribed samples for four\\unlabeled polynomials}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sample gives the four values of four real polynomials of degree at most $D$, with multiplicities and without labels. We ask how many sample locations can be fixed arbitrarily before the remaining locations are chosen to distinguish every input. For $D\ge2$ and $3D+p$ samples, $1\le p<D$, the first number of prescribed locations that can make completion impossible is $D+p-1+2\ceil{(D+p-1)/2}$. At that number a prescription is obstructed exactly when some admissible complex binary form of degree $\ceil{(D+p-1)/2}$ takes a value on one of four fixed real lines at each prescribed node. The form may depend on the prescription. With $4D$ samples any $4D-1$ locations can be kept. The exceptional tables have dimension $2D+2$ throughout this range of sample counts. We deduce the optimal worst-case Hamming distance with prescribed locations and construct integer completions deterministically for rational prescriptions. We also ask how many locations an adversary may change after the table is chosen, with true readings taken at the known new nodes. For $3D+1\le m\le4D$ and $D\ge2$ the largest guaranteed number is $m-2D-3$. In this range one can use positive integer nodes of $O(D)$ bits each.
+\end{abstract}
+
+\section{Which measurements can be kept?}
+
+Suppose four trajectories are quadratic in time. At each observation we record four positions on a line. The time is known, but the positions cannot be matched across times. Seven times suffice if we choose them well. What if four times are already fixed? There are quadruples of times for which no choice of the other three works. In contrast, with a budget of eight times one can keep \emph{any seven}. We will identify the four-time obstruction and give the corresponding thresholds in all degrees.
+
+Write $\V_D=\R[X_0,X_1]_D$ for the real homogeneous binary forms of degree $D$. Evaluation at $(1,t)$ identifies these forms with polynomials of degree at most $D$ in $t$. We allow $(0,1)$ as well, which reads the coefficient of $t^D$. A table is a finite set of distinct nodes in $\PP$. Choose one nonzero representative $v$ of each node. The reading from an input $P$ is the multiset
+\[
+                    \{P_1(v),P_2(v),P_3(v),P_4(v)\}.
+\]
+Both the input forms and their values may repeat. A table \emph{separates} if equality of the readings in every row forces equality of the input multisets, with one common permutation. The same table must work for every input. Changing representatives scales each row by a common nonzero factor. A projective change of nodes can be absorbed by an invertible linear substitution in the forms.
+
+In coefficient coordinates the finite rows are directions $(1,t,\ldots,t^D)$ on the moment curve. The row at infinity is the last coordinate vector. For a prescribed set $T$, let $F_T$ be the field generated over $\Q$ by its finite coordinates. We call a completion \emph{independent} if the new nodes are finite and their parameters are jointly algebraically independent over $F_T$. For each fixed $T$ this covers Lebesgue almost every choice of the new parameters. Indeed $F_T$ is countable, and the exceptional tuples lie in a countable union of zero sets of nonzero polynomials. Such tuples of independent parameters always extend $T$ by distinct new nodes.
+
+\paragraph{Why the degree restriction matters.}
+The threshold for almost every unrestricted table in dimension $D+1$ is also $3D+1$ for four points \cite[Theorem 1]{zhang}. For $D\ge2$ the moment-curve directions lie in a proper algebraic subset of the direction space, even allowing row scaling. A generic assertion about the ambient space cannot be restricted to this family by a measure argument. The author's public proof archive \cite{archive} already contains formal results on independent moment-curve samples and completion with prescribed nodes. We give a self-contained proof here and use the full sequence of completion thresholds to optimize the distance after arbitrary row losses in Section~\ref{sec:distance}.
+
+\Needspace{11\baselineskip}
+\begin{theorem}[Completion threshold]\label{th:cut}
+Let $D\ge1$, $1\le p\le D$ and $m=3D+p$. Put
+\begin{equation}\label{eq:b}
+ L=\ceil{\frac{D+p-1}{2}},\qquad
+ b(D,p)=
+ \begin{cases}
+ D+p-1+2L,&p<D,\\
+ 4D,&p=D.
+ \end{cases}
+\end{equation}
+Every prescribed set of fewer than $b(D,p)$ nodes separates after every independent completion to $m$ nodes. There is a prescribed set of $b(D,p)$ finite nodes for which every completion to $m$ nodes fails.
+\end{theorem}
+
+\noindent
+At the minimum budget $3D+1$, for $D\ge2$ we may thus prescribe $2D-1$ nodes for even $D$ and $2D$ for odd $D$. At the other endpoint $4D$, changing just one node of any failing table to an independent node suffices. Table~\ref{tab:values} shows the transition.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrrrrr}
+\toprule
+$D$ & $3D+1$ & $3D+2$ & $3D+3$ & $3D+4$ & $3D+5$ & $3D+6$\\
+\midrule
+2 &4&8\\
+3 &7&8&12\\
+4 &8&11&12&16\\
+5 &11&12&15&16&20\\
+6 &12&15&16&19&20&24\\
+\bottomrule
+\end{tabular}
+\caption{Smallest number of prescribed nodes that can force failure. Columns give the total number of samples. Beyond $4D$, every table separates.}\label{tab:values}
+\end{table}
+
+The first failing prescriptions can be described using the four real lines
+\[
+       \LL_j=\{z\in\C:z=\ii^j\bar z\},\qquad 0\le j<4.
+\]
+A complex binary form $U$ \emph{hits} a node if its value belongs to one of these lines, including the value zero. We call $U$ admissible if none of the four identities $U=\ii^j\bar U$ holds as a polynomial identity. Conjugation acts on coefficients. Each line condition is one real homogeneous equation on the node, so an admissible form of degree $l$ hits at most $4l$ distinct real nodes.
+
+\begin{theorem}[Critical prescriptions and dimensions]\label{th:geo}
+Let $D\ge2$ and $m=3D+p$ with $1\le p\le D$.
+\begin{enumerate}
+\item If $p<D$ and $|T|=b(D,p)$, an independent completion fails if and only if an admissible form of degree $L$ hits all of $T$. In that case every completion fails.
+The set of such prescriptions has dimension $2L+1$.
+\item The set of nonseparating $m$-node tables has dimension $2D+2$.
+\end{enumerate}
+Both sets are semialgebraic. In each case the dimension is also the largest transcendence degree over $\Q$ of the node coordinates.
+\end{theorem}
+
+We use ordered distinct nodes in projective charts for the dimension statements. Dimension means the largest number of coordinates onto which the set projects with nonempty interior. The property is invariant under reordering. For a fixed coordinate at infinity one counts only the other coordinates. The dimensions above are maxima over all charts and choices of nodes, without a requirement to include infinity. Rational changes of chart preserve transcendence degree.
+
+At $D=2$, $p=1$, a prescription of four nodes is fatal precisely when the four nodes are harmonic, that is, some ordering has cross-ratio $-1$. Indeed, a linear form with proportional real and imaginary parts, if admissible, can hit at most one point. Otherwise its two parts give a projectivity, and the four target directions have slopes $0,1,\infty,-1$. For example, $0,1,2,2/3$ cannot be extended to seven separating nodes. The substitution $t\mapsto t/(2-t)$ sends these four values to $0,1,\infty,1/2$, so a further affine change $z\mapsto 2z-1$ gives the stated set of slopes. The threshold at eight samples still allows all four to be kept.
+
+\paragraph{Related work.}
+Dym, Wellershoff, Tsoukanis, Levy and Balan \cite[Theorems 4 and 5]{dym} give the two outer bounds used here. Their upper bound assumes full spark, which holds since a nonzero form of degree $D$ cannot vanish at $D+1$ distinct nodes. For at most $3D$ nodes split them into three groups of size at most $D$. Choose nonzero real forms $P_i$ of degree $D$ vanishing on their respective groups, by products of linear factors. Adjust their signs so that all are positive at a common representative away from the zeros. Split the eight subset sums into the four even and four odd sums. Toggling a vanishing summand gives a matching in each row. Only the even input contains the zero form. At the other extreme, $4D+1$ distinct nodes suffice because each coefficient of
+\[
+                         \prod_{j=1}^4 (Z-P_j)
+\]
+is determined by interpolation, and unique factorization recovers the four forms with multiplicities. These arguments explain the whole range in Theorem~\ref{th:cut}. The four lines above also occur in planar tomography. Bianchi and Longinetti \cite[Proposition 2]{bl} relate failure for plane sets of $m$ points and $m$ directions to regular polygons and equally spaced directions avoiding the polygon edge directions after an affine change. Their projection directions correspond to kernels of linear readings. In our quadratic example the prescribed four directions prevent recovery even after three further samples.
+
+Balan, Haghani and Singh \cite[Proposition 3.9]{bhs} characterize failure by row matchings for tables containing the coordinate axes. Lester and S{\o}rensen \cite[Lemma 2.7 and Theorem 1.4]{ls} give the rank criterion for general tables and use minors to prove a generic zero--one law. We use the same criterion for specialization with prescribed nodes. Finite-field separating codes require two disjoint sets of codewords of the specified sizes to have disjoint symbol sets in some coordinate \cite[Definition 2]{fu}. A bound of seven on the number of polynomials compatible with four allowed values per row is impossible at $3D+1$ nodes. On any $3D+1$ nodes set one aside and choose three degree-$D$ forms vanishing on disjoint groups of $D$ nodes each, with value one at the reserved representative. All eight subset sums are distinct. The reserved row distinguishes their cardinalities, and equal cardinalities reduce after cancellation to comparing two different forms. Each ordinary row sees at most four values and the reserved row sees $0,1,2,3$. What matters for separation is the exact multiset on each side.
+
+\paragraph{Proof strategy.}
+After centering, two ambiguous inputs give six polynomials subject to a quadratic and a cubic identity. The remaining quartic difference has many distinct zeros. Differentiating the identities with respect to the coefficients gives a polynomial module. At the prescribed nodes the derivatives still obey the original linear matchings. Counting these constraints in the module rules out high rank. The remaining ambiguity reduces to two complex forms whose line hits cover the samples. In the range of the rank-two argument, after removing common factors, at most one factor can be assigned independent new nodes. The other one accounts for the exact threshold.
+
+\section{Constructing ambiguities}\label{sec:construction}
+
+For three real forms write
+\[
+       \Phi(a,b,c)=(a+b+c,\ a-b-c,\ -a+b-c,\ -a-b+c).
+\]
+This is a linear isomorphism onto the ordered quadruples with sum zero. Permutations of the four entries act on the triple by coordinate permutations and an even number of sign changes. Indeed all $6\cdot4$ such signed permutations permute the four displayed linear functionals, and the action is faithful.
+
+\begin{lemma}[Products of two forms]\label{le:product}
+Let $U,V$ be admissible complex binary forms of degrees $l,s$ with $l+s=D$. The nodes hit by either form together constitute a nonseparating table for degree $D$.
+\end{lemma}
+\begin{proof}
+Write $a+\ii b=UV$ and $u+\ii v=U\bar V$, and compare $\Phi(a,b,0)$ with $\Phi(u,v,0)$. They agree as multisets exactly when the pairs of squares $\{a^2,b^2\}$ and $\{u^2,v^2\}$ agree. This follows from the signed permutation description, since a zero coordinate absorbs either sign. Equivalently,
+\[
+                a+\ii b=\ii^j(u+\ii v)
+          \quad\text{or}\quad a+\ii b=\ii^j(u-\ii v)
+\]
+for some $j$. This applies to individual evaluations as well as to polynomial identities. The first equality follows at a hit by $V$, the second at a hit by $U$. A global equality would allow cancellation of a nonzero factor and would put $V$ or $U$ identically on a line, contrary to admissibility.
+\end{proof}
+
+\begin{lemma}[Covering the remaining nodes]\label{le:fit}
+For $s\ge1$, any $2s+1$ distinct nodes can be hit by a single admissible form of degree $s$.
+\end{lemma}
+\begin{proof}
+Assign the nodes cyclically to the four lines. Each line receives at most $s$ nodes. The line constraints are $2s+1$ real linear equations in $2s+2$ real coefficients, so take a nonzero solution. If the form lay identically on one line it would vanish at every node assigned to the other lines, giving at least $s+1$ distinct zeros. This is impossible.
+\end{proof}
+
+Suppose $p<D$. An admissible form of degree $l\le D-1$ hitting at least $D+p-1+2l$ prescribed nodes forces every completion to fail, since at most $2(D-l)+1$ nodes remain and we can add auxiliary nodes if necessary before applying Lemma~\ref{le:fit}. For $l=L$ we can achieve the required $b(D,p)$ hits. On $(\cos\theta,\sin\theta)$ the form
+\begin{equation}\label{eq:rotation}
+                  U=e^{\ii\alpha}(X_0+\ii X_1)^l
+\end{equation}
+hits exactly $4l$ nodes, all simple for their line equations. Choose $\alpha$ to avoid infinity and take any $b(D,p)\le4L$ of the hits. If $p=D$, use \eqref{eq:rotation} with $l=D$ and the admissible constant $V=1+2\ii$. This proves the failure assertion of Theorem~\ref{th:cut}.
+
+\paragraph{The linear case.}
+For $D=1$, four nodes fail precisely when harmonic. Indeed a real projectivity sends any ordered triple of distinct points to any other such triple, and the cross-ratio then determines the fourth. Thus a harmonic set can be sent to the directions of the four lines. Apply Lemma~\ref{le:product} with $U=X_0+\ii X_1$ and $V=1+2\ii$. Conversely, suppose a pair of different inputs agrees on four nodes. If they share a form, cancel it. A remaining form agrees with one of at most three partners twice, forcing another cancellation, and repeating gives equality. Thus no partner repeats, since two agreements would already give a common form. The four chosen row permutations consequently partition the edges of the complete bipartite graph on the two labeled quadruples.
+
+Relabel to make one permutation the identity. The others are derangements. If none is a four-cycle, they are the three double transpositions. On the centered triples these act by the three nontrivial even sign changes, since these sign changes induce three fixed-point-free involutions. The means agree by interpolation. In each triple coordinate two nodes give equality and two give opposite values, forcing both linear forms to vanish.
+
+Otherwise index the entries modulo four so the first two matchings are $j\mapsto j$ and $j\mapsto j+1$. The unused edges form one eight-cycle, whose only two perfect matchings are the other shifts. At the node of shift $k$ write $P_j=Q_{j+k}$ for the evaluated entries. Now let the same letters denote the linear forms again. Form $A=\sum_j\ii^j P_j$, $B=\sum_j\ii^j Q_j$. Then $A=\ii^{-k}B$ there. If $A,B$ are dependent over $\C$ and at least one is nonzero, write them as constant multiples of a single nonzero linear form. At all but at most one node that form must vanish, a contradiction. Thus dependence forces $A=B=0$. In that case the alternating sums satisfy the same equations with factors $(-1)^k$, hence vanish by the two plus and two minus signs. Together with equal means and the conjugate equations this gives identical inputs by the invertible four-point Fourier transform. If $A,B$ are independent, $A/B$ is a complex projectivity sending the nodes to the fourth roots of unity. The latter have cross-ratio $-1$ in the order $1,-1,\ii,-\ii$. The original real nodes are therefore harmonic. For any three prescribed nodes only finitely many fourth nodes are harmonic completions, given by rational expressions in the three. With fewer nodes the same conclusion follows by treating all but the last independent node as prescribed. This proves Theorem~\ref{th:cut} for $D=1$.
+
+\section{A module preserving the prescribed matchings}\label{sec:module}
+
+Assume $D\ge2$, $m=3D+p$, $1\le p\le D$ and two different quadruples agree on all rows. We initially allow arbitrary locations for the rows outside $T$. The sums of the two quadruples are equal by interpolation. Subtract their common mean and write the two centered inputs as $\Phi(a,b,c)$ and $\Phi(u,v,w)$. With
+\[
+             S=a^2+b^2+c^2,\qquad H=a^2b^2+b^2c^2+c^2a^2
+\]
+the polynomial having the first four entries as roots is
+\[
+                 Z^4-2SZ^2-8abcZ+S^2-4H.
+\]
+Use primes for the corresponding expressions in $u,v,w$. Interpolation of the quadratic and cubic data gives
+\begin{equation}\label{eq:symmetric}
+                  S=S',\qquad abc=uvw.
+\end{equation}
+The quartic difference $\Delta=H-H'$ vanishes at all nodes. It cannot vanish identically by unique factorization of the two monic polynomials in $Z$.
+
+Divide all six forms by their common homogeneous gcd of degree $e$, and discard the nodes at which it vanishes. Keep the same names for the reduced forms and their invariants. The remaining forms have degree $d=D-e$, and their new quartic difference is nonzero. Let $f=|T|$, and let $f_0,g$ be the numbers of remaining prescribed and other nodes, respectively. At most $e$ nodes were lost, so
+\begin{equation}\label{eq:budget}
+          4d\ \ge\ f_0+g\ \ge\ 3d+p+2e.
+\end{equation}
+In particular $d\ge2$, since $d=1$ would force $e=0$ and $D=1$. Make a rational projective change of variable so that infinity is neither a sample nor a zero of the new $\Delta$. This is possible by avoiding a finite set. It preserves the field generated by each node and preserves independence. We now work with ordinary polynomials in $t$, with $\deg\Delta=4d$.
+
+Set $A=(a,b,c,u,v,w)^{\mathsf T}$, scale by a common real scalar to make one nonzero coefficient equal to one, and recompute the invariants at this scale. The entries of $A$ are coprime and their maximum degree is $d$. Write
+\[
+ J=\diag(1,1,1,-1,-1,-1),\quad
+ \ip{x}{y}=x^{\mathsf T}Jy,\quad C(x)=x_1x_2x_3-x_4x_5x_6,
+ \qquad
+\]
+\[
+ N=(bc,ca,ab,vw,wu,uv)^{\mathsf T}.
+\]
+Then
+\begin{equation}\label{eq:quad}
+ \ip{A}{A}=C(A)=\ip{A}{N}=0,\qquad
+ \ip{N}{N}=\Delta,\qquad dC_A(B)=\ip{N}{B}.
+\end{equation}
+In particular $A,N$ are independent over the rational function field. We will use the following consequence of the number of distinct roots. Whenever $R$ is a nonzero rational function and $c_0$ is a nonzero scalar,
+\begin{equation}\label{eq:odd}
+   c_0\Delta R^2\text{ polynomial}\quad\Longrightarrow\quad
+                 \deg(c_0\Delta R^2)\ge2d+2 .
+\end{equation}
+Indeed, among the $f_0+g$ distinct roots in \eqref{eq:budget} at least $2(f_0+g)-4d$ have odd multiplicity. Each must remain a root of positive odd multiplicity.
+
+Let $K$ be the field generated over $F=F_T$ by the normalized coefficients of $A$, and set $q=\trdeg_F K$. All retained nodes are algebraic over $K$ since they are roots of $\Delta$. Consequently
+\begin{equation}\label{eq:free}
+             g\le q\qquad\text{for an independent completion}.
+\end{equation}
+The next estimates on $q$ also apply without this independence.
+
+\begin{lemma}[Degree count]\label{le:degrees}
+There is a matrix $B=(B_1,\ldots,B_r)$ of polynomial columns over $K$ with $1\le r\le4$, independent over $K(t)$, whose span $W$ satisfies
+\[
+                   A\in W\subseteq\{A,N\}^\perp .
+\]
+Writing $\nu_i=\deg B_i\le d$ for maximum entry degrees and $h=\sum_i\nu_i$, we have
+\begin{equation}\label{eq:degree}
+                   q\le r(d+1)-h-1 .
+\end{equation}
+There is a primitive polynomial vector $z$ (its entries have gcd one) with $A=Bz$ and $\max_i(\deg z_i+\nu_i)=d$. Let $P$ be the product of $t-\xi$ over the $f_0$ retained prescribed nodes. Then $P$ divides each entry of $B^{\mathsf T}JB$, every coefficient in $x$ of $C(Bx)$ and, when $r=4$, every maximal minor of $B$.
+\end{lemma}
+\begin{proof}
+Take the $q$ coordinate derivations on a transcendence basis of $K/F$, extended to $K$ and acting on coefficients only. To see the extension, differentiate on the rational function field by the quotient rule. When adjoining an algebraic element $\alpha$ of minimal polynomial $M$, the required derivative is $-(\partial M)(\alpha)/M'(\alpha)$. The denominator is nonzero in characteristic zero, and this choice kills the defining relation, giving a derivation on the quotient. Repeat for the finite set of generators.
+
+The vectors $A,\partial_1 A,\ldots,\partial_q A$ are linearly independent over $K$. The normalized coefficient separates $A$ from the derivatives. Any linear combination of the derivations killing every coefficient of $A$ kills $K$, and application to the basis elements recovers its coefficients. By \eqref{eq:quad} the $K(t)$-span $W$ of these vectors lies in $\{A,N\}^\perp$.
+
+At each retained prescribed node choose an actual matching. It requires the last three components to be an even signed permutation of the first three, a three-dimensional graph on which the quadratic form and $C$ vanish. Since the node belongs to $F$, every coefficient derivative satisfies the same linear equations there. The $K[t]$-module generated by the displayed vectors still satisfies them. Thus any columns in this module obey all the claimed divisibilities by polarization of the quadratic form, substitution into the cubic and the dimension of the graph. Passing first to all polynomial vectors of the rational span could lose these conditions.
+
+We give a basis reduction retaining the prescribed constraints. It uses the leading coefficient idea familiar from polynomial minimal bases \cite{forney}. If the leading coefficient vectors are dependent, choose a relation and a column of highest degree occurring in it. Subtract suitable multiples of the other columns, multiplying by powers of $t$ to align leading terms. The degree drops or a zero column is removed. These operations preserve the module and terminate, since the sum of one plus the degrees of nonzero columns decreases. With independent leading vectors, every nonzero polynomial combination has degree $\max_i(\deg z_i+\nu_i)$, using $\deg 0=-\infty$. In particular, clearing denominators shows independence over $K(t)$. The columns give a basis of the module, and the space of combinations of degree at most $d$ has dimension $\sum_i(d+1-\nu_i)$ over $K$. It contains the $q+1$ independent vectors above, giving \eqref{eq:degree}. Finally, a common divisor of the coordinates of $z$ would divide every entry of $A$.
+\end{proof}
+
+\begin{lemma}[Ranks three and four]\label{le:high}
+If $r\ge3$, then $q\le 2d+2-f_0$.
+\end{lemma}
+\begin{proof}
+For $r=4$ form the alternating $6\times6$ matrix $E$ with entries $E_{ij}=(-1)^{i+j}\det B_{\widehat i,\widehat j}$ for $i<j$, deleting rows $i,j$. Laplace expansion with a repeated column gives $B^{\mathsf T}E=0$. Thus $Z=JEJ/P$ is a nonzero polynomial matrix of degree at most $h-f_0$, alternating with image in $W^\perp=\operatorname{span}(A,N)$. Over $K(t)$ it follows that
+\[
+                Z=\lambda(AN^{\mathsf T}-NA^{\mathsf T})
+\]
+for some nonzero $\lambda$. Indeed, a congruence carrying $A,N$ to the first two coordinate vectors leaves only an alternating two-by-two block. From \eqref{eq:quad},
+\[
+                        ZJZ^{\mathsf T}=\lambda^2\Delta AA^{\mathsf T}.
+\]
+The scalar $\lambda^2\Delta$ is polynomial, by multiplying on both sides with a polynomial vector whose dot product with $A$ is one, available by primitivity. A diagonal entry for a component of degree $d$ and \eqref{eq:odd} now give $2(h-f_0)\ge 2d+2+2d$. Use \eqref{eq:degree}.
+
+For $r=3$, the Gram matrix $G=B^{\mathsf T}JB$ kills $z$. If it has rank two, $\adj G=\lambda zz^{\mathsf T}$ with $\lambda\ne0$. Every cofactor is divisible by $P^2$. Applying a polynomial dual to $z$ shows $\lambda\in P^2 K[t]$. Choose $i$ with $\deg z_i=d-\nu_i$. The $i$th diagonal cofactor has degree at most $2(h-\nu_i)$, since each remaining column degree is counted twice. Hence $2(h-\nu_i)\ge2f_0+2(d-\nu_i)$, giving the assertion.
+
+If $G=0$, then $W=W^\perp$, so $N\in W$ would be isotropic. If $G$ has rank one, take a basis $\ell_1,\ell_2$ of $W\cap W^\perp$ and a column $V$ with $\ip{V}{V}\ne0$. Such a diagonal entry exists for a symmetric matrix of rank one. Choose two vectors dual to $\ell_1,\ell_2$ for the nondegenerate pairing. Let $M$ have columns $\ell_1,\ell_2,V,N$ followed by the dual vectors. Expansion in the first two rows and columns gives
+\[
+             \ip{V}{V}\Delta=\det(M^{\mathsf T}JM)=-(\det M)^2.
+\]
+Here $V,N$ are orthogonal to the radical and to one another. Thus $\ip{V}{V}=-\Delta(\det M/\Delta)^2$, contradicting \eqref{eq:odd} since $\deg V\le d$.
+\end{proof}
+
+\section{Reduction to four lines}\label{sec:reduction}
+
+To prove the positive assertions and the critical characterization, assume an independent completion fails and suppose
+\begin{equation}\label{eq:scope}
+   \text{either }p<D,\ f\le b(D,p),\qquad
+   \text{or }p=D,\ f\le4D-1.
+\end{equation}
+In the first range at least $2(D-L)+1\ge3$ nodes are added and in the second at least one. We claim that $g>0$. If all $m-f$ added nodes were discarded, then $e\ge m-f$ and \eqref{eq:budget} would give $3(m-f)\le3e\le D-p$. This is impossible when $p=D$. For $p<D$, use $2L\le D+p$ to get $m-f\ge2(D-L)+1\ge D-p+1$.
+
+\begin{lemma}[The surviving ambiguity]\label{le:low}
+Under \eqref{eq:scope}, the reduced forms satisfy $abc=uvw=0$.
+\end{lemma}
+\begin{proof}
+Ranks three and four would give $f_0+g\le2d+2$ by Lemma~\ref{le:high} and \eqref{eq:free}, contrary to \eqref{eq:budget}. Rank one would force $\nu_1=d$ by primitivity of $z$ and hence $q=0$. At rank two the Gram matrix $G=B^{\mathsf T}JB$ kills $z$. If its rank is one the same adjugate argument as before gives $\lambda\in P K[t]$ and $2h\ge2d+f_0$. Thus $g\le d+1-f_0/2$, so
+\[
+               f_0\ge4d+2p+4e-2=4D+2p-2>3D+p-1
+\]
+because $D\ge2$. This exceeds $f$. Therefore $G=0$.
+
+Suppose the binary cubic $C(Bx)$ is nonzero. It vanishes at $x=z$ with both partial derivatives zero by \eqref{eq:quad} and $W\subseteq N^\perp$. In coordinates with $z$ at $(1,0)$ the terms of degrees zero and one in the second variable vanish. Consequently
+\[
+                C(Bx)=(z_2x_1-z_1x_2)^2 H_1(x)
+\]
+over $K(t)$, with $H_1$ a nonzero linear form. Both its coefficients belong to $P K[t]$, by Gauss's lemma applied to $C(Bx)/P$ and primitivity of $z$. Give $t$ weight one and $x_i$ weight $-\nu_i$. The largest weight in a product is additive since the leading parts have nonzero product. The left hand side has weight at most zero, the parenthesis has weight $d-h$, and $H_1$ has weight at least $f_0-d$. It follows that $2h\ge d+f_0$, so $g\le2d+1-(d+f_0)/2$. By \eqref{eq:budget},
+\[
+                    f_0\ge3D+2p+e-2 .
+\]
+Since $f_0\le f\le 3D+p-1$, this requires $p=1,e=0,f=3D$. But for $p=1<D$ the first range in \eqref{eq:scope} leaves at least three new nodes.
+
+Thus $C(Bx)=0$ identically. If $abc\ne0$ then all six entries of $Bx$ are nonzero linear forms over $K(t)$. By equality of the two products, reorder the second triple so each entry is proportional to its partner. With three distinct directions in the first triple, their squares are independent, as is seen by taking two as coordinates and inspecting the mixed term of the third square. Equality of sums of squares forces every proportionality constant to have square one. With two directions, the singleton direction again has squared multiplier one. Cancel its square in both the sum and the squared product. The remaining two squares then agree as unordered pairs by their sum and product. With just one direction $B$ has rank at most one. In both possible rank-two cases substitution of $x=z$ gives $\Delta=0$, a contradiction.
+\end{proof}
+
+Reorder the triples so $c=w=0$ and return to homogeneous forms. Write $X=a+\ii b$, $Y=u+\ii v$. We have $X\bar X=Y\bar Y\ne0$. Dividing out their complex gcd $H$ (a new use of this letter) gives $X=HA_1$, $Y=HA_2$ with $A_1,A_2$ coprime. Since $A_2$ divides $A_1\bar A_1$ and has the same degree as $A_1$, we have $A_2=\lambda\bar A_1$ with $|\lambda|=1$. Choose $\mu$ with $\mu/\bar\mu=\lambda$. Then
+\[
+         X=UV,\qquad Y=U\bar V,\qquad U=\mu H,\qquad V=A_1/\mu .
+\]
+Neither factor can lie identically on a line, by the argument of Lemma~\ref{le:product}. Each has coprime real and imaginary parts, since a common real factor would divide the six reduced entries. In particular neither factor vanishes at a real node. At each retained node at least one factor hits a line, as follows from the two alternatives in that lemma. Assign each node to one hitting factor.
+
+\begin{lemma}[Cost of prescribed hits]\label{le:cost}
+Let a factor of degree $l$ be assigned $a_0$ prescribed nodes and $z_0>0$ independent nodes. Then $a_0+z_0\le2l+1$.
+\end{lemma}
+\begin{proof}
+Write the factor as $R+\ii S$. At each of its assigned prescribed nodes specify the line actually hit. For a variable pair of degree-$l$ forms $(R',S')$, these are homogeneous linear conditions over $F$. Over $\R$ they are equivalent to requiring $RS'-SR'$ to vanish there, since $(R,S)$ is nonzero at each such point. The map
+\[
+               (R',S')\longmapsto RS'-SR'
+\]
+onto degree-$2l$ forms is surjective. Its kernel consists precisely of constant multiples of $(R,S)$ by coprimality and equal degrees, so its rank is $2l+1$. Interpolation gives rank $\min(a_0,2l+1)$ for the prescribed conditions. Ranks do not change upon extending the field. Hence the real projective coefficients of the factor have transcendence degree at most $\max(0,2l+1-a_0)$ over $F$, by normalizing one nonzero coefficient. Each assigned independent node is algebraic over these coefficients because its line equation is nonzero. This proves the bound.
+\end{proof}
+
+If both factors receive independent nodes, Lemma~\ref{le:cost} gives $f_0+g\le2d+2$, again impossible. Write $l$ for the degree of the factor receiving only prescribed nodes and $s=d-l$ for the other degree. Since the second factor hits a node, $s\ge1$. The first factor receives at least
+\begin{equation}\label{eq:forced}
+     3d+p+2e-(2s+1)=D+p-1+e+2l
+\end{equation}
+prescribed nodes. This number is at most $4l$, forcing $l\ge L$. For $p=D$ this contradicts $l\le d-1$. For $p<D$ the number in \eqref{eq:forced} is at least $b(D,p)$. By \eqref{eq:scope} we must have equality, $e=0$, $l=L$, and the first factor hits every prescribed node. Undoing the projective change of variables keeps all these hits. This proves Theorem~\ref{th:cut} and the equivalence in Theorem~\ref{th:geo}, using the constructions in Section~\ref{sec:construction} for the converse.
+
+\section{How large are the exceptional sets?}\label{sec:dimension}
+
+We first record a linear test that will also allow us to replace independent nodes by integers. Fix an ordering of a table $S$ and a permutation $\rho_i\in S_4$ for each row $i$. Let $A_\rho$ be the matrix on the $8(D+1)$ real coefficients of two input lists expressing the four equalities in each row under that matching. Let $B_\sigma$ express equality of coefficients under a single permutation $\sigma$.
+
+\begin{lemma}[Matching ranks {\cite[Lemma 2.7]{ls}}]\label{le:rank}
+The table separates if and only if for every $\rho$ there exists $\sigma$ such that
+\begin{equation}\label{eq:rank}
+               \rank A_\rho=\rank\begin{pmatrix}A_\rho\\ B_\sigma\end{pmatrix}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Separation requires exactly that $\ker A_\rho$ be covered by the $\ker B_\sigma$. A finite union of proper subspaces cannot cover a real vector space, since the product of nonzero linear functionals vanishing on the respective subspaces would vanish everywhere. Thus the kernel is contained in one of the covering subspaces, which is equivalent to \eqref{eq:rank}.
+\end{proof}
+
+In each chart the entries are polynomial in the parameters, so the failing tables form a semialgebraic set by minors. At the critical prescription size with $p<D$, enumerate the four choices of line at each node. For each assignment solve the homogeneous linear equations on the real and imaginary coefficients of $U$. A solution is admissible precisely when it avoids the four subspaces given by the line identities. The same finite-union argument expresses existence by ranks and hence proves semialgebraicity.
+
+\begin{proof}[Proof of the dimension assertions of Theorem~\ref{th:geo}]
+First take a failing full table and run Section~\ref{sec:module} with no prescribed nodes and $F=\Q$. We do not assume independence of the nodes. For $r\ge3$, Lemma~\ref{le:high} gives $q\le2d+2$. For $r\le2$, \eqref{eq:degree} gives $q\le2d+1$. The retained nodes are algebraic over $K$ and the discarded ones contribute at most $e$ additional parameters. Hence the transcendence degree is at most $2d+2+e\le2D+2$. For a failing critical prescription, the projective coefficients of the admissible form have at most $2L+1$ parameters. Every node is algebraic over these, since one of four nonzero line polynomials vanishes there. Each bound on transcendence degree bounds projection dimension, because every open box contains a tuple algebraically independent over $\Q$.
+
+To obtain the lower bounds we explain how to vary hits of \eqref{eq:rotation}. For $l\ge1$, its real and imaginary parts are coprime, since the form and its conjugate have no common factor. Choose $2l+1$ of its $4l$ distinct finite hits, remembering their line assignments. The rank computation in the proof of Lemma~\ref{le:cost} gives rank $2l+1$ for these equations alone, so the solution is unique up to a real scalar. Normalize one nonzero coefficient to one. The augmented system is invertible, and the normalized solution varies continuously when the $2l+1$ nodes move independently in small intervals. It stays admissible. Every original hit is simple for its own line equation, so by taking disjoint neighborhoods with opposite endpoint signs we retain all $4l$ real hits.
+
+For a full table use two factors of positive degrees $l,s$ with $l+s=D$. Choose their phases to make the two hit sets finite and disjoint. Vary $2l+1$ and $2s+1$ nodes independently as just described, retain these $2D+2$ nodes, and add enough other hits to reach $m$. This is possible since $2D+2\le m\le4D$. Lemma~\ref{le:product} gives failure for every point of an open box in the chosen projection. For the critical prescriptions use one factor of degree $L$ and retain $b(D,p)$ hits including the $2L+1$ movable ones. This works because $2L+1\le b(D,p)\le4L$. The critical characterization gives failure. In both constructions the movable coordinates can in particular be taken algebraically independent.
+\end{proof}
+
+\section{Erased and replaced readings}\label{sec:distance}
+
+Write $\operatorname{dist}_D(S)$ for the minimum number of different rows of readings between \emph{distinct inputs} on a table $S$. It is zero when the table fails to separate. This is Hamming distance on whole multisets, so a single changed value in a row and a replacement of the entire row both cost one.
+
+Use integer counts throughout this section. Fix a total of $n$ nodes and $0\le f\le n$ prescribed locations. Define
+\begin{equation}\label{eq:tau}
+   \tau_D(f)=\min\bigl(\{3D+p:1\le p\le D,\ f<b(D,p)\}
+                                \cup\{4D+1\}\bigr).
+\end{equation}
+
+\begin{theorem}[Worst prescribed locations]\label{th:distance}
+For every $D\ge1$,
+\begin{equation}\label{eq:distance}
+ \min_{|T|=f}\ \max_{\substack{|S|=n\\ S\supseteq T}}
+       \operatorname{dist}_D(S)=\max\{0,n-\tau_D(f)+1\}.
+\end{equation}
+For each $T$, every independent completion attains at least the right side, simultaneously in all degrees. The same lower bounds can be attained with distinct nonnegative integers for all the new nodes.
+\end{theorem}
+\begin{proof}
+Set $\tau=\tau_D(f)$. If $n\ge\tau$, every $\tau$-element subset of an independent completion separates. This follows from interpolation if $\tau=4D+1$. Otherwise at most $f<b(D,\tau-3D)$ nodes in the subset are prescribed, and the remaining ones are independent over the field generated by those prescribed nodes. Thus two distinct inputs agree on at most $\tau-1$ rows. If $n<\tau$ the claimed guarantee is automatic.
+
+For the upper bound, if $\tau=3D+1$, any $\min(n,3D)$ rows admit an ambiguity by the parity construction. Otherwise write $\tau-1=3D+p$, so $b(D,p)\le f$. Choose $T$ to include the obstruction of Theorem~\ref{th:cut} of size $b(D,p)$, filling the remaining prescribed slots arbitrarily. In every $S$ containing $T$, choose $\min(n,\tau-1)$ nodes containing this obstruction. They cannot separate, since if necessary they can be extended to $\tau-1$ nodes and every such extension fails. This proves the bound in both directions. The independent completion works simultaneously because it has the required independence for each degree. The integer assertion follows from Theorem~\ref{th:integer} below.
+\end{proof}
+
+For instance, of ten samples of four quadratics one can afford three erasures if at most three locations have been fixed arbitrarily. With four to seven fixed, two erasures can always be tolerated. With at least eight fixed, only one erasure is guaranteed. Some prescriptions can allow more, so the order of the two extrema in \eqref{eq:distance} matters.
+
+\begin{corollary}[Error and erasure criterion]\label{co:error}
+For nonnegative integers $a,b$ and a given table, unique identification under at most $a$ known erasures and $b$ arbitrary replacements among the surviving rows holds exactly when $a+2b<\operatorname{dist}_D(S)$. With $f$ arbitrary prescribed rows this can be guaranteed exactly when $a+2b<\max\{0,n-\tau_D(f)+1\}$.
+\end{corollary}
+\begin{proof}
+If two different inputs could give the same received data, their readings would differ on at most $a+2b$ rows. Conversely, choose a pair attaining the distance. Erase up to $a$ differing rows, then partition the remaining differences into two sets of at most $b$ rows each and use opposite inputs on the two sets. This gives a common received table whenever the strict inequality fails. Now apply Theorem~\ref{th:distance}.
+\end{proof}
+
+\subsection{Integer completions for all relevant degrees}
+
+Integer completions exist even for real prescriptions. We give a deterministic bit algorithm when every prescribed node other than infinity is rational. A key point is to preserve minors on the prescribed family as the new locations are chosen. A minor nonzero for a general matrix may vanish identically on the moment curve.
+
+\begin{theorem}[A simultaneous integer construction]\label{th:integer}
+For $n\ge1$ put
+\[
+                   B_n=4n^2(n+1)25^n+\binom n2.
+\]
+Given any $f\le n$ distinct prescribed nodes, the remaining nodes can be chosen in $\{0,\ldots,B_n\}$ to ensure
+\[
+            \operatorname{dist}_D(S)\ge\max\{0,n-\tau_D(f)+1\}
+                     \quad\text{for every }D\ge1 .
+\]
+If the finite prescribed coordinates are rational with numerator and denominator bit lengths at most $H\ge1$, there is a deterministic construction in $2^{O(n\log(n+1))}\operatorname{poly}(H)$ bit operations. In particular, starting with no prescription, $n$ integer locations of $O(n)$ bits each suffice to attain distance $n-3D$ for every $3D<n$.
+\end{theorem}
+\begin{proof}
+Begin with $n-f$ formal variables for the new nodes, and use fixed representatives in the standard charts for $T$. For each $D$ with $\tau_D(f)\le n$, every subset of $\tau_D(f)$ rows, and each matching pattern $\rho$ on those rows, consider $A_\rho$ from Lemma~\ref{le:rank}. At independent real parameters it has its maximal rank over the rational function field over $F_T$, since a nonzero minor cannot vanish there. The same holds for each augmentation by $B_\sigma$. At these parameters the selected subset separates by the first paragraph of the proof of Theorem~\ref{th:distance}. Choose a $\sigma$ giving \eqref{eq:rank}. All augmented minors larger than this common rank vanish identically. It therefore suffices to protect a single nonzero minor of maximal rank of $A_\rho$ from vanishing, with the empty minor interpreted as one.
+
+Each selected minor has total degree at most $4D(D+1)$, since each column of power $i$ has degree at most $i$ and there are eight copies of the powers $0,\ldots,D$. For each $D$ the number of choices of subset and pattern is at most $25^n$, with each slot unused or assigned one of 24 permutations. There are at most $n$ degrees to consider. Take the product of the protected minors and of the differences for each pair of finite nodes with at least one formal entry. This product is nonzero of total degree at most $B_n$. A value for the first variable can be chosen from the stated grid so the result is still a nonzero polynomial in the remaining variables. Indeed a polynomial of degree at most $B_n$ over their fraction field has at most $B_n$ roots. Repeat until all variables have been assigned. This proves the existence assertion even for arbitrary real prescriptions.
+
+For the algorithm with rational data, find the required minors by enumerating square submatrices, from largest size down, and testing their expanded determinants for a nonzero coefficient. At each assignment try integers in increasing order, retaining the first for which every protected factor remains a nonzero polynomial. There is no need to expand their product or to compute $\sigma$. This uses $O(n)$-bit integers as trial values. To bound the cost, clear denominators row by row, multiplying the rows of equations for a prescribed rational $u/v$ by $v^D$ with $v>0$. A matrix has $O(n)$ rows and columns, hence $2^{O(n)}$ submatrices. Each determinant expansion has at most $(O(n))!$ signed terms. Each term is an integer times a monomial with exponents at most $O(n^2)$, even after partial assignments. Entries have integer coefficients of $O(n(H+n))$ bits. Products and partial sums therefore have $O(n^2(H+n)+n\log(n+1))$ bits. Grouping equal monomials by sorting and adding their coefficients fits within the claimed bound, including all patterns, all variables and the $B_n+1$ trials per variable.
+\end{proof}
+
+\section{When the sample locations can change}\label{sec:replace}
+
+Suppose we choose all $m$ locations before learning which ones will be available. An adversary may replace up to $r$ of them by other locations. We are told the final table and receive the true multiset of readings at each of its nodes. Thus both the row and the observation change together. In Corollary~\ref{co:error} a corrupted observation stays attached to its original row.
+
+Call an $m$-node table $T$ \emph{safe for $r$ changes} if every $m$-node table $U$ in $\PP$ with $|T\setminus U|\le r$ separates. The final nodes must be distinct. One can fix the intersection and pair the two set differences arbitrarily, so this condition also covers sequential changes at up to $r$ locations.
+
+\begin{theorem}[Changes of location]\label{th:replace}
+Let $D\ge2$, $3D+1\le m\le4D$ and $r\ge0$ be integers. A table safe for $r$ changes exists if and only if
+\[
+                          r\le m-2D-3 .
+\]
+Every such table of affine nodes with jointly algebraically independent coordinates is safe in this range.
+\end{theorem}
+
+For example, ten samples of cubics can tolerate one change. Any eight of the original ten nodes, however, admit two additional nodes making a nonseparating table. For $m\le3D$ no table separates even before a change. For $m\ge4D+1$ every table of distinct nodes separates by interpolation.
+
+\begin{proof}
+A failing table has transcendence degree at most $2D+2$ by Theorem~\ref{th:geo}. If $2D+3$ independent parameters survive, this is impossible.
+
+For the converse we prove that \emph{every} set of $2D+2$ nodes extends to a failing table of $4D$ nodes. By a projective change of variable we can make all given nodes finite. For example, take $x\mapsto 1/(x-c)$ with $c$ outside the set, sending infinity to zero. The inverse substitution acts invertibly on homogeneous forms and allows us to return to the original chart, including any node that returns to infinity.
+
+Sort the nodes and split them into consecutive groups of sizes $3$ and $2D-1$. In either group write the nodes as $a_1<\cdots<a_{2l+1}$. Take the degree-$l$ polynomials
+\[
+ P(x)=\prod_{i=1}^l(x-a_{2i-1}),\qquad
+ Q(x)=\gamma\prod_{i=1}^l(x-a_{2i})
+\]
+with $\gamma$ chosen so that $Q(a_{2l+1})=P(a_{2l+1})$. This common value is nonzero. Homogenizing $P+\ii Q$ gives an admissible form, since $P,Q$ have disjoint root sets and neither is zero. The first $2l$ nodes lie on the two coordinate lines in the value plane. At these nodes $P^2-Q^2$ alternates strictly in sign. Each of the $2l-1$ intervening open intervals therefore contains a further hit on a diagonal line. The last prescribed node is one more such hit. We have found $4l$ distinct hits in the closed interval of this group.
+
+The two intervals are disjoint and the degrees $1,D-1$ add to $D$. Lemma~\ref{le:product} gives the claimed failing table. Retain the prescribed $2D+2$ nodes and enough others to make $m$ nodes. Starting with any $T$ this procedure keeps at least $2D+2$ of its nodes, defeating any budget $r\ge m-2D-2$.
+\end{proof}
+
+\subsection{A finite choice of integer locations}
+
+The minors in Theorem~\ref{th:integer} protect a chosen completion. Here every completion of a retained subset must work. We give a single polynomial that vanishes on all subsets admitting a bad extension.
+
+\begin{theorem}[Short integer locations]\label{th:short}
+Let $D\ge2$, $s=2D+3$ and $N\ge s$ be integers. One can choose $N$ distinct positive integers, each with
+\[
+                   O\big(D+\log\binom Ns\big)
+\]
+bits, such that every set of at least $3D+1$ distinct real projective nodes containing any $s$ of these integers separates in degree $D$. In particular one may use $O(D)$ bits per node for the safe tables of Theorem~\ref{th:replace}.
+\end{theorem}
+
+\begin{proof}
+Call an ordered tuple $Y=(y_1,\ldots,y_s)$ of distinct finite nodes dangerous if it extends to a failing table of $3D+1$ nodes. A larger failing table containing the tuple can be shortened to this size while retaining the tuple. Dangerous tuples have empty interior by Theorem~\ref{th:geo}, since every open box contains an algebraically independent tuple.
+
+\paragraph{Equations and an open condition.}
+Let $E_j$ be the difference of the $j$th elementary symmetric forms of two quadruples in $\V_D$. Set $A_Y=\prod_i(X_1-y_i X_0)$. Introduce two more real forms $C,H$ of degrees $D-2,D-1$. Write $x$ for all $k=8(D+1)+(D-1)+D=10D+7$ real coefficients, and let $F(Y,x)$ be the sum of the squares of all coefficients of
+\[
+                    E_1,\quad E_2,\quad E_3,\quad E_4-A_YCH .
+\]
+Thus $\deg_x F\le8$ and $\deg_Y F\le2s$. Require distinct $y_i$, nonzero $H$ and nonzero $C$ with $D-2$ distinct real projective roots avoiding $Y$. These conditions are open in $(Y,x)$, since simple roots persist in local charts, including at infinity. For $D=2$ the condition on $C$ just means a nonzero constant.
+
+A tuple is dangerous exactly when $F=0$ for some $x$ satisfying the open conditions. Indeed, on a failing table the first three differences vanish identically by interpolation. The fourth cannot vanish identically, by unique factorization of the monic quartic with the four input forms as roots. Divide out $A_Y$ and the product $C$ of the linear factors at the $D-2$ further nodes to obtain $H$. Conversely, the roots of $C$ complete the table, and the fourth difference is nonzero as a form. No simplicity or coprimality is required of $H$.
+
+\paragraph{A determinant for critical values.}
+For a center $c\in\R^k$ and $e>0$ put
+\[
+        G=F+e\sum_{i=1}^k(x_i-c_i)^{10}.
+\]
+At every critical point in $x$ we have
+\[
+ x_i^9=x_i^9-(x_i-c_i)^9-(10e)^{-1}\partial_{x_i}F .
+\]
+The right side has degree at most eight in $x$. For each monomial $x^a$ with $0\le a_i\le8$, reduce $x^a(G-eL)$ by this rule, always taking the smallest eligible index. Each replacement decreases total degree in $x$. Use the coefficient rows on these $R=9^k$ monomials to form a square matrix with determinant $P(e,Y,c,L)$. If a critical value equals $eL$, the column of monomial values at that point lies in its kernel and has an entry one. This argument requires no independence of the monomials in a quotient ring.
+
+The determinant is a Laurent polynomial in $e$ and polynomial in the other parameters. Its leading term in $L$ is $(-eL)^R$ because the terms $-eLx^a$ need no reduction. Each reduction path has length at most $8k+10$, and each step adds at most $2s$ to the degree in $Y$. Hence
+\[
+                   \deg_Y P\le B=2s(8k+11)9^k.
+\]
+
+\paragraph{Removing the auxiliary parameters.}
+Take the coefficient $P_0(Y,c,L)$ of the lowest power of $e$ occurring in the entire determinant, before specializing any parameter. This coefficient is nonzero as a polynomial. Fix a dangerous $Y_0$ with witness $x_0$. For an open set of centers near $x_0$ and small positive $L$, the compact set
+\[
+              K=\{x:\textstyle\sum_i(x_i-c_i)^{10}\le L\}
+\]
+contains $x_0$ in its interior and stays within the open conditions for every $Y$ near $Y_0$. This follows by first taking a product neighborhood of $(Y_0,x_0)$ and then choosing a small positive radius and allowing the center and radius to vary slightly.
+
+At $Y_0$ the minimum of $G$ is below $eL$ for every $e>0$. At a nearby nondangerous $Y'$ the minimum of $F$ on $K$ is positive. For sufficiently small $e>0$ the minimum of $G$ at $Y'$ exceeds $eL$, since the penalty alone exceeds $eL$ off $K$ and a minimum is attained by coercivity. For fixed $e$, the minimum varies continuously on the segment joining the two tuples. Indeed testing $x=c$ bounds all minimizing points on that segment in one compact ball. Choose nondangerous $Y'$ tending to $Y_0$ and corresponding $e$ tending to zero. On each segment there is a $Y_e$ with minimum $eL$, so $P(e,Y_e,c,L)=0$. Divide by the globally lowest power of $e$ and take the limit to get $P_0(Y_0,c,L)=0$.
+
+Since $(c,L)$ ranges over an open set, every coefficient in these parameters vanishes at $Y_0$. Choose any coefficient $Q(Y)$ that is nonzero as a polynomial. It has degree at most $B$ and vanishes on every dangerous tuple.
+
+\paragraph{Choosing the nodes.}
+In $N$ variables multiply $Q$ on each increasing $s$-subset of indices and include all pairwise differences as factors. The product is nonzero and has degree at most
+\[
+                  M=\binom N2+B\binom Ns .
+\]
+Specialize one variable at a time to a member of $\{1,\ldots,M+1\}$ keeping the remaining polynomial nonzero. At most $M$ choices can make it identically zero, as seen over the fraction field of the remaining variables. The resulting integers are distinct and no selected tuple is dangerous. Since $\binom Ns\ge N$ for $N>s$ and $s=2D+3$, the claimed bit bound follows, also when $N=s$. This bounds the size of a node. It gives no polynomial time estimate for the determinant or the successive specializations.
+\end{proof}
+
+\section{Scope}
+
+The cutoff in \eqref{eq:b} is a universal guarantee over all prescriptions of a given size. For larger prescribed sets we have not classified all ways in which completion can fail. In particular, our rank-two argument explicitly uses the exclusion of the situation $p=1$ with only one new node for $D\ge2$. The dimension statements concern exact ambiguities. Hamming distance does not measure amplification of small numerical errors in the surviving rows. The integer bounds for changes of location do not give a polynomial running time for finding the nodes or decoding the readings.
+
+\section*{Verification and disclosure}
+Lean checks cover the completion threshold for $D\ge2$, the critical criterion for prescriptions avoiding infinity and the dimension bounds formulated through coordinate projections and algebraic independence. The additional local check \texttt{Replace122.threshold} concerns the existence threshold in Theorem~\ref{th:replace}. The elimination and bit bound in Theorem~\ref{th:short} are paper proofs. The polynomial module argument here gives a paper proof with some different intermediate steps. The planar discussion, semialgebraicity, the passage between charts in the critical equivalence, the Hamming distance guarantees and the integer construction rely on the proofs in this paper.
+
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript.
+
+\small\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{bhs} R. Balan, N. Haghani and M. Singh.
+\href{https://doi.org/10.1016/j.acha.2025.101798}{Permutation-invariant representations with applications to graph deep learning}.
+\emph{Appl. Comput. Harmon. Anal.} 79 (2025), 101798.
+The published Proposition~3.9 is Proposition~3.8 in \href{https://arxiv.org/pdf/2203.07546v1\#page=14}{arXiv:2203.07546v1}.
+\bibitem{bl} G. Bianchi and M. Longinetti.
+\href{https://doi.org/10.1007/BF02187787}{Reconstructing plane sets from projections}.
+\emph{Discrete Comput. Geom.} 5 (1990), 223--242.
+\bibitem{dym} N. Dym, M. Wellershoff, E. Tsoukanis, D. Levy and R. Balan.
+\href{https://doi.org/10.1109/TIT.2026.3679460}{Quantitative bounds for sorting-based permutation-invariant embeddings}.
+\emph{IEEE Trans. Inform. Theory} 72 (2026), 4297--4311.
+Numbering from \href{https://arxiv.org/pdf/2510.22186v3\#page=10}{arXiv:2510.22186v3}.
+\bibitem{fu} M. Fernandez and J. J. Urroz.
+\href{https://doi.org/10.1007/s10623-021-00988-z}{A study of the separating property in Reed--Solomon codes by bounding the minimum distance}.
+\emph{Des. Codes Cryptogr.} 90 (2022), 427--442.
+\bibitem{forney} G. D. Forney, Jr.
+\href{https://doi.org/10.1137/0313029}{Minimal bases of rational vector spaces, with applications to multivariable linear systems}.
+\emph{SIAM J. Control} 13 (1975), 493--520.
+\bibitem{ls} C. G. Lester and R. H. S{\o}rensen.
+\href{https://arxiv.org/abs/2611.06470v4}{How many sorted projections determine any $n$ points in $\R^k$?}
+arXiv:2611.06470v4 (2026).
+\bibitem{zhang} J. Zhang.
+\href{https://github.com/ypp6rc46vr-commits/unlabeled-projection-recovery/blob/5ef3d5478a32d75bbba4c318e26043ed7356ad1e/papers/small/en/main.pdf}{Sharp uniform projection thresholds for triples and quadruples}.
+Preprint (2026).
+\bibitem{archive} J. Zhang.
+\href{https://github.com/ypp6rc46vr-commits/unlabeled-projection-recovery/blob/5ef3d5478a32d75bbba4c318e26043ed7356ad1e/LEAN.md}{Unlabeled projection recovery, formal proof archive}.
+For the earlier results see the entries for \texttt{M122Pre} and \texttt{Cyclic122} (2026).
+\end{thebibliography}
+\end{document}
