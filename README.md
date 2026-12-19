@@ -2,10 +2,9 @@
 
 A sensor reports a list of scalar projections, but not which point produced each reading. How many directions must be chosen **before** seeing the points to determine every input, including repeated points? A different matching is allowed on each row; the recovered point multiset must agree up to one global permutation.
 
-## Manuscripts
+## Current manuscripts
 
 - **Sharp uniform projection thresholds for triples and quadruples** · [English PDF](papers/small/en/main.pdf) · [LaTeX](papers/small/en/main.tex) · [中文译稿](papers/small/zh/main.pdf) · [中文源码](papers/small/zh/main.tex)
-- **How many unlabeled projections suffice in high dimension?** · [English PDF](papers/recovery/en/main.pdf) · [LaTeX](papers/recovery/en/main.tex) · [中文译稿](papers/recovery/zh/main.pdf) · [中文源码](papers/recovery/zh/main.tex)
 - **Unlabeled projections of five, six and seven points** · [English PDF](papers/five-to-seven/en/main.pdf) · [LaTeX](papers/five-to-seven/en/main.tex) · [Reading note](papers/five-to-seven/READING_NOTE_v03.md) · [Proof scope and 13 declarations](papers/five-to-seven/)
 - **The integer leading coefficient for recovery from unlabeled projections** · [English PDF](papers/integer-coefficient/en/main.pdf) · [LaTeX](papers/integer-coefficient/en/main.tex) · [Proof scope and separate Lean package](papers/integer-coefficient/README.md)
 - **Completing prescribed samples for four unlabeled polynomials** · [English PDF](papers/prescribed-samples/en/main.pdf) · [LaTeX](papers/prescribed-samples/en/main.tex) · [Proof scope and separate Lean package](papers/prescribed-samples/)
@@ -16,7 +15,7 @@ These are research preprints, not peer-reviewed publications. See the [proof ind
 
 Put q = ⌊log₂(2n)⌋. Every real measurement table that recovers all multisets of n points needs at least q(d − 1) + 1 rows. Almost every table with qd + (n − 1)² rows suffices. For fixed n, both the optimal and the typical thresholds divided by d therefore tend to q. For example, nine points require at least 4d − 3 rows, and 4d + 64 suffice generically.
 
-The [new preprint](papers/integer-coefficient/en/main.pdf) determines the coefficient left as an optimization problem in the high-dimensional paper. Its projection results are paper proofs, not part of the original Lean audit below.
+The leading coefficient is established by a paper proof with [separate partial checks](papers/integer-coefficient/README.md). See the [version archive](ARCHIVE.md) for the linear programming formulation and the sharper finite thresholds for powers of two.
 
 ## Verified thresholds
 
